@@ -11,6 +11,7 @@ import '@fontsource/space-mono/400.css'
 import '@fontsource/space-mono/700.css'
 import './styles.css'
 import './signature.css'
+import './day.css'
 import App from './App.jsx'
 import { LangProvider } from './lib/i18n.jsx'
 

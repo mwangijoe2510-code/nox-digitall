@@ -1,12 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { story } from '../story.js'
-
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
-const lerp = (a, b, t) => a + (b - a) * t
-const sstep = (a, b, x) => {
-  const t = clamp((x - a) / (b - a))
-  return t * t * (3 - 2 * t)
-}
+import { createScene, clamp, lerp, sstep } from '../lib/scene.js'
 const GLOW = [
   [200, 125, 45],
   [190, 112, 40],
@@ -39,7 +33,6 @@ export default function StoryRoll() {
     let anchor = 0
     let idx = -1
     let p = 0
-    let raf = 0
     const ctx = cv.current.getContext('2d')
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const dust = Array.from({ length: 70 }, (_, i) => {
@@ -117,32 +110,29 @@ export default function StoryRoll() {
       })
     }
 
-    measure()
-    const frame = () => {
-      const s = sec.current
-      if (s) {
-        const r = s.getBoundingClientRect()
-        const vh = window.innerHeight
-        if (r.bottom > -vh && r.top < vh * 1.5) {
-          const t = clamp(-r.top / (r.height - vh))
-          p += (t - p) * (reduce ? 1 : 0.14)
-          if (Math.abs(t - p) < 0.0004) p = t
-          update(p)
-          if (!reduce && r.top < vh && r.bottom > 0) draw()
-        }
+    // dust drifts on its own clock (cheap, 30fps, only while the section is on screen)
+    let dustRaf = 0
+    let dustOn = false
+    let last = 0
+    const dustLoop = (t) => {
+      dustRaf = 0
+      if (!dustOn) return
+      if (t - last > 33) {
+        last = t
+        draw()
       }
-      raf = requestAnimationFrame(frame)
+      dustRaf = requestAnimationFrame(dustLoop)
     }
-    raf = requestAnimationFrame(frame)
-    const onResize = () => {
-      measure()
-      update(p)
-    }
-    window.addEventListener('resize', onResize)
-    if (document.fonts?.ready) document.fonts.ready.then(onResize)
+    const io = new IntersectionObserver(([e]) => {
+      dustOn = e.isIntersecting && !reduce
+      if (dustOn && !dustRaf) dustRaf = requestAnimationFrame(dustLoop)
+    })
+    io.observe(sec.current)
+    const scene = createScene(sec.current, { update: (q) => { p = q; update(q) }, onResize: measure, damp: 0.18 })
     return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('resize', onResize)
+      scene.destroy()
+      io.disconnect()
+      cancelAnimationFrame(dustRaf)
     }
   }, [])
 

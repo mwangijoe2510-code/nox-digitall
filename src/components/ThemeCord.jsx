@@ -22,7 +22,7 @@ export default function ThemeCord() {
   useEffect(() => {
     document.documentElement.dataset.mode = mode
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', mode === 'night' ? '#050505' : '#0a0a0a')
+    if (meta) meta.setAttribute('content', mode === 'night' ? '#050505' : '#2a1f4d')
     try {
       localStorage.setItem(KEY, mode)
     } catch {

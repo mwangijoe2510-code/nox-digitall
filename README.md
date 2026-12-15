@@ -35,3 +35,9 @@ Run locally: `npm install && npm run dev`  ·  Build: `npm run build` (upload th
 - **Our story**: `src/components/StoryRoll.jsx` + `src/story.js`. A year counter that rolls back through time with a timeline beside it. **The chapters in `story.js` are drafts. Replace the years and wording with NOX's real milestones.**
 - `vercel.json` makes deep links (like /pricing) work on Vercel after a refresh.
 - Local build note: if you copy this folder from Windows, delete `node_modules` and run `npm install` again.
+
+## v9 additions
+- **Golden Hour day theme** (`src/day.css`): warm cream pages, indigo sunset-sky sections, coral/gold/teal accents. Default mode. Night mode is unchanged (`src/signature.css`). Pull the cord to switch; the choice is remembered.
+- **Live clock bar** (`src/components/TopClock.jsx`): date + time in the visitor's timezone, top right. Height is `--bar-h` in `signature.css`.
+- **Smoother scrolling**: `src/lib/scene.js` is a shared scroll-scene engine (cached layout, no per-frame layout reads, runs only while a scene is on screen). Doors section is shorter and has jump dots; blur filters, backdrop blur and the grain overlay were removed from the scroll path.
+- **Responsive safety net**: grids use `minmax(0, 1fr)` so nothing overflows down to 320px; checked across 18 routes x 14 viewport sizes in both modes.

@@ -50,22 +50,6 @@ function FlipPad() {
   )
 }
 
-function Clock() {
-  const [t, setT] = useState('')
-  useEffect(() => {
-    const f = () =>
-      setT(
-        new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Nairobi', hour: 'numeric', minute: '2-digit', hour12: true })
-          .format(new Date())
-          .replace(/\s/g, '')
-          .toLowerCase()
-      )
-    f()
-    const id = setInterval(f, 20000)
-    return () => clearInterval(id)
-  }, [])
-  return <span className="hx-clock mono">Eldoret · {t}</span>
-}
 
 const CHIPS = [
   { icon: 'bolt', t: 'M-Pesa ready', c: 'c1' },
@@ -78,16 +62,26 @@ export default function HeroX({ ready }) {
   const state = ready ? 'show' : 'hidden'
   const feat = projects.filter((p) => p.featured).slice(0, 3)
 
+  const mv = useRef({ raf: 0, x: 0, y: 0 })
   const onMove = (e) => {
-    const r = root.current?.getBoundingClientRect()
-    if (!r) return
-    const x = e.clientX - r.left
-    const y = e.clientY - r.top
-    const s = root.current.style
-    s.setProperty('--sx', x + 'px')
-    s.setProperty('--sy', y + 'px')
-    s.setProperty('--mx', (x / r.width - 0.5).toFixed(3))
-    s.setProperty('--my', (y / r.height - 0.5).toFixed(3))
+    const m = mv.current
+    m.x = e.clientX
+    m.y = e.clientY
+    if (m.raf) return
+    m.raf = requestAnimationFrame(() => {
+      m.raf = 0
+      const el = root.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      if (r.bottom < 0 || r.top > window.innerHeight) return
+      const x = m.x - r.left
+      const y = m.y - r.top
+      const s = el.style
+      s.setProperty('--sx', x + 'px')
+      s.setProperty('--sy', y + 'px')
+      s.setProperty('--mx', (x / r.width - 0.5).toFixed(3))
+      s.setProperty('--my', (y / r.height - 0.5).toFixed(3))
+    })
   }
 
   return (
@@ -106,7 +100,7 @@ export default function HeroX({ ready }) {
             animate={{ opacity: ready ? 1 : 0 }}
             transition={{ delay: 0.1 }}
           >
-            <span className="hx-live" /> Digital studio · Eldoret, Kenya <i /> <Clock />
+            <span className="hx-live" /> Digital studio · Eldoret, Kenya
           </motion.div>
 
           <h1 className="hx-title">

@@ -5,6 +5,7 @@ import { useLang } from './lib/i18n.jsx'
 import { brand } from './data.js'
 import Loader from './components/Loader.jsx'
 import Nav from './components/Nav.jsx'
+import TopClock from './components/TopClock.jsx'
 import ThemeCord from './components/ThemeCord.jsx'
 import { Footer } from './components/shared.jsx'
 import { BrushEdge, Icon } from './components/ui.jsx'
@@ -99,6 +100,7 @@ export default function App() {
       <RouteEffects />
       <motion.div className="progress" style={{ scaleX: progress }} />
       <Nav />
+      <TopClock />
       <ThemeCord />
       <main id="main" tabIndex={-1}>
         <Suspense fallback={<div className="route-fallback" />}>
