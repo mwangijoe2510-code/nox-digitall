@@ -35,6 +35,8 @@ for (const [k, v] of Object.entries(registry)) defaults[k] = clone(v)
 export const SECTIONS = [
   { key: 'products', label: 'Merch products', group: 'Shop', icon: 'bag' },
   { key: 'shop', label: 'Shop page text', group: 'Shop' },
+  { key: 'studio', label: 'Studio text', group: 'Shop' },
+  { key: 'looks', label: 'Studio outfits (looks)', group: 'Shop' },
   { key: 'services', label: 'Services', group: 'Website', icon: 'code' },
   { key: 'doors', label: 'Home doors', group: 'Website' },
   { key: 'projects', label: 'Projects & portfolio', group: 'Website' },

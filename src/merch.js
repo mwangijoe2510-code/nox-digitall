@@ -118,3 +118,24 @@ export const products = [
     inStock: true,
   },
 ]
+
+// ── NOX Studio: the immersive shop. Looks = outfits shown in "Try the look". ──
+export const studio = {
+  brand: 'NOX Studio',
+  introLine: 'Step inside',
+  introHint: 'Drag, scroll or use the arrow keys to explore',
+  lookTitle: 'Try the Look.',
+  lookLede: 'Pick an outfit, choose your sizes, take the whole look home.',
+  railTitle: 'The Rail.',
+  railLede: 'Pull something off the rail and drop it in your bag.',
+  galleryTitle: 'The Gallery.',
+  ticker: ['Delivery across Kenya', 'Pay on delivery or M-Pesa', 'Order on WhatsApp', 'Hoodie + tee + cap = 10% off', 'Made for people who build things'],
+}
+
+export const looks = [
+  { id: 'night-shift', name: 'Night Shift', tag: 'Late-night builds', note: 'All black everything. Made for 2am deploys.', items: [{ slug: 'nox-hoodie', color: 'black' }, { slug: 'nox-tee', color: 'black' }, { slug: 'nox-cap', color: 'black' }] },
+  { id: 'chalk-lab', name: 'Chalk Lab', tag: 'Clean & bright', note: 'Fresh whites that make the NOX mark pop.', items: [{ slug: 'nox-hoodie', color: 'white' }, { slug: 'nox-tee', color: 'white' }, { slug: 'nox-cap', color: 'white' }] },
+  { id: 'concrete', name: 'Concrete Jungle', tag: 'City grey', note: 'Soft grey layers for long days in town.', items: [{ slug: 'nox-hoodie', color: 'grey' }, { slug: 'nox-tee', color: 'grey' }, { slug: 'nox-cap', color: 'grey' }] },
+  { id: 'split-screen', name: 'Split Screen', tag: 'Contrast', note: 'Black on top, white underneath, grey on your head.', items: [{ slug: 'nox-hoodie', color: 'black' }, { slug: 'nox-tee', color: 'white' }, { slug: 'nox-cap', color: 'grey' }] },
+  { id: 'street-pack', name: 'Street Pack', tag: 'Out and about', note: 'Hoodie, beanie and the fanny pack for hands-free days.', items: [{ slug: 'nox-hoodie', color: 'grey' }, { slug: 'nox-beanie', color: 'black' }, { slug: 'nox-fanny-pack', color: 'black' }] },
+]

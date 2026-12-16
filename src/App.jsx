@@ -30,6 +30,7 @@ const Demo = lazy(() => import('./pages/Demo.jsx'))
 const Shop = lazy(() => import('./pages/Shop.jsx'))
 const Product = lazy(() => import('./pages/Product.jsx'))
 const Admin = lazy(() => import('./admin/Admin.jsx'))
+const Studio = lazy(() => import('./pages/Studio.jsx'))
 
 function seen() {
   try {
@@ -157,6 +158,13 @@ export default function App() {
     return (
       <Suspense fallback={<div className="route-fallback" />}>
         <Admin />
+      </Suspense>
+    )
+  }
+  if (pathname === '/shop' || pathname.startsWith('/shop/')) {
+    return (
+      <Suspense fallback={<div className="route-fallback" style={{ background: '#0a0a0c' }} />}>
+        <Studio />
       </Suspense>
     )
   }

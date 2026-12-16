@@ -1,3 +1,13 @@
+# v11 – NOX Studio (the new shop)
+
+`/shop` is now its own full-screen world, separate from the website (no site menu; "Exit" returns to the site).
+- **Try the look**: outfits to browse (drag, scroll or arrow keys), pick sizes, add the whole look to the bag.
+- **The rail**: items hang and sway from a brass rail; tap one, pick a size, drop it in the bag.
+- **Gallery**: products float along a diagonal with mouse parallax; click the front one to open it.
+- **Product page**: drag to rotate, colours, sizes, "complete the look", product strip with blur transitions.
+- Curtain intro (once per visit), spotlight that follows the cursor, paper bag that squishes when items land.
+- Edit outfits in Admin → Shop → "Studio outfits (looks)" and the wording in "Studio text".
+
 # v10 – Shop, ICT services, admin panel
 
 ## What's new
