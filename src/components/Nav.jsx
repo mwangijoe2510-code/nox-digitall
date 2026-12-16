@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { nav, brand } from '../data.js'
 import Logo from './Logo.jsx'
 import { Icon } from './ui.jsx'
+import { NavBag } from './Bag.jsx'
 import { useLang } from '../lib/i18n.jsx'
 
 export default function Nav() {
@@ -33,7 +34,7 @@ export default function Nav() {
 
   return (
     <>
-      <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+      <header className={`nav ${scrolled || pathname.startsWith('/shop/') ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
         <div className="nav-inner">
           <Link to="/" className="nav-logo" aria-label="NOX Digital home">
             <Logo sub={false} />
@@ -45,6 +46,7 @@ export default function Nav() {
               </NavLink>
             ))}
           </nav>
+          <NavBag />
           <button className="lang" onClick={() => setLang(lang === 'en' ? 'sw' : 'en')} aria-label={lang === 'en' ? 'Badili kwenda Kiswahili' : 'Switch to English'}>
             {lang === 'en' ? 'SW' : 'EN'}
           </button>

@@ -32,7 +32,7 @@ export default function TopClock() {
     <div className="topbar" role="timer" aria-label="Current date and time">
       <div className="topbar-in">
         <span className="tb-live">
-          <i /> Taking new projects <b>·</b> <em>{brand?.phone || '+254 715 404 194'}</em>
+          <i /> Taking new projects <b>·</b> <em>{brand?.phone || '+254 789 716 065'}</em>
         </span>
         <span className="tb-clock">
           <span className="tb-date">{dateFmt.format(now)}</span>

@@ -7,8 +7,8 @@
 export const brand = {
   name: 'NOX Digital',
   tagline: 'Your Vision. Our Digital Solutions.',
-  phone: '+254 715 404 194',
-  whatsapp: '254715404194',
+  phone: '+254 789 716 065',
+  whatsapp: '254789716065',
   email: 'info@noxdigital.co.ke',
   location: 'Eldoret, Kenya',
   // Paste your Calendly / Cal.com link here to show a "Book a call" button that opens it.
@@ -31,6 +31,7 @@ export const nav = [
   { label: 'Services', to: '/services' },
   { label: 'Portfolio', to: '/portfolio' },
   { label: 'Work', to: '/work' },
+  { label: 'Shop', to: '/shop' },
   { label: 'Pricing', to: '/pricing' },
   { label: 'Journal', to: '/journal' },
   { label: 'Contact', to: '/contact' },
@@ -46,12 +47,15 @@ export const marquee = [
   'Branding',
   'Content',
   'Maintenance',
+  'CCTV',
+  'IT Support',
+  'Merch',
 ]
 
 export const stats = [
   { n: 10, s: '+', l: 'Years of experience' },
   { n: 50, s: '+', l: 'Happy clients' },
-  { n: 9, s: '', l: 'Digital services' },
+  { n: 11, s: '', l: 'Digital & ICT services' },
   { n: 6, s: '', l: 'Featured case studies' },
 ]
 
@@ -128,6 +132,43 @@ export const areas = [
 export const yr = (p) => (p.year ? ` · ${p.year}` : '')
 
 export const services = [
+  {
+    slug: 'cctv-security',
+    icon: 'camera',
+    title: 'CCTV & Security Systems',
+    text: 'CCTV installation, alarms and access control that keep your premises watched and safe.',
+    chips: ['CCTV installation', 'Remote phone viewing', 'Access control'],
+    long: 'Know what is happening at your shop, office, school or home, even when you are away. We survey your premises, design the right camera layout and install clean, reliable systems you can watch live from your phone.',
+    includes: [
+      'Site survey and camera layout design',
+      'IP and HD analog CCTV camera installation',
+      'DVR / NVR set-up with cloud and phone viewing',
+      'Alarm systems, motion sensors and electric fencing',
+      'Biometric and card access control, time and attendance',
+      'Intercoms, video doorbells and gate automation',
+      'Maintenance contracts and fast call-out repairs',
+    ],
+    forWho: 'Shops, offices, schools, farms, estates and homes that want round-the-clock peace of mind.',
+  },
+  {
+    slug: 'it-services',
+    icon: 'server',
+    title: 'ICT & IT Support',
+    text: 'Networks, Wi-Fi, computers, servers and everyday IT support so your team never stops.',
+    chips: ['Networks & Wi-Fi', 'Hardware supply', 'IT support plans'],
+    long: 'Most business downtime is an IT problem that was waiting to happen. We set up fast, secure networks, supply and repair the right hardware, and look after your systems so you can focus on running the business.',
+    includes: [
+      'Structured cabling, LAN and Wi-Fi network installation',
+      'Fibre and wireless internet connectivity set-up',
+      'Computers, laptops, printers and POS hardware supply',
+      'Computer and laptop repair, upgrades and servicing',
+      'Server, NAS and automatic backup set-up',
+      'Business email, Google Workspace and Microsoft 365',
+      'Antivirus, firewall and cyber-safety hardening',
+      'Monthly IT support plans with on-site visits',
+    ],
+    forWho: 'Offices, clinics, schools, hotels and growing businesses that need dependable IT without hiring a full team.',
+  },
   {
     slug: 'web-design',
     icon: 'code',
@@ -924,3 +965,56 @@ export const auditQuestions = [
   { q: 'Can customers do the main thing (enquire, book, order) in under a minute?', tip: 'Cut steps. Fewer fields, clearer buttons and no forced sign-ups.' },
   { q: 'Do you update your site or blog at least every few months?', tip: 'Fresh content shows you are active and gives Google more to rank.' },
 ]
+
+// The scroll-through doors on the home page. Each door groups some services (by slug).
+export const doors = [
+  {
+    id: 'web',
+    color: '#2f5597',
+    plate: ['WEB', '& STORES'],
+    title: 'Websites & Stores',
+    line: 'Sites and shops that turn visitors into customers',
+    slugs: ['web-design', 'ecommerce', 'maintenance'],
+  },
+  {
+    id: 'systems',
+    color: '#554e6b',
+    plate: ['SYSTEMS', '& APPS'],
+    title: 'Systems & Apps',
+    line: 'Software that runs the way your business runs',
+    slugs: ['pos-systems', 'mobile-apps'],
+  },
+  {
+    id: 'brand',
+    color: '#8bb79a',
+    plate: ['BRAND', '& CONTENT'],
+    title: 'Brand & Content',
+    line: 'A look and a voice people remember',
+    slugs: ['branding', 'content'],
+  },
+  {
+    id: 'growth',
+    color: '#cf5b22',
+    plate: ['SEARCH', '& GROWTH'],
+    title: 'Search & Growth',
+    line: 'Be found on Google, then be chosen',
+    slugs: ['seo', 'digital-marketing'],
+  },
+  {
+    id: 'ict',
+    color: '#8a2f3a',
+    plate: ['ICT', '& SECURITY'],
+    title: 'ICT & Security',
+    line: 'Cameras, networks and IT support that keep you running',
+    slugs: ['cctv-security', 'it-services'],
+  },
+]
+
+// Small site-wide settings editable from the admin panel.
+export const site = {
+  topbarText: 'Taking new projects',
+  announcement: '',
+  announcementLink: '/shop',
+  seoTitle: 'NOX Digital: Websites, Branding & Digital Solutions in Eldoret, Kenya',
+  seoDescription: 'NOX Digital builds websites, e-commerce, POS systems, mobile apps, branding, SEO and CCTV/IT solutions for businesses in Eldoret, Kenya and beyond.',
+}

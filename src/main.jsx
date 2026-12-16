@@ -12,15 +12,24 @@ import '@fontsource/space-mono/700.css'
 import './styles.css'
 import './signature.css'
 import './day.css'
+import './shop.css'
+import './kenya.css'
 import App from './App.jsx'
 import { LangProvider } from './lib/i18n.jsx'
+import { boot } from './lib/content.js'
+import { installEditMode } from './lib/editmode.js'
 
-createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <LangProvider>
-        <App />
-      </LangProvider>
-    </BrowserRouter>
-  </React.StrictMode>
-)
+const start = () =>
+  createRoot(document.getElementById('root')).render(
+    <React.StrictMode>
+      <BrowserRouter>
+        <LangProvider>
+          <App />
+        </LangProvider>
+      </BrowserRouter>
+    </React.StrictMode>
+  )
+
+// Load admin-made content first (max 600 ms) so visitors never see old text flash.
+installEditMode()
+Promise.race([boot(), new Promise((r) => setTimeout(r, 600))]).then(start, start)

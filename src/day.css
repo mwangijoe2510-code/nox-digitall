@@ -207,6 +207,7 @@ html[data-mode='day'] .door:nth-of-type(1) { --dc: #3d74ec !important; }
 html[data-mode='day'] .door:nth-of-type(2) { --dc: #a05ad8 !important; }
 html[data-mode='day'] .door:nth-of-type(3) { --dc: #14a89a !important; }
 html[data-mode='day'] .door:nth-of-type(4) { --dc: #ff7a3d !important; }
+html[data-mode='day'] .door:nth-of-type(5) { --dc: #e0455f !important; }
 html[data-mode='day'] .door .arch {
   background: linear-gradient(90deg, #2a2050, #4a3a86 50%, #2a2050);
 }

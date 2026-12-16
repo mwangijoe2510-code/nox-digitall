@@ -1,13 +1,31 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // Drag-to-compare slider. Pass any two React nodes (images or mockups).
-export default function BeforeAfter({ before, after, labels = ['Before', 'After'] }) {
+export default function BeforeAfter({ before, after, labels = ['Before', 'After'], intro = true }) {
   const [x, setX] = useState(50)
   const ref = useRef(null)
   const move = (clientX) => {
     const r = ref.current.getBoundingClientRect()
     setX(Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100)))
   }
+  // a one-off sweep when it scrolls into view so people see that it is draggable
+  useEffect(() => {
+    if (!intro || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      const t0 = performance.now()
+      const run = (t) => {
+        const k = (t - t0) / 2200
+        if (k >= 1) return setX(50)
+        setX(50 + Math.sin(k * Math.PI * 2) * 30 * (1 - k))
+        requestAnimationFrame(run)
+      }
+      requestAnimationFrame(run)
+    }, { threshold: 0.6 })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [intro])
   return (
     <div
       className="ba"

@@ -391,7 +391,7 @@ html.mode-fade *::after {
 
 /* ───── doors ───── */
 .doors {
-  height: 400vh;
+  height: 470vh;
   margin-top: -36px;
   border-radius: 36px 36px 0 0;
 }

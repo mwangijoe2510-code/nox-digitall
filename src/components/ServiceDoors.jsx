@@ -1,46 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { services } from '../data.js'
+import { services, doors } from '../data.js'
 import { Icon } from './ui.jsx'
 import { createScene, clamp, lerp, sstep } from '../lib/scene.js'
 
-// Your nine services, grouped behind four doors. Scroll to walk past them; click one to step inside.
-const DOORS = [
-  {
-    id: 'web',
-    color: '#2f5597',
-    plate: ['WEB', '& STORES'],
-    title: 'Websites & Stores',
-    line: 'Sites and shops that turn visitors into customers',
-    slugs: ['web-design', 'ecommerce', 'maintenance'],
-  },
-  {
-    id: 'systems',
-    color: '#554e6b',
-    plate: ['SYSTEMS', '& APPS'],
-    title: 'Systems & Apps',
-    line: 'Software that runs the way your business runs',
-    slugs: ['pos-systems', 'mobile-apps'],
-  },
-  {
-    id: 'brand',
-    color: '#8bb79a',
-    plate: ['BRAND', '& CONTENT'],
-    title: 'Brand & Content',
-    line: 'A look and a voice people remember',
-    slugs: ['branding', 'content'],
-  },
-  {
-    id: 'growth',
-    color: '#cf5b22',
-    plate: ['SEARCH', '& GROWTH'],
-    title: 'Search & Growth',
-    line: 'Be found on Google, then be chosen',
-    slugs: ['seo', 'digital-marketing'],
-  },
-].map((d) => ({ ...d, items: d.slugs.map((s) => services.find((x) => x.slug === s)).filter(Boolean) }))
-
 export default function ServiceDoors() {
+  const DOORS = doors.map((d) => ({ ...d, items: d.slugs.map((s) => services.find((x) => x.slug === s)).filter(Boolean) }))
+  // any service not placed behind a door still shows up (on the last door)
+  const placed = new Set(doors.flatMap((d) => d.slugs))
+  services.forEach((s) => !placed.has(s.slug) && DOORS[DOORS.length - 1]?.items.push(s))
   const navigate = useNavigate()
   const sec = useRef(null)
   const stage = useRef(null)
@@ -64,7 +32,8 @@ export default function ServiceDoors() {
       const desk = W >= 860
       const short = H < 560
       const dwF = Math.min((H * (desk ? (short ? 0.5 : 0.56) : 0.4)) / 2.15, W * (desk ? 0.2 : 0.42))
-      const dwO = Math.min(W * (desk ? 0.2 : 0.215), (H * (short ? 0.55 : 0.62)) / 2.15)
+      const nD = DOORS.length
+      const dwO = Math.min(W * (desk ? 0.2 : 0.215), (W * 0.92) / (nD * 1.16), (H * (short ? 0.55 : 0.62)) / 2.15)
       S.G = {
         W, H, desk, dwF, dhF: dwF * 2.15, dwO, sO: dwO / dwF,
         fx: desk ? W * 0.27 : W / 2,
@@ -135,7 +104,7 @@ export default function ServiceDoors() {
     return () => scene.destroy()
   }, [])
 
-  // Doors are laid out as 4 equal beats between 7% and 93% of the scroll range.
+  // Doors are laid out as equal beats between 7% and 93% of the scroll range.
   const doorProgress = (i) => 0.07 + (0.86 * (i + 0.5)) / DOORS.length
 
   const scrollToDoor = (i) => st.current.scene?.scrollToProgress(doorProgress(i))

@@ -3,6 +3,8 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'framer-motion'
 import { useLang } from './lib/i18n.jsx'
 import { brand } from './data.js'
+import { useContentVersion, track } from './lib/content.js'
+import { CartDrawer } from './components/Bag.jsx'
 import Loader from './components/Loader.jsx'
 import Nav from './components/Nav.jsx'
 import TopClock from './components/TopClock.jsx'
@@ -25,6 +27,9 @@ const Pricing = lazy(() => import('./pages/Pricing.jsx'))
 const Estimator = lazy(() => import('./pages/Estimator.jsx'))
 const Audit = lazy(() => import('./pages/Audit.jsx'))
 const Demo = lazy(() => import('./pages/Demo.jsx'))
+const Shop = lazy(() => import('./pages/Shop.jsx'))
+const Product = lazy(() => import('./pages/Product.jsx'))
+const Admin = lazy(() => import('./admin/Admin.jsx'))
 
 function seen() {
   try {
@@ -74,8 +79,11 @@ function RouteEffects() {
   )
 }
 
-export default function App() {
+function Site() {
   const { t } = useLang()
+  const ver = useContentVersion()
+  const loc = useLocation()
+  useEffect(() => track(loc.pathname), [loc.pathname])
   const [loading, setLoading] = useState(() => !seen())
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
@@ -99,10 +107,11 @@ export default function App() {
       <AnimatePresence>{loading && <Loader key="loader" onDone={done} />}</AnimatePresence>
       <RouteEffects />
       <motion.div className="progress" style={{ scaleX: progress }} />
-      <Nav />
-      <TopClock />
+      <Nav key={'n' + ver} />
+      <TopClock key={'t' + ver} />
       <ThemeCord />
-      <main id="main" tabIndex={-1}>
+      <CartDrawer />
+      <main id="main" tabIndex={-1} key={'m' + ver}>
         <Suspense fallback={<div className="route-fallback" />}>
         <Routes>
           <Route path="/" element={<Home ready={!loading} />} />
@@ -122,10 +131,12 @@ export default function App() {
           <Route path="/estimator" element={<Estimator />} />
           <Route path="/audit" element={<Audit />} />
           <Route path="/demo" element={<Demo />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/shop/:slug" element={<Product />} />
         </Routes>
         </Suspense>
       </main>
-      <Footer />
+      <Footer key={'f' + ver} />
       <a
         className="wa-fab"
         href={`https://wa.me/${brand.whatsapp}`}
@@ -138,4 +149,16 @@ export default function App() {
       </a>
     </MotionConfig>
   )
+}
+
+export default function App() {
+  const { pathname } = useLocation()
+  if (pathname.startsWith('/admin')) {
+    return (
+      <Suspense fallback={<div className="route-fallback" />}>
+        <Admin />
+      </Suspense>
+    )
+  }
+  return <Site />
 }

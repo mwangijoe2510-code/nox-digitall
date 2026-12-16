@@ -5,6 +5,7 @@ import StoryRoll from '../components/StoryRoll.jsx'
 import { AboutTeaser, HShowcase, Manifesto } from '../components/Showcase.jsx'
 import { Areas, CTA, FAQ, Head, Process, Why, useDocTitle } from '../components/shared.jsx'
 import Kenya from '../components/Kenya.jsx'
+import MerchTeaser from '../components/MerchTeaser.jsx'
 import { PostCard } from '../components/cards.jsx'
 import { Icon, Reveal } from '../components/ui.jsx'
 import { posts } from '../posts.js'
@@ -52,6 +53,7 @@ export default function Home({ ready }) {
       <ServiceDoors />
       <HShowcase />
       <StoryRoll />
+      <MerchTeaser />
       <Why />
       <Process num="04" />
       <Kenya />

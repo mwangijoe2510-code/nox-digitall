@@ -1,3 +1,24 @@
+# v10 – Shop, ICT services, admin panel
+
+## What's new
+- **/shop**: "The Rail" merch store (hoodies, tees, caps, snapback, beanie, fanny pack) with hanging cards, fly-to-bag animation, a paper-bag cart, bundle discount and WhatsApp checkout. Product pages have a drag-to-rotate 3D view from your renders.
+- **Two new services**: CCTV & Security and ICT / IT Support, plus a fifth ICT door on the home page.
+- **Phone** changed everywhere to +254 789 716 065.
+- **Designed for real Kenyan customers** section is now interactive.
+- **Admin panel** at `/admin` (default login `MyAdminNox` / `mwangi25`, change it in Settings).
+
+## Admin panel
+Edit visually (click any text or picture), every content section (products, services, projects, pricing, FAQs, brand, contact...), orders, colours for Day and Night, pictures, backup/import.
+
+### Going live (all visitors see your edits)
+1. Vercel project → Storage → add **Upstash Redis** (or KV). It adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+2. Redeploy. Settings in the admin shows "Connected". Login is then checked by the server and edits publish instantly.
+
+Without it the admin still works, but edits live only in the browser you edit from. You can export `content.json` from Settings, put it in `public/` and redeploy to publish without a database.
+
+## Placeholders to replace
+Merch prices, beanie / snapback / fanny-pack art (no renders yet) and the story timeline are placeholders. Edit them in the admin.
+
 # NOX Digital — React site
 
 Run locally: `npm install && npm run dev`  ·  Build: `npm run build` (upload the `dist/` folder to your hosting)

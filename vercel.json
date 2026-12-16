@@ -1,3 +1,3 @@
 {
-  "rewrites": [{ "source": "/((?!assets/|downloads/|work/).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!api/|assets/|downloads/|work/|merch/|content\\.json).*)", "destination": "/index.html" }]
 }

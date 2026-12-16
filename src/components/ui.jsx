@@ -29,6 +29,9 @@ const PATHS = {
   globe: 'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.500 18.400 12 21c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z',
   calendar: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
   send: 'M3 11l18-8-8 18-2-8-8-2z',
+  camera: 'M2 8l11-4 2.2 6L4.200 14zM15 7l6-2M8.500 15.500L7 20M5 20h6M18 12.500v3.500',
+  server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01M12 7h5M12 17h5',
+  bag: 'M5 8h14l1 12H4zM9 8V6a3 3 0 016 0v2',
 }
 
 export function Icon({ name, size = 22, stroke = 1.7, className = '' }) {
