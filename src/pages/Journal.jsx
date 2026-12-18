@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { CTA, PageHero, useDocTitle } from '../components/shared.jsx'
 import { PostCard } from '../components/cards.jsx'
-import { posts } from '../posts.js'
-
-const CATS = ['All', ...Array.from(new Set(posts.map((p) => p.category)))]
+import { livePosts } from '../posts.js'
 
 export default function Journal() {
   useDocTitle('Journal')
   const [c, setC] = useState('All')
+  const posts = livePosts()
+  const CATS = ['All', ...Array.from(new Set(posts.map((p) => p.category).filter(Boolean)))]
   const list = posts.filter((p) => c === 'All' || p.category === c)
   const [first, ...rest] = list
 

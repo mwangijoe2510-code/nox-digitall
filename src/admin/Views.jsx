@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SECTIONS, registry, defaults, state as cs, setCollection, resetCollection, isModified, setText, setImage, setStyle, setCss, importAll, resetAll, exportJSON, publish, useContentVersion } from '../lib/content.js'
 import { Editor, IconList, ImageField } from './Fields.jsx'
-import { loadOrders, setOrderStatus, deleteOrder, changeLogin, uploadImage, mediaLibrary, deleteMedia, isLocalToken, adminUser } from './adminApi.js'
+import { loadOrders, setOrderStatus, deleteOrder, downloadCsv, mailStatus, sendTestEmail, changeLogin, uploadImage, mediaLibrary, deleteMedia, isLocalToken, adminUser } from './adminApi.js'
 
 const kes = (n) => 'KES ' + Math.round(n || 0).toLocaleString('en-KE')
 
@@ -47,9 +47,12 @@ export function Orders() {
   const reload = () => loadOrders(live).then(setData)
   useEffect(() => { reload() }, [live])
   const list = data.orders.filter((o) => f === 'all' || o.status === f)
+  const [busy, setBusy] = useState('')
+  const doc = async (o, ext) => { setBusy(o.id + ext); try { const [{ downloadDoc }, { specs }] = await Promise.all([import('../lib/docs.js'), import('../lib/requests.js')]); await downloadDoc(specs.order(o), ext) } finally { setBusy('') } }
+  const csv = () => downloadCsv('nox-orders.csv', [['Order', 'Received', 'Status', 'Name', 'Phone', 'Location', 'Items', 'Total (KES)', 'Note'], ...list.map((o) => [o.id, new Date(o.createdAt).toISOString(), o.status, o.name, o.phone, o.location, o.items.map((i) => `${i.qty}x ${i.name}${i.size ? ' ' + i.size : ''}`).join('; '), o.total, o.note])])
   return (
     <div className="ad-page">
-      <div className="ad-page-h"><div><h1>Orders</h1><p>Merch orders from the shop · showing {data.source || '…'}</p></div><button className="ad-btn ghost" onClick={reload}>Refresh</button></div>
+      <div className="ad-page-h"><div><h1>Orders</h1><p>Merch orders from the shop · showing {data.source || '…'}</p></div><div className="ad-row-btns"><button className="ad-btn ghost" onClick={csv} disabled={!list.length}>Export CSV</button><button className="ad-btn ghost" onClick={reload}>Refresh</button></div></div>
       {!live ? <div className="ad-banner">Live storage is not connected, so only orders placed in <b>this browser</b> show here. Every order still reaches you on WhatsApp. See Settings → Live storage to see all orders from every customer.</div> : null}
       <div className="ad-chips">{['all', ...STATUSES].map((s) => <button key={s} className={f === s ? 'on' : ''} onClick={() => setF(s)}>{s}{s === 'all' ? ` (${data.orders.length})` : ` (${data.orders.filter((o) => o.status === s).length})`}</button>)}</div>
       {list.length === 0 ? <div className="ad-card"><p className="ad-empty">No orders here yet.</p></div> : list.map((o) => (
@@ -60,6 +63,8 @@ export function Orders() {
           {o.note ? <p className="tiny">Note: {o.note}</p> : null}
           <div className="ad-row-btns">
             <select className="ad-in sm" value={o.status} onChange={async (e) => { await setOrderStatus(o.id, e.target.value, live); reload() }}>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
+            <button className="ad-btn sm ghost" disabled={busy === o.id + 'pdf'} onClick={() => doc(o, 'pdf')}>{busy === o.id + 'pdf' ? '…' : '⬇ PDF'}</button>
+            <button className="ad-btn sm ghost" disabled={busy === o.id + 'docx'} onClick={() => doc(o, 'docx')}>{busy === o.id + 'docx' ? '…' : '⬇ Word'}</button>
             {o.phone ? <a className="ad-btn sm" target="_blank" rel="noreferrer" href={`https://wa.me/${String(o.phone).replace(/\D/g, '').replace(/^0/, '254')}?text=${encodeURIComponent(`Hi ${o.name || ''}, this is NOX Digital about your order ${o.id}.`)}`}>Reply on WhatsApp</a> : null}
             <button className="ad-btn sm ghost danger" onClick={async () => { if (confirm('Delete this order?')) { await deleteOrder(o.id, live); reload() } }}>Delete</button>
           </div>
@@ -206,6 +211,9 @@ export function Settings() {
   const [f, setF] = useState({ currentUser: adminUser() || 'MyAdminNox', currentPassword: '', newUser: '', newPassword: '', again: '' })
   const [msg, setMsg] = useState({ t: '', ok: false })
   const [pub, setPub] = useState('')
+  const [mail, setMail] = useState(undefined)
+  const [mailMsg, setMailMsg] = useState('')
+  useEffect(() => { mailStatus().then(setMail) }, [])
   const file = useRef()
   const download = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportJSON()], { type: 'application/json' })); a.download = 'content.json'; a.click() }
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
@@ -241,6 +249,22 @@ export function Settings() {
             <><button className="ad-btn" onClick={async () => { setPub('Publishing…'); try { await publish(); setPub('Published to the live site ✓') } catch (e) { setPub(e.message) } }}>Publish now</button> {pub ? <span className="tiny">{pub}</span> : null}</>
           )}
           {isLocalToken() ? <p className="tiny warn">You are signed in with the local login. It only keeps casual visitors out of this screen in this browser; it is not real security. With live storage connected, the server checks your password.</p> : null}
+        </section>
+        <section className="ad-card">
+          <h3>Order & request emails</h3>
+          <p className={'ad-status ' + (mail?.emailConfigured ? 'on' : 'off')}>{mail === undefined ? '… checking' : mail?.emailConfigured ? `● Email is on. Requests are sent to ${mail.to}` : '○ Email is not set up yet'}</p>
+          <p className="tiny">Every order, enquiry, quote and audit request is turned into a branded PDF and Word document and emailed to the address below, with both files attached.</p>
+          <label className="ad-form">Notification email (also shown on the website)<input className="ad-in" value={registry.brand?.email || ''} onChange={(e) => setCollection('brand', { ...registry.brand, email: e.target.value })} placeholder="info@noxdigital.co.ke" /></label>
+          <p className="tiny">On the server, <code>MAIL_TO</code> (if set) wins, then this address. Customers can never choose the recipient.</p>
+          {!mail?.emailConfigured ? (
+            <ol className="ad-steps">
+              <li>Create a free account at <b>resend.com</b> and verify your domain (or use their test sender).</li>
+              <li>In Vercel → Settings → Environment Variables add <code>RESEND_API_KEY</code>, and optionally <code>MAIL_FROM</code> and <code>MAIL_TO</code>.</li>
+              <li>Redeploy, then press the test button below.</li>
+            </ol>
+          ) : null}
+          <div className="ad-row-btns"><button className="ad-btn" disabled={!mail || mailMsg === '…'} onClick={async () => { setMailMsg('…'); const r = await sendTestEmail(); setMailMsg(r.ok || r.emailed ? 'Test email sent ✓ Check your inbox.' : r.error || 'Could not send') }}>Send test email</button>{mailMsg && mailMsg !== '…' ? <span className="tiny">{mailMsg}</span> : null}</div>
+          {mail === null ? <p className="tiny warn">Sign in with live storage connected to test email. Locally the site still lets customers download their documents.</p> : null}
         </section>
         <section className="ad-card">
           <h3>Backup & publish without a server</h3>

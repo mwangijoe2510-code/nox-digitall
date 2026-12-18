@@ -27,6 +27,7 @@ const Pricing = lazy(() => import('./pages/Pricing.jsx'))
 const Estimator = lazy(() => import('./pages/Estimator.jsx'))
 const Audit = lazy(() => import('./pages/Audit.jsx'))
 const Demo = lazy(() => import('./pages/Demo.jsx'))
+const Prototypes = lazy(() => import('./pages/Prototypes.jsx'))
 const Shop = lazy(() => import('./pages/Shop.jsx'))
 const Product = lazy(() => import('./pages/Product.jsx'))
 const Admin = lazy(() => import('./admin/Admin.jsx'))
@@ -132,6 +133,7 @@ function Site() {
           <Route path="/estimator" element={<Estimator />} />
           <Route path="/audit" element={<Audit />} />
           <Route path="/demo" element={<Demo />} />
+          <Route path="/prototypes" element={<Prototypes />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/shop/:slug" element={<Product />} />
         </Routes>

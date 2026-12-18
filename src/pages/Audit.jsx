@@ -5,6 +5,8 @@ import { Icon, Reveal } from '../components/ui.jsx'
 import BookCall from '../components/Book.jsx'
 import { auditQuestions as Q, brand } from '../data.js'
 import { waLink } from '../lib/money.js'
+import QuickRequest from '../components/QuickRequest.jsx'
+import { specs } from '../lib/requests.js'
 
 export default function Audit() {
   useDocTitle('Free website audit')
@@ -66,6 +68,10 @@ export default function Audit() {
                   </li>
                 ))}
               </ul>
+              <div className="audit-req">
+                <h3>Get a free expert review</h3>
+                <QuickRequest site label="Send my audit to NOX" title="Audit request sent" placeholderNote="What worries you most about your website?" build={(c) => specs.audit({ score, grade, gaps: gaps.map((g) => g.q) }, c)} />
+              </div>
               <div className="phero-actions">
                 <a className="btn btn-dark btn-lg" href={waLink(brand.whatsapp, msg)} target="_blank" rel="noreferrer">
                   <Icon name="whatsapp" size={18} /> Get help fixing this

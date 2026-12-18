@@ -189,6 +189,7 @@ export default function Demo() {
           <a className="btn btn-outline-light btn-lg" href="/downloads/nox-agrovet-pos-demo.html" download>
             Download the demo
           </a>
+          <Link className="btn btn-outline-light btn-lg" to="/prototypes">More prototypes</Link>
         </div>
       </PageHero>
 

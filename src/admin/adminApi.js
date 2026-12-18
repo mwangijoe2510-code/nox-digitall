@@ -147,3 +147,40 @@ export async function loadViews() {
     return r.ok && j.days ? j.days : null
   } catch { return null }
 }
+
+// ── requests (enquiries, quotes, audits) ──
+const authH = () => ({ 'content-type': 'application/json', authorization: 'Bearer ' + getToken() })
+export async function loadRequests(live) {
+  const local = (ls.get('nox-requests-local') || []).filter((r) => r.kind !== 'order')
+  if (!live || isLocalToken()) return { items: local, source: 'this browser' }
+  try {
+    const r = await fetch('/api/requests', { headers: authH(), cache: 'no-store' })
+    const j = await r.json()
+    if (r.ok && j.configured !== false) {
+      const seen = new Set((j.requests || []).map((x) => x.id))
+      return { items: [...(j.requests || []), ...local.filter((x) => !seen.has(x.id))].sort((a, b) => b.createdAt - a.createdAt), source: 'live store' }
+    }
+  } catch { /* fall through */ }
+  return { items: local, source: 'this browser' }
+}
+export async function setRequestStatus(id, status, live) {
+  ls.set('nox-requests-local', (ls.get('nox-requests-local') || []).map((o) => (o.id === id ? { ...o, status } : o)))
+  if (live && !isLocalToken()) await fetch('/api/requests', { method: 'PATCH', headers: authH(), body: JSON.stringify({ id, status }) })
+}
+export async function deleteRequest(id, live) {
+  ls.set('nox-requests-local', (ls.get('nox-requests-local') || []).filter((o) => o.id !== id))
+  if (live && !isLocalToken()) await fetch('/api/requests', { method: 'DELETE', headers: authH(), body: JSON.stringify({ id }) })
+}
+export async function mailStatus() {
+  if (isLocalToken()) return null
+  try { const r = await fetch('/api/send', { headers: authH(), cache: 'no-store' }); return r.ok ? await r.json() : null } catch { return null }
+}
+export async function sendTestEmail() {
+  const r = await fetch('/api/send', { method: 'POST', headers: authH(), body: JSON.stringify({ action: 'test' }) })
+  return r.json().catch(() => ({ error: 'No response' }))
+}
+export function downloadCsv(name, rows) {
+  const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"'
+  const blob = new Blob(['\ufeff' + rows.map((r) => r.map(esc).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' })
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+}

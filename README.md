@@ -1,3 +1,12 @@
+# v12 – Documents, admin, journal, prototypes
+
+- **Branded PDF + Word documents.** Every order, enquiry, quote request and audit request becomes a professional PDF and Word file (NOX logo, theme colours). The customer can download both straight away and the company receives them by email.
+- **Email setup (needed for the email part).** Create a free account at resend.com, verify your domain, then in Vercel → Settings → Environment Variables add `RESEND_API_KEY` (and optionally `MAIL_FROM`, `MAIL_TO`) and redeploy. Admin → Settings has a "Send test email" button. Without a key the site still works: customers get their downloads, requests are stored (when KV is connected) and can be sent by WhatsApp. The recipient is server-side only; visitors cannot choose it.
+- **Admin in the site theme** (day/night, same palette). New: Requests inbox, Journal manager (write, edit, draft, publish, delete, cover images), PDF/Word/CSV export on orders, setup checklist, Ctrl+K quick jump.
+- **Local mode vs live mode.** Without Upstash/KV the admin login is only a screen lock in your own browser and edits are saved in that browser. Connect KV (see above) so the login is checked on the server and edits publish for every visitor. Change the default MyAdminNox / mwangi25 in Settings.
+- **Built for Kenya + before/after** redesigned (all NOX Digital, compact, theme aware).
+- **/prototypes:** live device-frame previews and downloads of a working POS and a business website (`public/downloads/`).
+
 # v11 – NOX Studio (the new shop)
 
 `/shop` is now its own full-screen world, separate from the website (no site menu; "Exit" returns to the site).

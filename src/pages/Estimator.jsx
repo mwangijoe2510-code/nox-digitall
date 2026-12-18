@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { CTA, PageHero, useDocTitle } from '../components/shared.jsx'
 import { Icon, Reveal } from '../components/ui.jsx'
 import BookCall from '../components/Book.jsx'
+import QuickRequest from '../components/QuickRequest.jsx'
+import { specs } from '../lib/requests.js'
 import { brand, estimator as E } from '../data.js'
 import { kes, waLink } from '../lib/money.js'
 
@@ -97,9 +99,12 @@ export default function Estimator() {
             <p>
               For a <strong>{t.label.toLowerCase()}</strong>. This is a guide, not a final quote. After a quick chat we’ll send a fixed written price.
             </p>
-            <a className="btn btn-light btn-lg" href={waLink(brand.whatsapp, summary)} target="_blank" rel="noreferrer">
-              <Icon name="whatsapp" size={18} /> Send this to NOX
-            </a>
+            <QuickRequest
+              label="Request this quote"
+              title="Quote request sent"
+              build={(c) => specs.quote({ type: t.label, timeline: E.speed.find((x) => x.id === speed).label, low, high, lines: [[t.label, kes(t.base)], ...(showPages ? [[E.pages.find((p) => p.id === pages).label, 'included in range']] : []), ...E.extras.filter((x) => extras.includes(x.id)).map((x) => [x.label, 'extra']), [E.speed.find((x) => x.id === speed).label, 'timeline']] }, { name: c.name, phone: c.phone, email: c.email, note: c.note })}
+            />
+            <a className="est-link" href={waLink(brand.whatsapp, summary)} target="_blank" rel="noreferrer">Or just message us on WhatsApp →</a>
             <BookCall />
             <Link to="/pricing" className="est-link">
               See all packages →

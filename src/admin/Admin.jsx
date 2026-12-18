@@ -5,6 +5,9 @@ import { SECTIONS, state as cs, useContentVersion, schedulePublish, isModified }
 import { login, logout, sessionValid, adminUser, isLocalToken, getToken } from './adminApi.js'
 import Dashboard from './Dashboard.jsx'
 import { Collection, Orders, Visual, Texts, Theme, Media, Settings } from './Views.jsx'
+import { Journal, Requests } from './Manage.jsx'
+import { loadRequests, loadOrders } from './adminApi.js'
+import { registry } from '../lib/content.js'
 
 const GROUPS = ['Shop', 'Website', 'Pricing', 'Settings']
 
@@ -35,6 +38,26 @@ function Login({ onDone }) {
   )
 }
 
+function Palette({ close, go }) {
+  const [q, setQ] = useState('')
+  const [i, setI] = useState(0)
+  const items = [
+    ['Dashboard', '/admin'], ['Edit visually', '/admin/visual'], ['Orders', '/admin/orders'], ['Requests inbox', '/admin/requests'], ['Journal: manage articles', '/admin/journal'], ['Journal: write new article', '/admin/journal'],
+    ['Text & picture edits', '/admin/texts'], ['Colours & theme', '/admin/theme'], ['Pictures', '/admin/media'], ['Settings & login', '/admin/settings'],
+    ...SECTIONS.filter((s) => s.key !== 'posts').map((s) => [s.label, '/admin/c/' + s.key, s.group]),
+  ]
+  const list = items.filter((x) => x[0].toLowerCase().includes(q.toLowerCase())).slice(0, 12)
+  useEffect(() => { setI(0) }, [q])
+  return (
+    <div className="ad-pal" onMouseDown={(e) => e.target === e.currentTarget && close()}>
+      <div>
+        <input autoFocus placeholder="Jump to… (orders, journal, pricing, colours)" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowDown') { e.preventDefault(); setI((v) => Math.min(list.length - 1, v + 1)) } else if (e.key === 'ArrowUp') { e.preventDefault(); setI((v) => Math.max(0, v - 1)) } else if (e.key === 'Enter' && list[i]) go(list[i][1]) }} />
+        <ul>{list.map((x, n) => <li key={x[0]} className={n === i ? 'on' : ''}><button onMouseEnter={() => setI(n)} onClick={() => go(x[1])}><span>{x[0]}</span><small>{x[2] || 'page'}</small></button></li>)}{list.length === 0 ? <li><button disabled>No match</button></li> : null}</ul>
+      </div>
+    </div>
+  )
+}
+
 export default function Admin() {
   const [authed, setAuthed] = useState(sessionValid())
   const [notice, setNotice] = useState(null)
@@ -43,11 +66,27 @@ export default function Admin() {
   const nav = useNavigate()
   const [menu, setMenu] = useState(false)
   const [open, setOpen] = useState({ Shop: true, Website: true })
-  const [theme, setTheme] = useState(() => { try { return localStorage.getItem('nox-admin-theme') || 'dark' } catch { return 'dark' } })
+  const [mode, setModeState] = useState(() => { try { return localStorage.getItem('nox-mode') === 'night' ? 'night' : 'day' } catch { return 'day' } })
+  const [counts, setCounts] = useState({ req: 0, ord: 0 })
+  const [pal, setPal] = useState(false)
   const [save, setSave] = useState('')
   const first = useRef(true)
   const html = document.documentElement
 
+  useEffect(() => {
+    html.dataset.mode = mode
+    try { localStorage.setItem('nox-mode', mode) } catch { /* ignore */ }
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', mode === 'night' ? '#0e0d14' : '#2a1f4d')
+  }, [mode])
+  useEffect(() => {
+    const k = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPal((v) => !v) } }
+    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
+  }, [])
+  useEffect(() => {
+    if (!authed) return
+    const live = cs.mode === 'remote'
+    Promise.all([loadRequests(live), loadOrders(live)]).then(([r, o]) => setCounts({ req: r.items.filter((x) => x.status === 'new').length, ord: o.orders.filter((x) => x.status === 'new').length })).catch(() => {})
+  }, [authed, pathname])
   useEffect(() => {
     document.title = 'NOX Admin'
     html.classList.add('is-admin')
@@ -74,6 +113,8 @@ export default function Admin() {
   if (view === 'dashboard') body = <Dashboard />
   else if (view === 'visual') body = <Visual />
   else if (view === 'orders') body = <Orders />
+  else if (view === 'requests') body = <Requests />
+  else if (view === 'journal') body = <Journal />
   else if (view === 'texts') body = <Texts />
   else if (view === 'theme') body = <Theme />
   else if (view === 'media') body = <Media />
@@ -88,18 +129,20 @@ export default function Admin() {
   const saveTxt = save === 'saving' ? 'Publishing…' : save === 'live' ? 'Live ✓' : save.startsWith('error') ? 'Not published' : save === 'local' ? 'Saved in this browser' : cs.mode === 'remote' ? 'Live storage on' : 'Local mode'
 
   return (
-    <div data-no-patch className={'ad-app ' + (theme === 'light' ? 'light' : '')}>
+    <div data-no-patch className="ad-app">
       <div className={'ad-scrim' + (menu ? ' on' : '')} onClick={() => setMenu(false)} />
       <aside className={'ad-side' + (menu ? ' open' : '')}>
         <div className="ad-logo"><span>N</span><b>NOX</b><i>admin</i></div>
         <div className="ad-navlist">
           {link('/admin', 'Dashboard', '◧')}
           {link('/admin/visual', 'Edit visually', '✎')}
-          {link('/admin/orders', 'Orders', '▤')}
+          {link('/admin/orders', 'Orders', '▤', counts.ord ? <em className="ad-dot n">{counts.ord}</em> : null)}
+          {link('/admin/requests', 'Requests', '✉', counts.req ? <em className="ad-dot n">{counts.req}</em> : null)}
+          {link('/admin/journal', 'Journal', '✦', <em className="ad-dot n" style={{ background: 'rgba(255,243,226,.16)', color: 'inherit' }}>{registry.posts.length}</em>)}
           {GROUPS.map((g) => (
             <div className="ad-grp" key={g}>
               <button className={'ad-nav grp' + (open[g] ? ' open' : '')} onClick={() => setOpen({ ...open, [g]: !open[g] })}><span className="ad-ico">{open[g] ? '▾' : '▸'}</span><span>{g === 'Settings' ? 'Brand & settings' : g}</span></button>
-              {open[g] ? <div className="ad-sub">{SECTIONS.filter((s) => s.group === g).map((s) => link('/admin/c/' + s.key, s.label, '•', isModified(s.key) ? <em className="ad-dot" title="Edited" /> : null))}</div> : null}
+              {open[g] ? <div className="ad-sub">{SECTIONS.filter((s) => s.group === g && s.key !== 'posts').map((s) => link('/admin/c/' + s.key, s.label, '•', isModified(s.key) ? <em className="ad-dot" title="Edited" /> : null))}</div> : null}
             </div>
           ))}
           {link('/admin/texts', 'Text & picture edits', '¶')}
@@ -114,14 +157,16 @@ export default function Admin() {
           <button className="ad-burger" onClick={() => setMenu(true)} aria-label="Menu">☰</button>
           <div className={'ad-save ' + (save.startsWith('error') ? 'err' : save === 'live' ? 'ok' : '')} title={save.startsWith('error') ? save.slice(6) : ''}><i />{saveTxt}</div>
           <div className="ad-top-r">
-            <button className="ad-btn sm ghost" onClick={() => { const n = theme === 'light' ? 'dark' : 'light'; setTheme(n); try { localStorage.setItem('nox-admin-theme', n) } catch { /* ignore */ } }}>{theme === 'light' ? '☾' : '☀'}</button>
-            <a className="ad-btn sm" href="/" target="_blank" rel="noreferrer">View site ↗</a>
+            <button className="ad-btn sm ghost" onClick={() => setPal(true)} title="Search and jump (Ctrl+K)">⌕<span className="ad-kbd lbl-k"> Ctrl K</span></button>
+            <button className="ad-btn sm ghost" onClick={() => setModeState(mode === 'night' ? 'day' : 'night')} title="Switch day / night, same as the website" aria-label="Toggle day and night">{mode === 'night' ? '☀' : '☾'}<span className="lbl">{mode === 'night' ? ' Day' : ' Night'}</span></button>
+            <a className="ad-btn sm" href="/" target="_blank" rel="noreferrer">↗<span className="lbl"> View site</span></a>
             <span className="ad-user">{adminUser() || 'Admin'}</span>
           </div>
         </header>
         {notice ? <div className="ad-banner top">{notice} <Link to="/admin/settings">Open settings</Link> <button onClick={() => setNotice(null)}>✕</button></div> : null}
         <div className="ad-body" key={pathname}>{body}</div>
       </main>
+      {pal ? <Palette close={() => setPal(false)} go={(to) => { setPal(false); nav(to) }} /> : null}
     </div>
   )
 }

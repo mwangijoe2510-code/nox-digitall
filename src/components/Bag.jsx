@@ -7,6 +7,8 @@ import { brand } from '../data.js'
 import { shop } from '../merch.js'
 import { Icon } from './ui.jsx'
 import { MerchArt } from './Merch.jsx'
+import RequestDone from './RequestDone.jsx'
+import { sendRequest, specs } from '../lib/requests.js'
 
 /* The "lift off the rail and drop into the bag" animation.
    A ghost copy of the product card lifts, tilts, arcs across the screen and shrinks into the bag. */
@@ -111,6 +113,7 @@ export function CartDrawer() {
   const { pathname } = useLocation()
   const [form, setForm] = useState({ name: '', phone: '', location: '', note: '' })
   const [done, setDone] = useState(null)
+  const [busy, setBusy] = useState(false)
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
   useEffect(() => cart.close(), [pathname])
@@ -127,12 +130,13 @@ export function CartDrawer() {
 
   const submit = async (e) => {
     e.preventDefault()
-    if (!c.items.length) return
+    if (!c.items.length || busy) return
+    setBusy(true)
     const order = await placeOrder(form)
-    const url = `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(buildOrderText({ ...order, items: order.items }))}`
-    setDone({ order, url })
+    const result = await sendRequest(specs.order(order))
+    setDone({ order, result })
     cart.clear()
-    window.open(url, '_blank', 'noopener')
+    setBusy(false)
   }
 
   return (
@@ -156,11 +160,7 @@ export function CartDrawer() {
 
             {done ? (
               <div className="drawer-done">
-                <div className="done-mark"><Icon name="check" size={34} stroke={2.4} /></div>
-                <h3>Order {done.order.id} sent</h3>
-                <p>WhatsApp should have opened with your order so we can confirm delivery and payment. If it did not, tap below.</p>
-                <a className="btn btn-dark btn-lg" href={done.url} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={18} /> Open WhatsApp</a>
-                <button className="btn btn-ghost" onClick={() => setDone(null)}>Keep shopping</button>
+                <RequestDone result={done.result} title={`Order ${done.order.id} sent`} onAgain={() => setDone(null)} againLabel="Keep shopping" />
               </div>
             ) : c.items.length === 0 ? (
               <div className="drawer-empty">
@@ -206,7 +206,8 @@ export function CartDrawer() {
                   <label><span>Delivery location</span><input value={form.location} onChange={set('location')} placeholder="Town, estate or pickup" required /></label>
                   <label><span>Note (optional)</span><input value={form.note} onChange={set('note')} placeholder="Anything we should know?" /></label>
                 </div>
-                <button className="btn btn-dark btn-lg place" type="submit"><Icon name="whatsapp" size={18} /> Order on WhatsApp</button>
+                <button className="btn btn-dark btn-lg place" type="submit" disabled={busy}><Icon name="send" size={18} /> {busy ? 'Preparing your order…' : 'Place order'}</button>
+                <p className="dnote mono">You get a PDF and Word copy of your order. We get it by email and confirm on WhatsApp.</p>
                 <button type="button" className="clear mono" onClick={() => cart.clear()}>Empty bag</button>
               </form>
             )}

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { brand, services } from '../data.js'
 import { Icon } from './ui.jsx'
+import RequestDone from './RequestDone.jsx'
+import { sendRequest, specs } from '../lib/requests.js'
 
 const BUDGETS = ['Not sure yet', 'Small: simple site or design', 'Medium: full website or store', 'Large: custom system or app']
 const TIMELINES = ['Flexible', 'As soon as possible', 'Within a month', 'In 2–3 months']
@@ -10,7 +12,8 @@ export default function ContactForm() {
   const [params] = useSearchParams()
   const [picked, setPicked] = useState([])
   const [f, setF] = useState({ name: '', contact: '', budget: BUDGETS[0], timeline: TIMELINES[0], message: '' })
-  const [sent, setSent] = useState(false)
+  const [res, setRes] = useState(null)
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     const s = services.find((x) => x.slug === params.get('service'))
@@ -31,20 +34,17 @@ export default function ContactForm() {
       .filter(Boolean)
       .join('\n')
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
+    setBusy(true)
     if (brand.formEndpoint) {
-      // also save the enquiry (Formspree-compatible); WhatsApp still opens either way
-      fetch(brand.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...f, services: picked.join(', '), message: text() }),
-      }).catch(() => {})
+      fetch(brand.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...f, services: picked.join(', '), message: text() }) }).catch(() => {})
     }
-    window.open(`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(text())}`, '_blank', 'noopener')
-    setSent(true)
+    setRes(await sendRequest(specs.enquiry(f, picked)))
+    setBusy(false)
   }
 
+  if (res) return <RequestDone result={res} title="Enquiry sent" onAgain={() => setRes(null)} againLabel="Send another" />
   return (
     <form className="form" onSubmit={submit}>
       <fieldset>
@@ -90,9 +90,12 @@ export default function ContactForm() {
         <textarea rows="4" value={f.message} onChange={set('message')} placeholder="What are you building? Who is it for? Any examples you like?" />
       </label>
       <div className="form-actions">
-        <button type="submit" className="btn btn-light btn-lg">
-          <Icon name="whatsapp" size={18} /> Send on WhatsApp
+        <button type="submit" className="btn btn-light btn-lg" disabled={busy}>
+          <Icon name="send" size={18} /> {busy ? 'Preparing…' : 'Send enquiry'}
         </button>
+        <a className="btn btn-outline-light btn-lg" href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(text())}`} target="_blank" rel="noreferrer">
+          <Icon name="whatsapp" size={18} /> WhatsApp instead
+        </a>
         <a
           className="btn btn-outline-light btn-lg"
           href={`mailto:${brand.email}?subject=${encodeURIComponent('New project enquiry')}&body=${encodeURIComponent(text())}`}
@@ -100,7 +103,6 @@ export default function ContactForm() {
           <Icon name="mail" size={18} /> Email instead
         </a>
       </div>
-      {sent && <p className="form-sent">Opening WhatsApp. Your message is ready to send. We usually reply on WhatsApp within 2 hours.</p>}
     </form>
   )
 }

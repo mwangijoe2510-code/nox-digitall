@@ -8,7 +8,7 @@ import Kenya from '../components/Kenya.jsx'
 import MerchTeaser from '../components/MerchTeaser.jsx'
 import { PostCard } from '../components/cards.jsx'
 import { Icon, Reveal } from '../components/ui.jsx'
-import { posts } from '../posts.js'
+import { livePosts } from '../posts.js'
 import { testimonials } from '../data.js'
 
 function Tools() {
@@ -67,7 +67,7 @@ export default function Home({ ready }) {
             <span className="dim">putting to work.</span>
           </Head>
           <div className="post-grid">
-            {posts.slice(0, 3).map((p, i) => (
+            {livePosts().slice(0, 3).map((p, i) => (
               <PostCard key={p.slug} post={p} delay={i * 0.08} />
             ))}
           </div>

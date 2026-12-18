@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff3e2">
+<title>Savanna Bakes · business website prototype by NOX Digital</title>
+<meta name="description" content="A working prototype of a small-business website with an online catalogue, cart, WhatsApp ordering and a contact form. Built by NOX Digital.">
+<style>
+:root{--paper:#fff3e2;--card:#fff;--ink:#2a1f4d;--mute:#6d6490;--line:rgba(42,31,77,.14);--sun:#f5a524;--coral:#ff6b4a;--teal:#14a89a;--sky:#5b8def;--shadow:0 20px 40px -24px rgba(42,31,77,.4)}
+[data-mode=night]{--paper:#0e0d14;--card:#17151f;--ink:#f4efe6;--mute:#a199bd;--line:rgba(244,239,230,.13);--shadow:0 20px 40px -24px #000}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:16px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:0}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.brand{font:800 22px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.04em;text-decoration:none;display:flex;gap:8px;align-items:center}.brand i{width:32px;height:32px;border-radius:11px;background:var(--sun);color:#2a1f4d;display:grid;place-items:center;font-style:normal}
+.links{display:flex;gap:6px;margin-left:auto}.links a{padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}.links a:hover{background:var(--line)}
+.ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;position:relative;font-size:17px}
+.ic b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:99px;background:var(--coral);color:#fff;font:800 11px system-ui;display:grid;place-items:center;padding:0 5px}
+.burger{display:none}
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(30px,5vw,60px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,70px);align-items:center}
+.tag{display:inline-block;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:16px}
+.hero h1{font-size:clamp(40px,7vw,86px)}.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62%)}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:var(--mute);max-width:46ch;margin:20px 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;border:0;background:var(--sun);color:#2a1f4d;font-weight:800;text-decoration:none;box-shadow:0 14px 26px -12px rgba(245,165,36,.9);transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}.btn.wa{background:#25a35a;color:#fff;box-shadow:0 14px 26px -12px rgba(37,163,90,.8)}
+.art{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}.art i{position:absolute;border-radius:36px;display:grid;place-items:center;font-style:normal}
+.art .a{inset:4% 22% 26% 2%;background:linear-gradient(160deg,#2a1f4d,#7b3a8e);transform:rotate(-6deg);font-size:clamp(60px,10vw,120px)}.art .b{inset:20% 2% 6% 28%;background:var(--sun);transform:rotate(5deg);font-size:clamp(70px,12vw,140px)}.art .c{inset:50% 50% 2% 6%;background:var(--teal);transform:rotate(-3deg);font-size:clamp(40px,7vw,80px);border-radius:26px}
+.chipsrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.chipsrow span{padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:600}
+section{padding:clamp(40px,6vw,84px) 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}.sh h2{font-size:clamp(30px,4.5vw,54px)}.sh p{margin:8px 0 0;color:var(--mute);max-width:50ch}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.filters button{flex:none;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600}.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}.item:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.item .pic{aspect-ratio:4/3;display:grid;place-items:center;font-size:72px;background:var(--bg,var(--sun))}
+.item .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}.item h3{font-size:20px}.item p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.item .ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.item .pr{font:800 19px "Bricolage Grotesque",system-ui,sans-serif}
+.add{padding:9px 18px;border-radius:99px;border:0;background:var(--ink);color:var(--paper);font-weight:700;transition:.2s}.add:hover{background:var(--sun);color:#2a1f4d}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.step{padding:24px;border-radius:26px;background:var(--card);border:1px solid var(--line);counter-increment:s}.step::before{content:counter(s,decimal-leading-zero);font:800 40px "Bricolage Grotesque",system-ui,sans-serif;color:var(--sun)}.step h3{font-size:22px;margin:6px 0}.step p{margin:0;color:var(--mute);font-size:15px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;background:#2a1f4d;color:#fff3e2;border-radius:36px;padding:clamp(26px,5vw,64px)}.about p{color:rgba(255,243,226,.78)}.about .stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.about .stats b{display:block;font:800 36px "Bricolage Grotesque",system-ui,sans-serif;color:var(--sun)}.about .stats span{font-size:13px;opacity:.75}
+.about .bx{aspect-ratio:5/4;border-radius:26px;background:linear-gradient(135deg,var(--sun),var(--coral));display:grid;place-items:center;font-size:clamp(70px,12vw,130px)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,32px)}
+form{display:grid;gap:12px}label{display:grid;gap:5px;font:600 12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);outline:none;width:100%;text-transform:none;letter-spacing:0}input:focus,textarea:focus{border-color:var(--sun);box-shadow:0 0 0 3px rgba(245,165,36,.25)}
+.ok{padding:12px 16px;border-radius:14px;background:rgba(20,168,154,.14);color:var(--teal);font-weight:700;display:none}.ok.on{display:block}
+.hours{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}.hours li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0}
+footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(26,18,54,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s;z-index:40}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);z-index:41;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px -20px rgba(0,0,0,.5)}.drawer.on{transform:none}
+.drawer h3{padding:20px 22px 10px;font-size:26px;display:flex;justify-content:space-between;align-items:center}.drawer h3 button{background:none;border:0;font-size:24px}
+.dl{flex:1;overflow:auto;padding:0 22px}.dl .e{color:var(--mute);padding:40px 0;text-align:center}
+.dline{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}.dline .p{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:var(--bg)}.dline b{font-size:15px}.dline small{color:var(--mute);display:block}
+.q{display:flex;gap:6px;align-items:center;margin-top:4px}.q button{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:var(--paper);font-weight:800}
+.dfoot{padding:16px 22px 22px;border-top:1px solid var(--line);display:grid;gap:10px}.dfoot .t{display:flex;justify-content:space-between;font:800 22px "Bricolage Grotesque",system-ui,sans-serif}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.hero,.about,.contact{grid-template-columns:1fr}.art{max-width:340px}.links{position:fixed;top:68px;left:0;right:0;flex-direction:column;background:var(--paper);padding:12px 16px 20px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;z-index:-1}.links.on{transform:none}.links a{padding:14px;font-size:18px}.burger{display:grid}nav.top .wrap{gap:10px}.links{margin-left:0}.spacer{margin-left:auto}}
+@media(max-width:520px){.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item .pic{font-size:52px}.item .in{padding:12px}.item h3{font-size:16px}.item p{display:none}.add{padding:8px 12px;font-size:13px}.item .pr{font-size:16px}.btn{padding:13px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+ <a class="brand" href="#top"><i>S</i>Savanna Bakes</a>
+ <div class="links" id="links"><a href="#menu">Menu</a><a href="#how">How to order</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+ <span class="spacer"></span>
+ <button class="ic" id="mode" aria-label="Toggle day and night">☾</button>
+ <button class="ic" id="cartBtn" aria-label="Open order">🧺<b id="cnt" hidden>0</b></button>
+ <button class="ic burger" id="burger" aria-label="Menu">☰</button>
+</div></nav>
+
+<header class="wrap hero" id="top">
+ <div>
+  <span class="tag">Fresh daily · Eldoret</span>
+  <h1>Warm bread, <em>cakes</em> and chai treats.</h1>
+  <p>Order in a few taps and we confirm on WhatsApp. Pay on pickup or by M-Pesa. This is a prototype website made to show what NOX Digital builds for local businesses.</p>
+  <a class="btn" href="#menu">See the menu →</a> <a class="btn o" href="#contact">Visit us</a>
+  <div class="chipsrow"><span>🕖 Open 7am to 8pm</span><span>🛵 Local delivery</span><span>📱 M-Pesa accepted</span></div>
+ </div>
+ <div class="art" aria-hidden="true"><i class="a">🥖</i><i class="b">🎂</i><i class="c">☕</i></div>
+</header>
+
+<section id="menu"><div class="wrap">
+ <div class="sh"><div><h2>Today's menu</h2><p>Tap add, review your order, and send it on WhatsApp. Prices are demo values.</p></div><div class="filters" id="filters"></div></div>
+ <div class="menu" id="menuGrid"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="sh"><div><h2>Ordering made simple</h2></div></div>
+ <div class="steps"><div class="step"><h3>Pick your treats</h3><p>Browse the menu and add what you love. Change quantities any time.</p></div><div class="step"><h3>Send on WhatsApp</h3><p>Your order is written out for you and opens straight in WhatsApp.</p></div><div class="step"><h3>We confirm</h3><p>We reply with the time it will be ready and the delivery fee, if any.</p></div><div class="step"><h3>Pay and enjoy</h3><p>Pay by M-Pesa or cash when you collect or when it arrives.</p></div></div>
+</div></section>
+
+<section id="about"><div class="wrap"><div class="about">
+ <div><span class="tag">Our story</span><h2 style="font-size:clamp(30px,4.5vw,52px)">Baked fresh before sunrise.</h2><p>Savanna Bakes is a made-up business used for this demo, so you can see how a small shop looks online: clear message, quick ordering and contact details that are easy to find.</p><div class="stats"><div><b>12+</b><span>Daily bakes</span></div><div><b>7am</b><span>First oven</span></div><div><b>2 taps</b><span>To order</span></div></div></div>
+ <div class="bx" aria-hidden="true">🧁</div>
+</div></div></section>
+
+<section id="contact"><div class="wrap">
+ <div class="sh"><div><h2>Say hello</h2><p>Questions, party orders or catering? Send a note.</p></div></div>
+ <div class="contact">
+  <form class="card" id="form">
+   <label>Your name<input name="n" required autocomplete="name"></label>
+   <label>Phone<input name="p" type="tel" required autocomplete="tel" placeholder="07XX XXX XXX"></label>
+   <label>What do you need?<select name="t"><option>A custom cake</option><option>Catering for an event</option><option>Delivery question</option><option>Something else</option></select></label>
+   <label>Message<textarea name="m" rows="4" placeholder="Tell us a little more"></textarea></label>
+   <button class="btn" type="submit">Send message</button>
+   <div class="ok" id="ok">Thank you! In a real site this goes to the owner by email and WhatsApp.</div>
+  </form>
+  <div class="card"><h3 style="font-size:26px">Find us</h3><p style="color:var(--mute);margin:8px 0 0">Kenyatta Street, Eldoret (demo address)<br>+254 700 000 000</p>
+   <ul class="hours"><li><span>Monday to Friday</span><b>7am - 8pm</b></li><li><span>Saturday</span><b>7am - 9pm</b></li><li><span>Sunday</span><b>8am - 5pm</b></li></ul>
+   <p style="margin:20px 0 0"><a class="btn wa" id="waDirect" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a></p></div>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Savanna Bakes (demo)</span><span>Prototype website by <a href="https://nox-digital-woad.vercel.app" target="_blank" rel="noopener"><b>NOX Digital</b></a></span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order"><h3>Your order <button id="close" aria-label="Close">✕</button></h3><div class="dl" id="dl"></div>
+ <div class="dfoot"><label>Name for the order<input id="oname" placeholder="Your name"></label><div class="t"><span>Total</span><span id="tot">KES 0</span></div><button class="btn wa" id="send" disabled>Send order on WhatsApp</button><small style="color:var(--mute)">Opens WhatsApp with your order written out. Nothing is charged online.</small></div></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const WA='254700000000'; /* change to the shop's WhatsApp number */
+const $=s=>document.querySelector(s);const KES=n=>'KES '+n.toLocaleString('en-KE');
+const items=[['🥖','Fresh white loaf','Bread','Soft inside, crisp outside, baked every morning.',70,'#fde4b0'],['🍞','Brown bread','Bread','Wholemeal loaf with a nutty crust.',85,'#f3d3a0'],['🥐','Butter croissant','Bread','Flaky layers, still warm at 8am.',120,'#ffd9c2'],['🍩','Mandazi (4)','Snacks','Golden, lightly spiced and perfect with chai.',50,'#ffe3a3'],['🥧','Meat pie','Snacks','Hearty beef filling in buttery pastry.',150,'#f7c9b1'],['🥪','Chicken sandwich','Snacks','Grilled chicken, fresh greens, house sauce.',280,'#d4f0e0'],['🎂','Chocolate cake slice','Cakes','Rich, moist and not too sweet.',220,'#e2d3f5'],['🍰','Cupcake','Cakes','Vanilla sponge with whipped icing.',130,'#ffd6e6'],['🎉','Celebration cake (1kg)','Cakes','Custom message on top. Order a day ahead.',2400,'#cfe0ff'],['☕','Kenyan chai (flask)','Drinks','Spiced milk tea that serves four.',300,'#e9d8c4'],['🥤','Fresh juice','Drinks','Mango, passion or mixed fruit.',160,'#ffe0b8'],['🧋','Iced coffee','Drinks','Cold brew with milk and a touch of sugar.',210,'#d9e4f0']].map((a,i)=>({id:i,em:a[0],name:a[1],cat:a[2],d:a[3],price:a[4],bg:a[5]}));
+const S={cart:{},cat:'All'};try{Object.assign(S.cart,JSON.parse(localStorage.getItem('nox-site-proto-cart')||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem('nox-site-proto-cart',JSON.stringify(S.cart))}catch{}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+/* theme */
+let mode='day';try{mode=localStorage.getItem('nox-site-proto-mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'day')}catch{}
+const setMode=m=>{mode=m;document.documentElement.dataset.mode=m;$('#mode').textContent=m==='night'?'☀':'☾';$('meta[name=theme-color]').content=m==='night'?'#0e0d14':'#fff3e2';try{localStorage.setItem('nox-site-proto-mode',m)}catch{}};
+$('#mode').onclick=()=>setMode(mode==='night'?'day':'night');setMode(mode);
+/* nav */
+$('#burger').onclick=()=>$('#links').classList.toggle('on');$('#links').onclick=e=>{if(e.target.tagName==='A')$('#links').classList.remove('on')};
+$('#yr').textContent=new Date().getFullYear();
+/* menu */
+const cats=['All',...new Set(items.map(i=>i.cat))];
+const drawF=()=>{$('#filters').innerHTML=cats.map(c=>`<button class="${c===S.cat?'on':''}" data-c="${c}">${c}</button>`).join('')};
+const drawM=()=>{$('#menuGrid').innerHTML=items.filter(i=>S.cat==='All'||i.cat===S.cat).map(i=>`<article class="item"><div class="pic" style="--bg:${i.bg}">${i.em}</div><div class="in"><h3>${i.name}</h3><p>${i.d}</p><div class="ft"><span class="pr">${KES(i.price)}</span><button class="add" data-id="${i.id}">Add +</button></div></div></article>`).join('')};
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(b){S.cat=b.dataset.c;drawF();drawM()}};
+$('#menuGrid').onclick=e=>{const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;S.cart[id]=(S.cart[id]||0)+1;save();drawC();toast('Added '+items[id].name);const c=$('#cartBtn');c.animate([{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:350})};
+/* cart */
+const total=()=>Object.entries(S.cart).reduce((s,[id,q])=>s+items[id].price*q,0);
+function drawC(){const ids=Object.keys(S.cart).filter(id=>S.cart[id]>0&&items[id]);S.cart=Object.fromEntries(ids.map(id=>[id,S.cart[id]]));const n=ids.reduce((s,id)=>s+S.cart[id],0);$('#cnt').hidden=!n;$('#cnt').textContent=n;
+ $('#dl').innerHTML=ids.length?ids.map(id=>{const i=items[id],q=S.cart[id];return `<div class="dline"><div class="p" style="--bg:${i.bg}">${i.em}</div><div><b>${i.name}</b><small>${KES(i.price)} each</small><div class="q"><button data-a="-" data-id="${id}" aria-label="Less">−</button><b>${q}</b><button data-a="+" data-id="${id}" aria-label="More">＋</button></div></div><b>${KES(i.price*q)}</b></div>`}).join(''):'<p class="e">Your order is empty.<br>Add something tasty from the menu.</p>';
+ $('#tot').textContent=KES(total());$('#send').disabled=!ids.length;save()}
+$('#dl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;S.cart[id]+=b.dataset.a==='+'?1:-1;drawC()};
+const open=v=>{$('#drawer').classList.toggle('on',v);$('#scrim').classList.toggle('on',v)};
+$('#cartBtn').onclick=()=>open(true);$('#close').onclick=()=>open(false);$('#scrim').onclick=()=>open(false);document.addEventListener('keydown',e=>e.key==='Escape'&&open(false));
+const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+$('#send').onclick=()=>{const lines=Object.entries(S.cart).map(([id,q])=>`• ${q} × ${items[id].name} - ${KES(items[id].price*q)}`);const n=$('#oname').value.trim();window.open(waLink(`Hello Savanna Bakes! I'd like to order:\n${lines.join('\n')}\nTotal: ${KES(total())}${n?'\nName: '+n:''}`),'_blank','noopener')};
+$('#waDirect').href=waLink('Hello Savanna Bakes! I have a question.');
+/* contact form (demo) */
+$('#form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);$('#ok').classList.add('on');window.open(waLink(`Hi, I'm ${d.get('n')} (${d.get('p')}). ${d.get('t')}: ${d.get('m')||''}`),'_blank','noopener');e.target.reset()};
+drawF();drawM();drawC();
+})();
+</script>
+</body>
+</html>

@@ -153,8 +153,14 @@ export const posts = [
   },
 ]
 
+// Posts that visitors can see (the admin can mark any post as a draft).
+export const livePosts = () => posts.filter((p) => p && p.slug && p.title && !p.draft)
+export const isAdminPreview = () => {
+  try { return !!sessionStorage.getItem('nox-admin-token') } catch { return false }
+}
+
 export const readTime = (post) => {
-  const words = post.body
+  const words = (post.body || [])
     .map((b) => (Array.isArray(b.x) ? b.x.join(' ') : b.x))
     .join(' ')
     .split(/\s+/).length
@@ -162,4 +168,4 @@ export const readTime = (post) => {
 }
 
 export const fmtDate = (d) =>
-  new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+  new Date((d || new Date().toISOString().slice(0, 10)) + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })

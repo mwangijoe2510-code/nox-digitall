@@ -284,6 +284,7 @@ export function Footer() {
             </li>
             <li>
               <Link to="/demo">{t('demo', 'Live POS demo')}</Link>
+              <Link to="/prototypes">{t('prototypes', 'Download prototypes')}</Link>
             </li>
           </ul>
         </div>
