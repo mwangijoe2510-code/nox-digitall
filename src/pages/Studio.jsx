@@ -5,6 +5,7 @@ import '../studio.css'
 import { products, shop, studio, looks } from '../merch.js'
 import { cart, findProduct, findColor } from '../lib/cart.js'
 import { kes } from '../lib/money.js'
+import { typeName } from '../lib/merchTypes.js'
 import { brand } from '../data.js'
 import { track, useContentVersion } from '../lib/content.js'
 import { MerchArt } from '../components/Merch.jsx'
@@ -24,7 +25,7 @@ const useVW = () => {
 const variants = () => products.flatMap((p) => p.colors.map((c) => ({ key: p.slug + '|' + c.id, p, c })))
 const pad = (n) => String(n).padStart(2, '0')
 const MASK = 'radial-gradient(closest-side, #000 58%, transparent 100%)'
-const HEAD = ['cap', 'hat', 'beanie']
+const HEAD = ['cap', 'hat', 'beanie', 'bucket']
 
 function Pic({ product, colorId, n = 0 }) {
   const c = findColor(product, colorId)
@@ -265,7 +266,7 @@ function RailScene() {
             return (
               <div key={v.key} className={'rl-item' + (isOpen ? ' open' : '') + (done === v.key ? ' done' : '')} style={{ '--k': k, '--drop': 18 + ((k * 37) % 46) + 'px', '--sw': 5 + (k % 4) + 's' }}>
                 <span className="rl-string" />
-                <svg className="rl-hanger" viewBox="0 0 120 40" aria-hidden="true"><path d="M60 4a6 6 0 1 1 5 6L60 18 6 34c-4 2-2 5 2 5h104c4 0 6-3 2-5L60 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                {!v.c.hung && <svg className="rl-hanger" viewBox="0 0 120 40" aria-hidden="true"><path d="M60 4a6 6 0 1 1 5 6L60 18 6 34c-4 2-2 5 2 5h104c4 0 6-3 2-5L60 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                 <button className="rl-pic" ref={(el) => { imgRefs.current[v.key] = el }} onClick={() => { if (!sc.current.dataset.moved) setOpen(isOpen ? null : v.key) }} aria-label={`${v.p.name}, ${v.c.label}`}>
                   <Pic product={v.p} colorId={v.c.id} />
                 </button>
@@ -320,7 +321,7 @@ function GalleryScene({ vw }) {
   return (
     <div className="gl" ref={root}>
       <div className="gl-copy" key={cur.key}>
-        <span className="mono">{cur.c.label} · {cur.p.type}</span>
+        <span className="mono">{cur.c.label} · {typeName(cur.p.type)}</span>
         <h1>{cur.p.name}</h1>
         <b className="pr">{kes(cur.p.price)}</b>
         <Link to={`/shop/${cur.p.slug}?c=${cur.c.id}`} className="st-link mono">View details <Icon name="arrow" size={14} /></Link>
@@ -408,7 +409,7 @@ function Detail({ slug }) {
           {frames.length > 1 ? <span className="pd-hint mono">Drag to rotate</span> : null}
         </div>
         <div className="pd-info" key={slug}>
-          <span className="mono eb">{p.type}{p.badge ? ` · ${p.badge}` : ''}</span>
+          <span className="mono eb">{typeName(p.type)}{p.badge ? ` · ${p.badge}` : ''}</span>
           <h1>{p.name}</h1>
           <b className="pr">{kes(p.price)}</b>
           <p className="bl">{p.blurb}</p>

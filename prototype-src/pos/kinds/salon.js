@@ -1,0 +1,36 @@
+const staffOf=id=>S.staff.find(s=>s.id===id)||{name:'—',comm:0};
+const SL=22,slotT=i=>{const m=8*60+i*30;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+let aOff=0;
+const svcs=()=>S.products.filter(p=>p.svc);
+H.cartTop=()=>`<div class="cust"><input class="in" id="cName" placeholder="Client name" value="${esc(META.name)}" autocomplete="off"><input class="in" id="cPhone" placeholder="Phone (for receipt)" inputmode="tel" value="${esc(META.phone)}"></div>${META.appt?`<div class="cust"><span class="tag ok">From booking · ${esc(META.name)}</span></div>`:''}`;
+H.topInput=e=>{if(e.target.id==='cName')META.name=e.target.value;if(e.target.id==='cPhone')META.phone=e.target.value};
+H.lineExtra=(l,p)=>p.svc?`<select class="in stsel" data-st="${l.k}" aria-label="Stylist">${S.staff.map(s=>`<option value="${s.id}" ${l.staff===s.id?'selected':''}>${esc(s.name)} · ${esc(s.role)}</option>`).join('')}</select>`:'';
+H.lineChange=e=>{const i=e.target;if(i.dataset.st){const l=cart().find(x=>x.k===i.dataset.st);if(l){l.staff=i.value;META.staff=i.value}}};
+H.finish=s=>{s.custName=META.name.trim();s.waPhone=waNum(META.phone);if(META.appt){const a=S.appts.find(x=>x.id===META.appt);if(a)a.st='done'}META.name='';META.phone='';META.appt=''};
+H.meta=s=>{const r=[];if(s.custName)r.push(['Client',s.custName]);const n=[...new Set(s.lines.filter(l=>l.staff).map(l=>staffOf(l.staff).name))];if(n.length)r.push(['Served by',n.join(', ')]);return r};
+H.metaShort=s=>s.custName?` · ${esc(s.custName)}`:'';
+H.seedMeta=(s,i)=>{s.custName=['Brenda','Otieno','Wanjiru','Kiprop','Achieng','Mutiso'][i%6]};
+H.badge=v=>v==='appts'?S.appts.filter(a=>a.day===dkey(Date.now())&&a.st==='booked').length:0;
+H.kpi=(ok,today)=>[['Tips today',KES(today.reduce((a,s)=>a+(s.tip||0),0))],['Bookings today',S.appts.filter(a=>a.day===dkey(Date.now())).length]];
+H.extraReport=(ok,today)=>{const m={};ok.forEach(s=>s.lines.forEach(l=>{if(!l.staff)return;const r=m[l.staff]||(m[l.staff]={n:0,v:0});r.n+=l.qty;r.v+=R0(l.qty*l.price)}));
+ const rows=S.staff.map(st=>{const r=m[st.id]||{n:0,v:0};return `<tr><td><b>${esc(st.name)}</b><br><small style="color:var(--mute)">${esc(st.role)}</small></td><td>${qf(r.n)}</td><td>${KES(r.v)}</td><td>${st.comm}%</td><td><b>${KES(r.v*st.comm/100)}</b></td></tr>`}).join('');
+ return `<div class="card tw"><h3 style="margin:0 0 8px">Staff earnings (all time in this demo)</h3><table><thead><tr><th>Staff</th><th>Services</th><th>Revenue</th><th>Rate</th><th>Commission</th></tr></thead><tbody>${rows}</tbody></table></div>`};
+function drawAppts(){const day=dkey(Date.now()+aOff*D),A=S.appts.filter(a=>a.day===day);
+ $('#aLabel').textContent=(aOff===0?'Today · ':aOff===1?'Tomorrow · ':'')+new Date(day+'T00:00:00').toLocaleDateString('en-KE',{weekday:'long',day:'numeric',month:'short'});
+ const occ={};A.forEach(a=>{for(let k=0;k<a.len;k++)occ[a.staff+':'+(a.start+k)]=1});
+ let h=`<div class="agrid" style="grid-template-columns:58px repeat(${S.staff.length},minmax(124px,1fr))"><div class="ah"></div>${S.staff.map(s=>`<div class="ah"><b>${esc(s.name)}</b><small>${esc(s.role)}</small></div>`).join('')}`;
+ for(let i=0;i<SL;i++){h+=`<div class="at" style="grid-row:${i+2};grid-column:1">${i%2?'':slotT(i)}</div>`;S.staff.forEach((s,j)=>{if(!occ[s.id+':'+i])h+=`<button class="afree" style="grid-row:${i+2};grid-column:${j+2}" data-s="${s.id}" data-i="${i}" aria-label="Book ${esc(s.name)} at ${slotT(i)}"></button>`})}
+ A.forEach(a=>{const j=S.staff.findIndex(s=>s.id===a.staff);if(j<0)return;const p=prod(a.svc);h+=`<button class="abk ${a.st}" style="grid-row:${a.start+2}/span ${a.len};grid-column:${j+2}" data-a="${a.id}"><b>${esc(a.cust)}</b><small>${slotT(a.start)} · ${p?esc(p.name):'Service'}</small>${a.st==='done'?'<em>✓ done</em>':a.st==='arrived'?'<em>in chair</em>':''}</button>`});
+ $('#agridWrap').innerHTML=h+'</div>'}
+DRAW.appts=drawAppts;
+$('#aPrev').onclick=()=>{aOff--;drawAppts()};$('#aNext').onclick=()=>{aOff++;drawAppts()};$('#aToday').onclick=()=>{aOff=0;drawAppts()};
+$('#agridWrap').onclick=e=>{const f=e.target.closest('.afree'),b=e.target.closest('.abk');
+ if(f){const st=staffOf(f.dataset.s),i=+f.dataset.i;openM(`<h2>New booking</h2><p style="color:var(--mute);margin:0 0 12px">${esc(st.name)} · ${slotT(i)} · ${new Date(Date.now()+aOff*D).toLocaleDateString('en-KE',{weekday:'short',day:'numeric',month:'short'})}</p><label><span class="lbl">Service</span><select class="in" id="bSvc">${svcs().map(p=>`<option value="${p.id}">${esc(p.name)} · ${p.dur} min · ${KES(p.price)}</option>`).join('')}</select></label><label><span class="lbl" style="margin-top:10px;display:block">Client name</span><input class="in" id="bName" placeholder="e.g. Wanjiru"></label><label><span class="lbl" style="margin-top:10px;display:block">Phone</span><input class="in" id="bPhone" inputmode="tel" placeholder="07XX XXX XXX"></label><div class="row-b"><button class="btn ghost" data-x>Cancel</button><button class="btn" id="bGo" data-s="${st.id}" data-i="${i}">Book</button></div>`)}
+ if(b){const a=S.appts.find(x=>x.id===b.dataset.a),p=prod(a.svc);openM(`<h2>${esc(a.cust)}</h2><p style="color:var(--mute);margin:0 0 12px">${p?esc(p.name):''} · ${staffOf(a.staff).name} · ${slotT(a.start)}–${slotT(a.start+a.len)}${a.phone?'<br>'+esc(a.phone):''}</p><div class="row-b" style="flex-wrap:wrap">${a.st==='booked'?`<button class="btn" id="aIn" data-a="${a.id}">Check in &amp; start sale</button>`:''}${a.phone?`<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${waNum(a.phone)}?text=${encodeURIComponent('Hi '+a.cust.split(' ')[0]+', a reminder of your '+(p?p.name:'appointment')+' at '+CFG.biz+' on '+new Date(a.day+'T00:00:00').toLocaleDateString('en-KE',{weekday:'long',day:'numeric',month:'short'})+' at '+slotT(a.start)+'. See you!')}">WhatsApp reminder</a>`:''}<button class="btn ghost" id="aDel" data-a="${a.id}" style="color:var(--bad)">Cancel booking</button><button class="btn ghost" data-x>Close</button></div>`)}};
+$('#mGen').addEventListener('click',e=>{if(K!=='salon')return;
+ const g=e.target.closest('#bGo');if(g){const name=$('#bName').value.trim();if(!name){toast('Add the client name');return}const p=prod($('#bSvc').value),len=Math.ceil(p.dur/30),i=+g.dataset.i,day=dkey(Date.now()+aOff*D);
+  if(i+len>SL){toast('That service would run past closing time');return}
+  for(let k=0;k<len;k++)if(S.appts.some(a=>a.day===day&&a.staff===g.dataset.s&&i+k>=a.start&&i+k<a.start+a.len)){toast('Not enough free time before the next booking');return}
+  S.appts.push({id:'a'+(++S.an),day,staff:g.dataset.s,start:i,len,svc:p.id,cust:name,phone:$('#bPhone').value.trim(),st:'booked'});save();closeM();drawAppts();badges();toast('Booked '+name+' at '+slotT(i))}
+ const d=e.target.closest('#aDel');if(d){S.appts=S.appts.filter(a=>a.id!==d.dataset.a);save();closeM();drawAppts();badges();toast('Booking cancelled')}
+ const c=e.target.closest('#aIn');if(c){const a=S.appts.find(x=>x.id===c.dataset.a);a.st='arrived';META.name=a.cust;META.phone=a.phone||'';META.appt=a.id;META.staff=a.staff;CART=[];const sv=prod(a.svc);const nl={k:lkey(sv.id,'',0),id:sv.id,v:'',qty:1,sent:0,staff:a.staff};CART.push(nl);save();closeM();go('sell');toast(a.cust+' checked in. Add products or press Charge')}});

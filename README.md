@@ -1,3 +1,22 @@
+# v13: real merch photos, prototype library, year-roll fix
+
+## What changed
+- **Merch uses your 15 real photos.** Each one was cut out, cleaned of third-party labels and branded with the NOX / DIGITAL mark (ink on light fabric, cream on dark, URL down the sleeves, woven NOX label on tees and the beanie). Files are in `public/merch/*.webp` (960 x 900, transparent). Products and outfits are in `src/merch.js` and editable in the admin. The old fanny pack and snapback were removed because no photos were supplied: send photos and they can be added back.
+- **"Let's go back in time" year roll** no longer spills outside its box on phones. The digits are clipped to a soft band and blur slightly while rolling, like an odometer.
+- **/prototypes is now a library.** Six point-of-sale demos and five business websites. Each has a live preview in a desktop, tablet or phone frame and its own working Download button (plus "download all" zips).
+  - POS demos: Karibu Mart (retail, held sales), Green Acre Agrovet (credit accounts, loose goods by weight), Chapo & Chai Kitchen (tables, kitchen screen, tips), Fade Lab Barbers & Salon (bookings, stylist commission), Afya Plus Chemist (batches, expiry blocking, prescription register, substitutes), Mtaani Threads Boutique (sizes, promo codes, returns).
+  - Website demos: Savanna Bakes (WhatsApp ordering), Rift Valley Safari Lodge (live booking price and calendar file), Bright Smile Dental (appointment slots), Nyumba Homes (filters, saved homes, repayment calculator), Iron Savannah Fitness (plans, class booking, downloadable membership card).
+- Downloads are single HTML files that work offline by double-clicking. The page downloads them with a fetch + blob, checks the file is the right one, and falls back to opening it if a browser blocks that.
+
+## Where things live
+- Catalogue and copy: `src/lib/prototypes.js`. Page: `src/pages/Prototypes.jsx`.
+- Files: `public/downloads/*.html` and `nox-pos-demos.zip`, `nox-website-demos.zip`. The `vercel.json` rewrite already skips `/downloads/`.
+- The demo files are generated from `prototype-src/` (a small Python builder with one shared POS engine and per-business modules). Run `python3 prototype-src/pos/build.py` and `python3 prototype-src/sites/build_sites.py` to regenerate them, then rebuild the zips with `python3 prototype-src/zips.py`.
+
+## Honest notes
+- Payments in the demos (M-Pesa, card, insurance) are simulated. Data stays in the visitor's browser. Product names, people, reviews and prices are samples.
+- WhatsApp buttons in the website demos let the visitor type their own number so test messages do not go to the NOX line.
+
 # v12 – Documents, admin, journal, prototypes
 
 - **Branded PDF + Word documents.** Every order, enquiry, quote request and audit request becomes a professional PDF and Word file (NOX logo, theme colours). The customer can download both straight away and the company receives them by email.
@@ -20,7 +39,7 @@
 # v10 – Shop, ICT services, admin panel
 
 ## What's new
-- **/shop**: "The Rail" merch store (hoodies, tees, caps, snapback, beanie, fanny pack) with hanging cards, fly-to-bag animation, a paper-bag cart, bundle discount and WhatsApp checkout. Product pages have a drag-to-rotate 3D view from your renders.
+- **/shop**: "The Rail" merch store (hoodies, tees, caps, trucker caps, beanie, bucket hat) with hanging cards, fly-to-bag animation, a paper-bag cart, bundle discount and WhatsApp checkout. Product pages have a drag-to-rotate 3D view from your renders.
 - **Two new services**: CCTV & Security and ICT / IT Support, plus a fifth ICT door on the home page.
 - **Phone** changed everywhere to +254 789 716 065.
 - **Designed for real Kenyan customers** section is now interactive.
@@ -36,7 +55,7 @@ Edit visually (click any text or picture), every content section (products, serv
 Without it the admin still works, but edits live only in the browser you edit from. You can export `content.json` from Settings, put it in `public/` and redeploy to publish without a database.
 
 ## Placeholders to replace
-Merch prices, beanie / snapback / fanny-pack art (no renders yet) and the story timeline are placeholders. Edit them in the admin.
+Merch prices and the story timeline are placeholders. Edit them in the admin.
 
 # NOX Digital — React site
 

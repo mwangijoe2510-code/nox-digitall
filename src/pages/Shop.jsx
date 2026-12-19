@@ -10,10 +10,9 @@ import { BagDock } from '../components/Bag.jsx'
 
 const FILTERS = [
   { id: 'all', label: 'Everything', test: () => true },
-  { id: 'hoodie', label: 'Hoodies', test: (p) => p.type === 'hoodie' },
+  { id: 'hoodie', label: 'Hoodies & sweats', test: (p) => ['hoodie', 'sweat'].includes(p.type) },
   { id: 'tee', label: 'T-shirts', test: (p) => p.type === 'tee' },
-  { id: 'head', label: 'Caps & hats', test: (p) => ['cap', 'hat', 'beanie'].includes(p.type) },
-  { id: 'bag', label: 'Bags', test: (p) => p.type === 'fanny' },
+  { id: 'head', label: 'Caps & hats', test: (p) => ['cap', 'hat', 'beanie', 'bucket'].includes(p.type) },
 ]
 
 // A rail you can drag, swipe, scroll or step through with the arrows.

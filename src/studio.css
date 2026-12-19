@@ -174,3 +174,13 @@ html.is-studio .wa-fab, html.is-studio .top-clock, html.is-studio .grain { displ
 }
 @media (max-width: 420px) { .st-tabs button { padding: 0 10px; font-size: 12.5px; } .cl > div { gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { .studio *, .studio *::before { animation-duration: .01ms !important; transition-duration: .01ms !important; animation-iteration-count: 1 !important; } .st-ticker > div { animation: none; } }
+
+/* v13: photo cut-outs get a gentle rim light + shadow so black garments read on the dark stage */
+.pic:not(.art) { filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, .45)) drop-shadow(0 22px 20px rgba(0, 0, 0, .5)); }
+.pd-stage::before { content: ''; position: absolute; inset: 4% 10% 12%; background: radial-gradient(closest-side, rgba(255, 255, 255, .16), transparent 78%); pointer-events: none; z-index: 0; }
+.pd-ph { z-index: 1; }
+.pd-strip .th a, .lk-panel .lk-th { background: radial-gradient(80% 80% at 50% 40%, #3a3846, #0c0c0f); }
+.pd-strip .th .pic { object-fit: contain; }
+.lk-panel .lk-th .pic { object-fit: contain; }
+.lk-panel .lk-th .pic, .pd-strip .th .pic { filter: none; }
+html.is-studio .pd-stage { background: none; box-shadow: none; border-radius: 0; overflow: visible; perspective: none; }

@@ -54,7 +54,7 @@ export default function StoryRoll() {
     const update = (pp) => {
       const u = clamp((pp - 0.06) / 0.88) * n
       let c = 0
-      for (let b = 1; b < n; b++) c += sstep(b - 0.2, b + 0.2, u)
+      for (let b = 1; b < n; b++) c += sstep(b - 0.13, b + 0.13, u)
       const fl = Math.floor(c)
       const ce = Math.min(n - 1, fl + 1)
       const fr = c - fl
@@ -66,6 +66,11 @@ export default function StoryRoll() {
       const tensDigit = (BASE / 10) % 10 + tensIdx
       units.current.style.transform = `translateY(${-uPos * 0.95}em)`
       tens.current.style.transform = `translateY(${-tensDigit * 0.95}em)`
+      // odometer feel: digits blur a little while they are between two numbers, so a half-rolled digit reads as motion and not as a glitch
+      const fu = Math.abs(uPos - Math.round(uPos))
+      const ft = Math.abs(tensDigit - Math.round(tensDigit))
+      units.current.style.filter = fu > 0.02 ? `blur(${(Math.min(fu, 0.5) * 7).toFixed(1)}px)` : 'none'
+      tens.current.style.filter = ft > 0.02 ? `blur(${(Math.min(ft, 0.5) * 7).toFixed(1)}px)` : 'none'
       const ty = lerp(offs[fl] || 0, offs[ce] || 0, fr)
       tl.current.style.transform = `translate3d(0,${(anchor - ty).toFixed(1)}px,0)`
       dot.current.style.top = anchor + 8 + 'px'

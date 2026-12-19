@@ -1,143 +1,549 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agrovet POS · Demo by NOX Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1f4d">
+<title>Green Acre Agrovet · POS demo by NOX Digital</title>
 <style>
-:root{--paper:#f3f2ee;--card:#fbfaf7;--ink:#0a0a0a;--mute:#66665f;--line:rgba(10,10,10,.16)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--ink);color:var(--paper);padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-header b{letter-spacing:.14em;font-size:.8rem;text-transform:uppercase}
-header nav{display:flex;gap:6px;flex:1}
-header button{color:#a3a29b;padding:8px 14px;border-radius:9px;border:0;background:none;font:inherit;cursor:pointer}
-header button.on{background:var(--paper);color:var(--ink);font-weight:600}
-header small{color:#8d8c85}
-main{max-width:1180px;margin:0 auto;padding:20px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
-.kpis div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
-.kpis small{color:var(--mute);display:block;font-size:.8rem}.kpis b{font-size:1.4rem}.kpis .warn{border:2px solid var(--ink)}
-.sell{display:grid;grid-template-columns:1fr 330px;gap:18px}
-input,select{font:inherit;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--card);width:100%}
-.cats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
-.cats button{border:1px solid var(--line);border-radius:99px;padding:5px 13px;background:none;cursor:pointer;font:inherit}
-.cats button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.items button{text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;gap:3px;font:inherit}
-.items button:hover:not(:disabled){border-color:var(--ink)}.items button:disabled{opacity:.4;cursor:not-allowed}
-.items small{color:var(--mute)}.items .low{color:var(--ink);font-weight:700}
-.cart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;align-self:start;display:flex;flex-direction:column;gap:9px}
-.cart h3,h4{margin:0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-.line{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border-bottom:1px dashed var(--line);padding:5px 0;font-size:.93rem}
-.qty button{width:24px;height:24px;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.seg button{border:1px solid var(--line);border-radius:10px;padding:8px;background:none;cursor:pointer;font:inherit}
-.seg button.on{background:var(--ink);color:var(--paper)}
-.total{display:flex;justify-content:space-between;font-size:1.15rem;padding-top:8px}
-.btn{border:1px solid var(--ink);border-radius:99px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer;background:var(--ink);color:var(--paper)}
-.btn.ghost{background:none;color:var(--ink)}.btn:disabled{opacity:.35;cursor:not-allowed}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.rc{display:flex;flex-direction:column;gap:7px;font-size:.93rem}.rc>div{display:flex;justify-content:space-between;gap:10px}
-.rc .t{border-top:2px solid var(--ink);padding-top:9px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-th{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px}
-td{padding:11px 10px;border-top:1px solid var(--line)}
-tr.lowrow td:nth-child(4){font-weight:700}
-.mini{border:1px solid var(--line);border-radius:8px;background:none;padding:3px 9px;cursor:pointer}
-.grid2{display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;font-size:.9rem}
-.bar i{display:block;height:10px;background:var(--paper);border-radius:9px;overflow:hidden;border:1px solid var(--line)}.bar u{display:block;height:100%;background:var(--ink)}
-.rep{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-li{list-style:none}ul,ol{margin:0;padding:0;display:grid;gap:6px}
-li.r{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0;font-size:.93rem}
-.dim{color:var(--mute)}
-footer{text-align:center;color:var(--mute);padding:30px 20px;font-size:.85rem}
-footer a{color:inherit}
-@media(max-width:820px){.sell,.grid2,.rep{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
-@media print{header,.kpis,footer,.noprint{display:none!important}}
+
+:root{--paper:#fff3e2;--card:#ffffff;--card2:#fff8ee;--ink:#2a1f4d;--mute:#6d6490;--line:rgba(42,31,77,.14);--sun:#f5a524;--coral:#ff6b4a;--teal:#14a89a;--bad:#d6336c;--shadow:0 14px 34px -18px rgba(42,31,77,.35);--r:18px}
+[data-mode=night]{--paper:#0e0d14;--card:#17151f;--card2:#1d1a29;--ink:#f4efe6;--mute:#a199bd;--line:rgba(244,239,230,.13);--shadow:0 14px 34px -18px rgba(0,0,0,.7)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font:15px/1.45 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);height:100dvh;width:100%;overflow:hidden}
+header{min-width:0;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#2a1f4d;color:#fff3e2;flex-wrap:nowrap}
+.logo{font:800 20px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:10px;background:var(--sun);color:#2a1f4d;display:grid;place-items:center;font-style:normal}
+.logo small{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--sun);text-transform:uppercase}
+nav{display:flex;gap:4px;margin-left:12px;min-width:0;flex:1}
+nav button{background:none;border:0;padding:8px 14px;border-radius:99px;color:rgba(255,243,226,.75);font-weight:600}
+nav button.on{background:var(--sun);color:#2a1f4d}
+.hr{flex:none;margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{padding:7px 12px;border-radius:99px;border:1px solid rgba(255,243,226,.3);background:transparent;color:#fff3e2;font-size:13px;font-weight:600}
+.shift{font:600 12px ui-monospace,monospace;opacity:.8;white-space:nowrap}
+main{min-height:0;min-width:0;position:relative}
+.view{display:none;height:100%}.view.on{display:block}
+/* SELL */
+#sell.on{display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.catalog{display:flex;flex-direction:column;min-height:0;padding:14px 16px 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.search{flex:1;min-width:180px;padding:11px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);outline:none}
+.search:focus,.in:focus{border-color:var(--sun);box-shadow:0 0 0 3px rgba(245,165,36,.25)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13.5px}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-content:start;padding:2px 2px 90px}
+.prod{position:relative;text-align:left;padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .2s,border-color .2s;min-height:128px}
+.prod:hover{transform:translateY(-3px);border-color:var(--sun);box-shadow:var(--shadow)}
+.prod:active{transform:scale(.97)}
+.prod.out{opacity:.5;pointer-events:none}
+.prod .em{font-size:30px;line-height:1}
+.prod b{font-size:14px;line-height:1.25}
+.prod .pr{margin-top:auto;font:700 15px "Bricolage Grotesque",system-ui,sans-serif}
+.prod .st{position:absolute;top:10px;right:10px;font:700 10px ui-monospace,monospace;padding:2px 8px;border-radius:99px;background:var(--card2);color:var(--mute)}
+.prod .st.low{background:rgba(255,107,74,.16);color:var(--coral)}
+.prod .qb{position:absolute;left:10px;top:10px;min-width:22px;height:22px;border-radius:99px;background:var(--sun);color:#2a1f4d;font:800 12px system-ui;display:grid;place-items:center;padding:0 6px}
+/* CART */
+.cart{display:flex;flex-direction:column;min-height:0;background:var(--card);border-left:1px solid var(--line)}
+.cart h3{margin:0;padding:16px 18px 8px;font:800 18px "Bricolage Grotesque",system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.cart h3 button{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline}
+.lines{flex:1;overflow-y:auto;padding:0 14px}
+.empty{color:var(--mute);text-align:center;padding:40px 10px;font-size:14px}
+.line{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 4px;border-bottom:1px dashed var(--line);align-items:center}
+.line b{font-size:14px}.line .sub{color:var(--mute);font-size:12.5px}.line .amt{font-weight:700;text-align:right}
+.qty{display:flex;align-items:center;gap:6px;grid-column:1/-1;margin-top:4px}
+.qty button{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-weight:800}
+.qty span{min-width:24px;text-align:center;font-weight:700}
+.qty .rm{margin-left:auto;width:auto;padding:0 10px;color:var(--bad);font-size:12px;font-weight:600}
+.sum{padding:12px 18px 16px;border-top:1px solid var(--line);display:grid;gap:7px;background:var(--card2)}
+.sum .r{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.sum .r.tot{font:800 22px "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);margin-top:4px}
+.disc{display:flex;gap:6px;align-items:center}
+.in{padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);outline:none;min-width:0;width:100%}
+.disc .in{width:90px;padding:6px 10px}
+.btn{padding:13px 20px;border-radius:99px;border:0;background:var(--sun);color:#2a1f4d;font-weight:800;font-size:15px;box-shadow:0 10px 22px -10px rgba(245,165,36,.9);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.45;pointer-events:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.dark{background:var(--ink);color:var(--paper);box-shadow:none}
+.btn.sm{padding:8px 14px;font-size:13px}
+.btn.danger{background:var(--bad);color:#fff;box-shadow:none}
+.cartbar{display:none}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(26,18,54,.6);backdrop-filter:blur(4px);display:none;place-items:center;padding:16px}
+.modal.on{display:grid;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.box{width:min(480px,100%);max-height:92dvh;overflow:auto;background:var(--card);border-radius:24px;padding:22px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6);animation:pop .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{transform:translateY(20px) scale(.97);opacity:0}}
+.box h2{margin:0 0 4px;font:800 24px "Bricolage Grotesque",system-ui,sans-serif}
+.box .due{font:800 34px "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);margin:4px 0 14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:700}.tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.quick button{padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-weight:600;font-size:13px}
+.lbl{display:block;font:600 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:12px 0 6px}
+.chg{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--card2);display:flex;justify-content:space-between;font-weight:700}
+.stk{text-align:center;padding:18px;border-radius:16px;background:var(--card2);margin:10px 0}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--line);border-top-color:#43b02a;margin:0 auto 10px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.row-b{display:flex;gap:10px;margin-top:16px}.row-b>*{flex:1}
+.receipt{font:13px/1.5 ui-monospace,Menlo,monospace;background:#fff;color:#111;padding:18px;border-radius:12px;border:1px dashed #999}
+.receipt h4{margin:0;text-align:center;font:800 18px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em}
+.receipt .c{text-align:center;color:#555}.receipt hr{border:0;border-top:1px dashed #999;margin:10px 0}
+.receipt .l{display:flex;justify-content:space-between;gap:8px}
+.receipt .t{font-weight:800;font-size:15px}
+/* tables / pages */
+.page{height:100%;overflow-y:auto;padding:18px clamp(14px,3vw,30px) 40px}
+.page h2{margin:0 0 4px;font:800 26px "Bricolage Grotesque",system-ui,sans-serif}
+.page .lead{margin:0 0 16px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font:600 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px}td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:middle}
+.tw{overflow-x:auto}
+td .in{padding:6px 8px;min-width:70px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font:700 11px ui-monospace,monospace;background:var(--card2);color:var(--mute)}
+.tag.low{background:rgba(255,107,74,.16);color:var(--coral)}.tag.ok{background:rgba(20,168,154,.16);color:var(--teal)}.tag.void{background:rgba(214,51,108,.14);color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.kpi{padding:14px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}.kpi span{font:600 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.kpi b{display:block;font:800 26px "Bricolage Grotesque",system-ui,sans-serif;margin-top:4px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font:600 11px ui-monospace,monospace;color:var(--mute)}.bars i{width:100%;max-width:46px;border-radius:10px 10px 4px 4px;background:linear-gradient(var(--sun),var(--coral));min-height:3px;transition:height .6s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:80;max-width:90vw}.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo-b{position:fixed;right:12px;bottom:12px;z-index:5;font:600 11px ui-monospace,monospace;background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:99px;color:var(--mute);display:none}
+/* responsive */
+@media(max-width:900px){
+ header{padding:8px 12px;gap:8px}.logo small,.shift{display:none}
+ nav{margin-left:4px;overflow-x:auto;scrollbar-width:none}nav button{white-space:nowrap}nav button{padding:7px 11px;font-size:14px}
+ #sell.on{display:block}
+ .catalog{height:100%;padding:12px 12px 0}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));padding-bottom:110px}
+ .cart{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:86dvh;height:86dvh;border-radius:26px 26px 0 0;border:1px solid var(--line);transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 -30px 60px -20px rgba(0,0,0,.5)}
+ .cart.open{transform:none}
+ .cartbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;justify-content:space-between;align-items:center;padding:14px 20px;border-radius:99px;background:var(--ink);color:var(--paper);border:0;font-weight:800;box-shadow:0 20px 40px -14px rgba(0,0,0,.6)}
+ .cartbar.hide{display:none}
+ .two{grid-template-columns:1fr}
+ .cart .closebtn{display:inline-flex!important}
+}
+.closebtn{display:none!important}
+@media print{body{overflow:visible;background:#fff}.app,.toast,.modal:not(#mReceipt){display:none!important}#mReceipt{position:static;display:block!important;background:none;padding:0;backdrop-filter:none}#mReceipt .box{box-shadow:none;max-height:none;width:80mm;padding:0}#mReceipt .row-b{display:none}.receipt{border:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- family additions ---- */
+:root{--acc:#f5a524;--on-acc:#2a1f4d}
+.btn,.nav button.on,nav button.on,.chip.on.acc{}
+nav button.on{background:var(--acc);color:var(--on-acc)}
+.logo i{background:var(--acc);color:var(--on-acc)}
+.logo small{color:var(--acc)}
+.btn{background:var(--acc);color:var(--on-acc);box-shadow:0 10px 22px -10px var(--acc)}
+.prod:hover,.search:focus,.in:focus{border-color:var(--acc)}
+.prod .qb{background:var(--acc);color:var(--on-acc)}
+.bars i{background:linear-gradient(var(--acc),var(--coral))}
+.biz{font:700 12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,243,226,.7);white-space:nowrap}
+.cust{display:flex;gap:6px;padding:0 14px 8px}.cust .in{padding:7px 10px;font-size:13px}
+.tag.exp{background:rgba(214,51,108,.16);color:var(--bad)}.tag.soon{background:rgba(245,165,36,.2);color:#b36b00}.tag.rx{background:rgba(91,141,239,.18);color:#3d6fe0}
+[data-mode=night] .tag.soon{color:var(--sun)}
+.prod .rxb{position:absolute;left:10px;top:36px;font:800 10px ui-monospace,monospace;padding:2px 6px;border-radius:6px;background:rgba(91,141,239,.2);color:#5b8def}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.sizes button{min-width:60px;padding:12px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:700;text-align:center}.sizes button small{display:block;font-weight:500;color:var(--mute);font-size:11px}.sizes button:disabled{opacity:.35}.sizes button:not(:disabled):hover{border-color:var(--acc)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;padding:4px}
+.tbl{position:relative;aspect-ratio:1.15;border-radius:22px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:20px;transition:.2s}
+.tbl small{font:600 12px ui-monospace,monospace;color:var(--mute)}.tbl:hover{transform:translateY(-3px);border-color:var(--acc)}
+.tbl.busy{border-color:var(--coral);background:rgba(255,107,74,.1)}.tbl.busy small{color:var(--coral)}
+.tbl.take{border-style:dashed}
+.kds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.kcol h3{margin:0 0 10px;font:700 13px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.tkt{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:16px;padding:12px 14px;margin-bottom:10px}.tkt b{font-size:16px}.tkt ul{margin:6px 0 10px;padding-left:18px}.tkt .age{float:right;font:600 12px ui-monospace,monospace;color:var(--mute)}.tkt.late{border-left-color:var(--bad)}
+.slotgrid{display:grid;gap:6px;overflow-x:auto}.slotgrid .h{font:700 12px ui-monospace,monospace;color:var(--mute);padding:6px}.slotgrid button{padding:9px 8px;border-radius:12px;border:1px dashed var(--line);background:transparent;text-align:left;font-size:13px;min-height:42px}.slotgrid button.bk{border:1px solid var(--acc);background:rgba(245,165,36,.14);font-weight:700}.slotgrid .t{font:600 12px ui-monospace,monospace;color:var(--mute);padding:10px 6px}
+.staffbar{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.nbadge{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:99px;background:var(--coral);color:#fff;font:800 11px system-ui;margin-left:6px;padding:0 5px}
+.hold{display:flex;gap:6px;align-items:center}
+@media(max-width:900px){.kds{grid-template-columns:1fr}.cust{padding:0 14px 8px}.biz{display:none}}
+/* ---- engine additions ---- */
+[hidden]{display:none!important}
+#cartExtra:empty{display:none}
+.search:focus,.in:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
+.prod:hover{border-color:var(--acc)}
+.chip.on{background:var(--ink);color:var(--paper)}
+.logo i{font-size:16px}
+.prod .pr small{font:500 11px system-ui;color:var(--mute)}
+.prod.expd{opacity:.55;filter:grayscale(.6)}.prod.expd .st{background:rgba(214,51,108,.18);color:var(--bad)}
+.prod.lowc:not(.out) .st{background:rgba(255,107,74,.16);color:var(--coral)}
+.qin{width:62px;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--card2);padding:4px 4px;height:30px;font-weight:700;outline:none}
+.qin:focus{border-color:var(--acc)}
+.fixq{font-weight:700;color:var(--mute);padding:0 4px}
+.line .stsel{margin-top:6px;padding:6px 10px;font-size:13px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.rw:last-child{border-bottom:0}
+.rw .hb{display:block;height:5px;border-radius:9px;background:var(--acc);margin-top:5px;opacity:.85}
+.vgrid{display:flex;flex-wrap:wrap;gap:6px;max-width:300px}.vgrid label{display:flex;flex-direction:column;font:600 11px ui-monospace,monospace;color:var(--mute);gap:2px;width:56px}.vgrid .in{padding:5px 6px;min-width:0;width:100%}
+.cust{flex-wrap:wrap;align-items:center}.cust .in{flex:1;min-width:120px}
+.rxbox{background:rgba(91,141,239,.09);border-radius:14px;margin:0 14px 8px;padding:10px}
+.hold{display:inline-flex;gap:8px;align-items:center}
+.mini{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:var(--card2);font-weight:800}
+.row-b{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}.row-b .btn{flex:0 1 auto}
+.box.about{width:min(520px,100%)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
+.szb{position:relative;min-height:60px}
+.szb .qb{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:99px;background:var(--acc);color:var(--on-acc);font:800 12px system-ui;display:grid;place-items:center}
+.tipchips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 10px}.tipchips button{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:13px}.tipchips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.tipchips .in{width:110px}
+.tgrid{padding:2px 2px 30px}
+.tbl{min-height:96px;padding:10px;text-align:center}
+.tbl .ready{position:absolute;top:8px;right:8px;font:800 10px ui-monospace,monospace;background:var(--teal);color:#fff;border-radius:99px;padding:2px 8px}
+.tbl.busy small{color:var(--coral)}
+.kds{padding-bottom:30px}
+.agrid{display:grid;grid-auto-rows:42px;grid-template-rows:auto;min-width:max-content;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.agrid .ah{position:sticky;top:0;z-index:2;background:var(--card2);padding:8px;display:flex;flex-direction:column;border-bottom:1px solid var(--line);grid-row:1}.agrid .ah small{font:500 11px ui-monospace,monospace;color:var(--mute)}
+.agrid>.ah{height:auto}
+.agrid .at{font:600 11px ui-monospace,monospace;color:var(--mute);padding:4px 6px;border-top:1px solid var(--line)}
+.afree{border:0;border-top:1px solid var(--line);border-left:1px solid var(--line);background:transparent;cursor:pointer;transition:background .15s}.afree:hover{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.abk{margin:2px;border:0;border-radius:12px;background:color-mix(in srgb,var(--acc) 22%,var(--card));border-left:4px solid var(--acc);text-align:left;padding:5px 8px;display:flex;flex-direction:column;overflow:hidden;line-height:1.2;font-size:13px;z-index:1}.abk small{font:500 11px system-ui;color:var(--mute)}.abk em{font:700 10px ui-monospace,monospace;font-style:normal;color:var(--teal)}.abk.done{opacity:.55}.abk.arrived{background:color-mix(in srgb,var(--teal) 24%,var(--card));border-left-color:var(--teal)}
+.agw{overflow:auto;border-radius:16px;max-height:calc(100dvh - 210px)}
+.adate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.adate b{flex:1;min-width:170px;font:800 18px "Bricolage Grotesque",system-ui,sans-serif}
+.box .rw .btn{flex:none}
+.tabs button.on{background:var(--ink);color:var(--paper)}
+@media(max-width:900px){.kds{grid-template-columns:1fr}.agw{max-height:calc(100dvh - 190px)}.rxbox{margin:0 12px 8px}.box{padding:18px}.tipchips .in{width:100%}}
+@media(max-width:380px){.box .due{font-size:28px}.tabs{gap:5px}.tabs button{padding:9px 4px;font-size:13px}}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:900px){
+ header{flex-wrap:wrap;row-gap:4px;padding:8px 12px 6px}
+ .biz{display:block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
+ nav{order:3;flex:1 0 100%;margin:0 0 2px;padding-bottom:2px}
+ .hr{margin-left:auto}
+ .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+ .tw table{min-width:560px}
+ .tw table.flex-t{min-width:0}
+}
+
+#about.pulse{animation:pls 1.6s ease-in-out 4;box-shadow:0 0 0 0 var(--acc)}@keyframes pls{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 70%,transparent)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+:root{--acc:#258a4d;--on-acc:#ffffff}
 </style>
 </head>
 <body>
-<header>
-  <b>Agrovet POS</b>
-  <nav id="nav"></nav>
-  <small>Demo by NOX Digital · data stays on this device</small>
-</header>
-<main>
-  <div class="kpis" id="kpis"></div>
-  <div id="view"></div>
-</main>
-<footer>This is a demo with made-up products. Want a POS built for your shop? <a href="https://wa.me/254789716065" target="_blank" rel="noopener">Chat to NOX Digital on WhatsApp</a>.<br><button class="mini" onclick="resetAll()" style="margin-top:10px">Reset demo data</button></footer>
+<div class="app">
+ <header>
+  <div class="logo"><i>🌾</i>NOX <small>POS</small></div>
+  <span class="biz">Green Acre Agrovet</span>
+  <nav id="nav"><button data-v="sell">Sell</button><button data-v="cust">Customers</button><button data-v="stock">Stock</button><button data-v="sales">Sales</button><button data-v="report">Report</button></nav>
+  <div class="hr"><span class="shift" id="clock"></span><button class="pill" id="about" aria-label="About this demo">?</button><button class="pill" id="theme" aria-label="Toggle day and night">☾</button></div>
+ </header>
+ <main><section class="view" id="sell">
+   <div class="catalog"><div class="tools"><input class="search" id="q" placeholder="Search or scan a code, press Enter" autocomplete="off" aria-label="Search products"></div><div class="chips" id="cats"></div><div class="grid" id="grid"></div></div>
+   <aside class="cart" id="cart">
+    <h3><span>Current sale</span><span><button id="clear">Clear</button> <button class="closebtn" id="closeCart" style="font-size:22px;text-decoration:none" aria-label="Close">✕</button></span></h3>
+    <div id="cartTop"></div>
+    <div class="lines" id="lines"></div>
+    <div class="sum">
+     <div class="r"><span>Subtotal</span><b id="sub"></b></div>
+     <div class="r"><span class="disc">Discount <input class="in" id="disc" type="number" min="0" placeholder="0" style="width:84px"> <select class="in" id="discT" style="width:auto;padding:6px 8px"><option value="p">%</option><option value="k">KES</option></select></span><b id="discA"></b></div>
+     <div class="r"><label><input type="checkbox" id="vatOn" > VAT 16% (included)</label><b id="vat"></b></div>
+     <div class="r tot"><span>Total</span><span id="total"></span></div>
+     <div id="cartExtra"></div>
+     <button class="btn" id="pay" disabled>Charge</button>
+    </div>
+   </aside>
+   <button class="cartbar hide" id="cartbar"><span id="cbn">0 items</span><span id="cbt">KES 0</span></button>
+  </section><section class="view" id="cust"><div class="page"><h2>Customers & credit</h2><p class="lead">Farmers buy on credit and pay at harvest. Keep each account, record repayments and send reminders.</p>
+   <div class="card"><div class="form"><label><span class="lbl">Name</span><input class="in" id="cn" placeholder="Customer name"></label><label><span class="lbl">Phone</span><input class="in" id="cph" inputmode="tel" placeholder="07XX XXX XXX"></label><label><span class="lbl">Credit limit (KES)</span><input class="in" id="cl" type="number" min="0" placeholder="5000"></label><button class="btn" id="addC">Add customer</button></div></div>
+   <div class="card tw"><table class="flex-t"><thead><tr><th>Customer</th><th>Owes</th><th></th></tr></thead><tbody id="custRows"></tbody></table></div></div></section><section class="view" id="stock"><div class="page"><h2>Stock</h2><p class="lead">Add items, change prices and restock. Low stock is flagged on the sell screen as well.</p>
+   <div class="card"><div class="form" id="addForm"></div></div>
+   <div class="card tw"><table><thead id="stockHead"></thead><tbody id="stockRows"></tbody></table></div></div></section><section class="view" id="sales"><div class="page"><h2>Sales history</h2><p class="lead">Every completed sale. Open a receipt, reprint it, or void a sale to put the stock back.</p><div class="card tw"><table><thead><tr><th>Receipt</th><th>Time</th><th>Items</th><th>Paid by</th><th>Total</th><th></th></tr></thead><tbody id="saleRows"></tbody></table></div></div></section><section class="view" id="report"><div class="page">
+   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><div><h2>Report</h2><p class="lead">How the business is doing. Numbers come from the sales you make in this demo.</p></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" id="csv">Export CSV</button><button class="btn ghost sm" id="seed">Add sample history</button><button class="btn danger sm" id="reset">Reset demo</button></div></div>
+   <div class="kpis" id="kpis"></div>
+   <div class="two"><div class="card"><h3 style="margin:0 0 4px">Last 7 days</h3><div class="bars" id="bars"></div></div>
+   <div class="card"><h3 style="margin:0 0 8px">Payments today</h3><div id="pm"></div><h3 style="margin:16px 0 8px">Best sellers</h3><div id="top"></div></div></div>
+   <div id="xr"></div></div></section></main>
+</div>
+<div class="modal" id="mPay"><div class="box">
+ <h2>Take payment</h2><div class="due" id="due"></div><div style="margin:-10px 0 10px;color:var(--mute);font-size:13px" id="tipAmt"></div>
+ <div class="tabs" id="ptabs"></div>
+ <div id="tipRow" hidden><span class="lbl">Tip</span><div class="tipchips"><span id="tipChips" style="display:contents"></span><input class="in" id="tipCustom" type="number" min="0" inputmode="numeric" placeholder="Custom KES" aria-label="Custom tip"></div></div>
+ <div id="p-cash"><span class="lbl">Cash received</span><input class="in" id="tend" type="number" inputmode="numeric"><div class="quick" id="quick"></div><div class="chg"><span>Change</span><b id="chg">KES 0</b></div></div>
+ <div id="p-mpesa" hidden><span class="lbl">Customer phone</span><input class="in" id="mph" inputmode="tel" placeholder="07XX XXX XXX"><div class="stk" id="stk"></div></div>
+ <div id="p-card" hidden><div class="stk">Tap or insert the card on the terminal.<br><small style="color:var(--mute)">Simulated in this demo.</small></div></div>
+ <div id="p-credit" hidden><div class="stk" id="creditInfo"></div></div>
+ <div id="p-insurance" hidden><span class="lbl">Member number</span><input class="in" id="mem" placeholder="e.g. 12345678"><div class="stk" id="insMsg">The claim is checked and submitted when you complete the sale. (Simulated in this demo.)</div></div>
+ <div class="row-b"><button class="btn ghost" id="payCancel">Back</button><button class="btn" id="payGo">Complete sale</button></div>
+</div></div>
+<div class="modal" id="mReceipt"><div class="box"><div id="rcpt"></div><div class="row-b" style="flex-wrap:wrap"><button class="btn ghost" id="rPrint">Print</button><a class="btn ghost" id="rWa" target="_blank" rel="noopener">WhatsApp</a><button class="btn" id="rDone">Done</button></div></div></div>
+<div class="modal" id="mGen"><div class="box"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const KEY='nox-agrovet-demo-v1';
-const START=[
- {id:1,name:'Dairy meal 70kg',cat:'Feeds',price:2600,stock:24},{id:2,name:'Layers mash 70kg',cat:'Feeds',price:3100,stock:18},
- {id:3,name:'Dewormer 100ml',cat:'Drugs',price:450,stock:40},{id:4,name:'Tick spray 1L',cat:'Drugs',price:1200,stock:9},
- {id:5,name:'Maize seed 2kg',cat:'Seeds',price:650,stock:60},{id:6,name:'Kale seed 100g',cat:'Seeds',price:180,stock:35},
- {id:7,name:'CAN fertiliser 50kg',cat:'Fertiliser',price:3800,stock:12},{id:8,name:'Knapsack sprayer',cat:'Tools',price:4200,stock:5}];
-const CATS=['All','Feeds','Drugs','Seeds','Fertiliser','Tools'],LOW=10;
-let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-S=S||{stock:START,sales:[],seq:1000};
-let cart={},cat='All',q='',view='sell',method='cash',phone='0712 345 678',paid=null,stk=false;
-const $=s=>document.querySelector(s);
-const kes=n=>'KES '+Math.round(n).toLocaleString('en-KE');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const dl=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m||'text/plain'}));a.download=n;a.click()};
-function resetAll(){if(confirm('Reset all demo data?')){S={stock:START,sales:[],seq:1000};cart={};paid=null;save();render()}}
-function add(id){const s=S.stock.find(x=>x.id==id);if((cart[id]||0)<s.stock){cart[id]=(cart[id]||0)+1;render()}}
-function dec(id){cart[id]--;if(cart[id]<=0)delete cart[id];render()}
-function lines(){return S.stock.filter(s=>cart[s.id])}
-function total(){return lines().reduce((a,s)=>a+s.price*cart[s.id],0)}
-function pay(){
-  if(!total())return;
-  if(method==='mpesa'){stk=true;render();setTimeout(finish,1300)}else finish();
-}
-function finish(){
-  const r={no:++S.seq,time:new Date().toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'}),date:new Date().toLocaleDateString('en-KE'),method,phone:method==='mpesa'?phone:'',
-    lines:lines().map(s=>({name:s.name,cat:s.cat,qty:cart[s.id],amt:s.price*cart[s.id]})),total:total()};
-  S.stock.forEach(s=>{if(cart[s.id])s.stock-=cart[s.id]});
-  S.sales.unshift(r);paid=r;cart={};stk=false;save();render();
-}
-function rtext(r){return ['AGROVET POS (DEMO)','Receipt #'+r.no+'  '+r.date+' '+r.time,'------------------------------',...r.lines.map(l=>l.qty+' x '+l.name+'  '+kes(l.amt)),'------------------------------','TOTAL '+kes(r.total),'Paid by '+(r.method==='mpesa'?'M-Pesa '+r.phone:'Cash'),'Demo by NOX Digital'].join('\n')}
-function csv(){const rows=[['Receipt','Date','Time','Method','Item','Category','Qty','Amount']];S.sales.forEach(s=>s.lines.forEach(l=>rows.push([s.no,s.date,s.time,s.method,l.name,l.cat,l.qty,l.amt])));dl('agrovet-demo-sales.csv',rows.map(r=>r.map(c=>'"'+c+'"').join(',')).join('\n'),'text/csv')}
-function addProduct(e){e.preventDefault();const f=e.target,p=+f.price.value,st=+f.stock.value;if(!f.name.value.trim()||!(p>0)||!(st>=0))return;
-  S.stock.push({id:Date.now(),name:f.name.value.trim(),cat:f.cat.value,price:p,stock:st});save();render()}
-function restock(id){S.stock.find(s=>s.id==id).stock+=10;save();render()}
-function set(k,v){({view:()=>view=v,cat:()=>cat=v,method:()=>method=v})[k]();render()}
-function render(){
-  $('#nav').innerHTML=[['sell','Sales'],['stock','Stock'],['report','Reports']].map(([k,l])=>`<button class="${view===k?'on':''}" onclick="set('view','${k}')">${l}</button>`).join('');
-  const low=S.stock.filter(s=>s.stock<=LOW);
-  $('#kpis').innerHTML=`<div><small>Today's sales</small><b>${kes(S.sales.reduce((a,s)=>a+s.total,0))}</b></div><div><small>Receipts</small><b>${S.sales.length}</b></div><div><small>Items in stock</small><b>${S.stock.reduce((a,s)=>a+s.stock,0)}</b></div><div class="${low.length?'warn':''}"><small>Low stock</small><b>${low.length}</b></div>`;
-  const V=$('#view');
-  if(view==='sell'){
-    const items=S.stock.filter(s=>(cat==='All'||s.cat===cat)&&s.name.toLowerCase().includes(q.toLowerCase()));
-    const L=lines();
-    let right;
-    if(paid){right=`<div class="rc"><h3>Receipt #${paid.no}</h3><small class="dim">${paid.time} · ${paid.method==='mpesa'?'M-Pesa '+esc(paid.phone):'Cash'}</small>${paid.lines.map(l=>`<div><span>${l.qty}× ${esc(l.name)}</span><span>${kes(l.amt)}</span></div>`).join('')}<div class="t"><span>Total</span><b>${kes(paid.total)}</b></div><div class="row"><button class="btn ghost" onclick="window.print()">Print</button><button class="btn ghost" onclick="dl('receipt-${paid.no}.txt',rtext(S.sales.find(s=>s.no==${paid.no})))">Download</button></div><button class="btn" onclick="paid=null;render()">New sale</button></div>`}
-    else right=`<h3>Current sale</h3>${L.length?'':'<p class="dim" style="margin:4px 0">Tap a product to add it.</p>'}${L.map(s=>`<div class="line"><span>${esc(s.name)}</span><span class="qty"><button onclick="dec(${s.id})">−</button> ${cart[s.id]} <button onclick="add(${s.id})">+</button></span><b>${kes(s.price*cart[s.id])}</b></div>`).join('')}
-      <div class="seg"><button class="${method==='cash'?'on':''}" onclick="set('method','cash')">Cash</button><button class="${method==='mpesa'?'on':''}" onclick="set('method','mpesa')">M-Pesa</button></div>
-      ${method==='mpesa'?`<input aria-label="Customer phone" value="${esc(phone)}" oninput="phone=this.value">`:''}
-      <div class="total"><span>Total</span><b>${kes(total())}</b></div>
-      <button class="btn" ${!total()||stk?'disabled':''} onclick="pay()">${stk?'Waiting for M-Pesa…':method==='mpesa'?'Send M-Pesa prompt':'Take cash & print receipt'}</button>`;
-    V.innerHTML=`<div class="sell"><div><input id="q" placeholder="Search products…" value="${esc(q)}"><div class="cats">${CATS.map(c=>`<button class="${cat===c?'on':''}" onclick="set('cat','${c}')">${c}</button>`).join('')}</div><div class="items">${items.map(s=>`<button ${s.stock===0||(cart[s.id]||0)>=s.stock?'disabled':''} onclick="add(${s.id})"><span>${esc(s.name)}</span><b>${kes(s.price)}</b><small class="${s.stock<=LOW?'low':''}">${s.stock===0?'Out of stock':s.stock+' in stock'}</small></button>`).join('')||'<p class="dim">No products match.</p>'}</div></div><div class="cart">${right}</div></div>`;
-    const qi=$('#q');qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
-  }
-  if(view==='stock'){
-    V.innerHTML=`<div class="grid2"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody>${S.stock.map(s=>`<tr class="${s.stock<=LOW?'lowrow':''}"><td>${esc(s.name)}</td><td>${s.cat}</td><td>${kes(s.price)}</td><td>${s.stock}${s.stock<=LOW?' · low':''}</td><td><button class="mini" onclick="restock(${s.id})">+10</button></td></tr>`).join('')}</tbody></table>
-    <form class="panel" onsubmit="addProduct(event)"><h4>Add a product</h4><input name="name" placeholder="Name" aria-label="Name"><select name="cat">${CATS.slice(1).map(c=>`<option>${c}</option>`).join('')}</select><input name="price" type="number" min="1" placeholder="Price" aria-label="Price"><input name="stock" type="number" min="0" placeholder="Stock" aria-label="Stock"><button class="btn">Add product</button></form></div>`;
-  }
-  if(view==='report'){
-    if(!S.sales.length){V.innerHTML='<p class="dim">No sales yet. Make a sale, then come back to see your reports.</p>';return}
-    const m={},t={};S.sales.forEach(s=>s.lines.forEach(l=>{m[l.cat]=(m[l.cat]||0)+l.amt;t[l.name]=(t[l.name]||0)+l.qty}));
-    const cats=Object.entries(m).sort((a,b)=>b[1]-a[1]),max=Math.max(...cats.map(x=>x[1])),top=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,5);
-    V.innerHTML=`<div class="rep"><div class="panel"><h4>Sales by category</h4>${cats.map(([c,v])=>`<div class="bar"><span>${c}</span><i><u style="width:${v/max*100}%"></u></i><b>${kes(v)}</b></div>`).join('')}<h4 style="margin-top:10px">Top sellers</h4><ul>${top.map(([n,v])=>`<li class="r"><span>${esc(n)}</span><b>${v} sold</b></li>`).join('')}</ul></div>
-    <div class="panel"><h4>Recent receipts</h4><ul>${S.sales.slice(0,8).map(s=>`<li class="r"><span>#${s.no} · ${s.time} · ${s.method==='mpesa'?'M-Pesa':'Cash'}</span><b>${kes(s.total)}</b></li>`).join('')}</ul><button class="btn ghost" onclick="csv()">Export sales (CSV)</button></div></div>`;
-  }
-}
-render();
+(()=>{
+'use strict';
+const CFG={"id": "agrovet", "kind": "agrovet", "biz": "Green Acre Agrovet", "icon": "🌾", "addr": "Green Acre Agrovet · Eldoret, Kenya", "pay": ["cash", "mpesa", "card", "credit"], "start": "sell", "about": "An agrovet counter. Sell feed by the bag or by the kilo, keep farmers’ credit accounts, record repayments and send WhatsApp reminders.", "tour": ["Pick <b>Mzee Kipchumba</b> in the sale panel, add feed and choose <b>On credit</b> when you charge.", "Sell loose <b>Dairy meal (kg)</b>: type 2.5 in the quantity box.", "Open <b>Customers</b>, press Receive payment and see the balance drop.", "Press <b>Remind</b> to open a ready-made WhatsApp message."], "cust": [["Mzee Kipchumba", "0712 345 678", 30000, 12400], ["Grace Chebet", "0722 111 222", 15000, 0], ["Kiplagat Family Farm", "0733 456 789", 60000, 28500], ["Mama Wekesa", "0701 234 567", 10000, 3200], ["Dr. Omondi (vet)", "0745 678 901", 40000, 0]], "products": [{"n": "Dairy meal 70kg", "c": "Feeds", "p": 2650, "s": 24, "em": "🌾"}, {"n": "Layers mash 70kg", "c": "Feeds", "p": 3100, "s": 18, "em": "🐔"}, {"n": "Dairy meal, loose", "c": "Feeds", "p": 42, "s": 300, "em": "🥣", "step": 0.5, "unit": "kg"}, {"n": "Maize bran, loose", "c": "Feeds", "p": 38, "s": 200, "em": "🌾", "step": 0.5, "unit": "kg"}, {"n": "Calf pellets 20kg", "c": "Feeds", "p": 1450, "s": 3, "em": "🐄"}, {"n": "Maize seed 2kg", "c": "Seeds & fertiliser", "p": 680, "s": 60, "em": "🌽"}, {"n": "Cabbage seed 100g", "c": "Seeds & fertiliser", "p": 950, "s": 15, "em": "🥬"}, {"n": "Tomato seed 25g", "c": "Seeds & fertiliser", "p": 1200, "s": 12, "em": "🍅"}, {"n": "DAP 50kg", "c": "Seeds & fertiliser", "p": 6800, "s": 14, "em": "🧪"}, {"n": "CAN 50kg", "c": "Seeds & fertiliser", "p": 4300, "s": 16, "em": "🧪"}, {"n": "Urea 50kg", "c": "Seeds & fertiliser", "p": 5200, "s": 4, "em": "🧪"}, {"n": "Agricultural lime, loose", "c": "Seeds & fertiliser", "p": 22, "s": 500, "em": "⚪", "step": 1, "unit": "kg"}, {"n": "Oxytetracycline 100ml", "c": "Animal health", "p": 780, "s": 22, "em": "💉"}, {"n": "Albendazole 10 tabs", "c": "Animal health", "p": 350, "s": 30, "em": "💊"}, {"n": "Acaricide 500ml", "c": "Animal health", "p": 1150, "s": 10, "em": "🧴"}, {"n": "Vitamin B complex 100ml", "c": "Animal health", "p": 620, "s": 17, "em": "💉"}, {"n": "Wound spray 200ml", "c": "Animal health", "p": 540, "s": 9, "em": "🩹"}, {"n": "Day-old chick (kienyeji)", "c": "Poultry", "p": 95, "s": 200, "em": "🐥"}, {"n": "Chick feeder", "c": "Poultry", "p": 280, "s": 18, "em": "🥣"}, {"n": "Drinker 5L", "c": "Poultry", "p": 420, "s": 12, "em": "💧"}, {"n": "Knapsack sprayer 16L", "c": "Tools", "p": 3800, "s": 6, "em": "🪣"}, {"n": "Gumboots", "c": "Tools", "p": 1500, "s": 9, "em": "👢"}, {"n": "Milk can 20L", "c": "Tools", "p": 2400, "s": 5, "em": "🥛"}, {"n": "Hand trowel", "c": "Tools", "p": 250, "s": 25, "em": "🔧"}], "fields": [{"id": "pu", "label": "Unit (optional)", "ph": "e.g. kg", "k": "unit"}], "cols": [{"k": "unit", "label": "Unit"}]},K=CFG.kind;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='nox-pos-'+CFG.id+'-v2',D=864e5,R0=n=>Math.round(n);
+const num=n=>R0(n).toLocaleString('en-KE'),KES=n=>'KES '+num(n);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dkey=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const qf=q=>String(Math.round(q*100)/100);
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)};
+const waNum=p=>{p=String(p||'').replace(/\D/g,'');if(p.startsWith('0'))p='254'+p.slice(1);else if(p.length===9)p='254'+p;return p};
+const PAYN={cash:'Cash',mpesa:'M-Pesa',card:'Card',credit:'On credit',insurance:'Insurance'};
+const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+const csvOf=rows=>'\ufeff'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+
+/* ---------- state ---------- */
+function seed(){
+ const P=CFG.products.map((p,i)=>{
+  const o={id:'p'+i,em:p.em||'📦',name:p.n,cat:p.c,price:p.p,low:p.low!=null?p.low:(p.svc?0:8),code:p.k||String(1001+i)};
+  if(p.svc){o.svc=1;o.dur=p.dur||30;o.stock=0}
+  else if(p.vars){o.vars=Object.assign({},p.vars);o.stock=Object.values(p.vars).reduce((a,b)=>a+b,0)}
+  else o.stock=p.s!=null?p.s:20;
+  if(p.step)o.step=p.step;if(p.unit)o.unit=p.unit;if(p.rx)o.rx=1;if(p.gen)o.gen=p.gen;
+  if(p.exp!=null){o.exp=dkey(Date.now()+p.exp*D);o.batch=p.b||('B'+(20+i)+String.fromCharCode(65+i%26))}
+  return o});
+ const st={v:2,products:P,sales:[],n:1000,mode:'day'};
+ if(K==='retail')st.held=[];
+ if(K==='agrovet')st.cust=CFG.cust.map((c,i)=>({id:'c'+i,name:c[0],phone:c[1],limit:c[2],bal:c[3],led:c[3]?[{at:Date.now()-5*D,d:'Opening balance',a:c[3]}]:[]}));
+ if(K==='restaurant'){st.tables=CFG.tables.map(t=>({id:t[0],name:t[1],seats:t[2],lines:[],guests:0,at:0}));st.tix=[];st.kn=100;st.cur=''}
+ if(K==='salon'){st.staff=CFG.staff.map((s,i)=>({id:'s'+i,name:s[0],role:s[1],comm:s[2]}));st.appts=[];st.an=0;
+  (CFG.appts||[]).forEach(a=>{const sv=P.find(p=>p.name===a[3]);st.appts.push({id:'a'+(++st.an),day:dkey(Date.now()+a[0]*D),staff:'s'+a[1],start:a[2],len:Math.ceil(sv.dur/30),svc:sv.id,cust:a[4],phone:a[5],st:'booked'})})}
+ if(K==='pharmacy')st.reg=[];
+ return st}
+let S=store.get();if(!S||S.v!==2||!S.products)S=seed();
+const save=()=>store.set(S);
+let CART=[],TIP=0,tab='cash',CURV='';
+const META={cust:'',name:'',phone:'',patient:'',presc:'',appt:''};
+const H={};
+const curT=()=>K==='restaurant'?S.tables.find(t=>t.id===S.cur):null;
+const cart=()=>K==='restaurant'?(curT()?curT().lines:[]):CART;
+const setCart=a=>{if(K==='restaurant'){if(curT())curT().lines=a}else CART=a};
+const prod=id=>S.products.find(x=>x.id===id);
+const lkey=(id,v,sent)=>id+'|'+(v||'')+'|'+(sent?1:0);
+const inCart=(id,v)=>cart().filter(l=>l.id===id&&!l.sent&&(v==null||l.v===v)).reduce((s,l)=>s+l.qty,0);
+const expired=p=>!!p.exp&&p.exp<dkey(Date.now());
+const daysTo=p=>Math.round((new Date(p.exp+'T00:00:00')-new Date(dkey(Date.now())+'T00:00:00'))/D);
+const avail=p=>p.svc?Infinity:p.stock-inCart(p.id);
+const lineAmt=l=>R0(prod(l.id).price*l.qty);
+const isVat=()=>$('#vatOn').checked;
+
+/* ---------- theme, clock, nav ---------- */
+const setMode=m=>{S.mode=m;document.documentElement.dataset.mode=m;$('#theme').textContent=m==='night'?'☀️':'🌙';$('meta[name=theme-color]').content=m==='night'?'#0e0d14':'#2a1f4d';save()};
+$('#theme').onclick=()=>setMode(S.mode==='night'?'day':'night');setMode(S.mode||'day');
+const tick=()=>{$('#clock').textContent=new Date().toLocaleString('en-KE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,20000);
+const DRAW={};
+function go(v){CURV=v;const nv=$('#nav');$$('#nav button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);if(on){const l=b.getBoundingClientRect().left-nv.getBoundingClientRect().left+nv.scrollLeft;nv.scrollTo({left:Math.max(0,l-nv.clientWidth/2+b.offsetWidth/2),behavior:'smooth'})}});$$('.view').forEach(x=>x.classList.toggle('on',x.id===v));$('#cart').classList.remove('open');if(DRAW[v])DRAW[v]();syncBar();badges()}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+function badges(){if(!H.badge)return;$$('#nav button').forEach(b=>{const n=H.badge(b.dataset.v);let e=b.querySelector('.nbadge');if(n){if(!e){e=document.createElement('span');e.className='nbadge';b.appendChild(e)}e.textContent=n}else if(e)e.remove()})}
+
+/* ---------- modal helpers ---------- */
+function openM(html,cls){const m=$('#mGen');m.firstElementChild.className='box '+(cls||'');m.firstElementChild.innerHTML=html;m.classList.add('on')}
+const closeM=()=>$('#mGen').classList.remove('on');
+$('#mGen').onclick=e=>{if(e.target.id==='mGen'||e.target.closest('[data-x]'))closeM()};
+
+/* ---------- catalogue ---------- */
+const cats=()=>['All',...new Set(S.products.map(p=>p.cat))];
+let cat='All';
+function drawCats(){$('#cats').innerHTML=cats().map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');const dl=$('#catlist');if(dl)dl.innerHTML=cats().slice(1).map(c=>`<option value="${esc(c)}">`).join('')}
+$('#cats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;drawCats();drawGrid()};
+function cardInfo(p){
+ const left=avail(p);let st,cls='',badge='';
+ if(p.svc)st=p.dur+' min';
+ else{st=left<=0?'Out':qf(left)+(p.unit&&p.step?' '+p.unit:'')+' left';if(left<=p.low)cls+=' lowc'}
+ if(K==='pharmacy'){if(p.rx)badge='<span class="rxb">Rx</span>';if(expired(p)){st='Expired';cls+=' expd'}else if(p.exp&&daysTo(p)<=90&&left>0)st='Exp '+daysTo(p)+'d'}
+ if(K==='restaurant'&&left<=0)st='Sold out';
+ return{st,cls,badge,left}}
+function drawGrid(){drawCats();const q=$('#q').value.trim().toLowerCase();
+ const list=S.products.filter(p=>(cat==='All'||p.cat===cat)&&(!q||(p.name+' '+p.code+' '+(p.gen||'')).toLowerCase().includes(q)));
+ $('#grid').innerHTML=list.length?list.map(p=>{const c=cardInfo(p),n=inCart(p.id);const dis=(c.left<=0&&K!=='pharmacy')||(K==='pharmacy'&&expired(p));
+  return `<button class="prod ${dis?'out':''}${c.cls}" data-id="${p.id}">${n?`<span class="qb">${qf(n)}</span>`:''}<span class="st ${c.cls.includes('lowc')||c.cls.includes('expd')?'low':''}">${c.st}</span>${c.badge}<span class="em">${p.em||'📦'}</span><b>${esc(p.name)}</b><span class="pr">${KES(p.price)}${p.unit&&p.step?'<small> / '+esc(p.unit)+'</small>':''}</span></button>`}).join(''):'<p class="empty" style="grid-column:1/-1">No products match. Add one in the stock screen.</p>'}
+$('#grid').onclick=e=>{const b=e.target.closest('.prod');if(b)tap(prod(b.dataset.id))};
+$('#q').oninput=drawGrid;
+$('#q').onkeydown=e=>{if(e.key!=='Enter')return;const v=e.target.value.trim();if(!v)return;const p=S.products.find(x=>x.code&&x.code===v)||(()=>{const l=S.products.filter(x=>x.name.toLowerCase().includes(v.toLowerCase()));return l.length===1?l[0]:null})();if(p){tap(p);e.target.value='';drawGrid()}else toast('No single match for "'+v+'"')};
+function tap(p){if(!p)return;if(K==='restaurant'&&!curT()){toast('Pick a table first');go('tables');return}
+ if(H.tap&&H.tap(p))return;add(p.id)}
+
+/* ---------- cart ---------- */
+function add(id,d,v){const p=prod(id);if(!p)return;if(K==='restaurant'&&!curT()){toast('Pick a table first');go('tables');return}
+ if(K==='pharmacy'&&expired(p)){toast('Expired batch: it cannot be sold');return}
+ const step=p.step||1;if(d==null)d=step;v=v||'';
+ const key=lkey(id,v,0);let l=cart().find(x=>x.k===key);const n=Math.round(((l?l.qty:0)+d)*1000)/1000;
+ if(!p.svc&&d>0){const cap=v?p.vars[v]:p.stock;const used=(v?inCart(id,v):inCart(id))-(l?l.qty:0);if(used+n>cap+1e-9){toast('Only '+qf(cap-used)+' '+(v?'in size '+v:'of '+p.name)+' left');return}}
+ if(n<=1e-9)setCart(cart().filter(x=>x.k!==key));
+ else if(l)l.qty=n;else{const nl={k:key,id,v,qty:n,sent:0};if(K==='salon')nl.staff=META.staff||S.staff[0].id;cart().push(nl)}
+ draw()}
+function totals(){const sub=cart().reduce((s,l)=>s+lineAmt(l),0);const dv=+$('#disc').value||0;const d=Math.min(sub,$('#discT').value==='p'?sub*Math.min(dv,100)/100:dv);const total=Math.max(0,sub-d);const vat=isVat()?total-total/1.16:0;return{sub,d:R0(d),total:R0(total),vat}}
+function lineHTML(l){const p=prod(l.id);if(!p)return'';const un=p.step&&p.unit?' / '+esc(p.unit):'';
+ let ex='';if(H.lineExtra)ex=H.lineExtra(l,p)||'';
+ const locked=l.sent;
+ return `<div class="line"><div><b>${p.em||''} ${esc(p.name)}${l.v?' <span class="tag">'+esc(l.v)+'</span>':''}${locked?' <span class="tag ok">sent</span>':''}</b><div class="sub">${KES(p.price)}${un} each</div>${ex}</div><div class="amt">${KES(lineAmt(l))}</div><div class="qty">${locked?`<span class="fixq">× ${qf(l.qty)}</span>`:`<button data-a="-" data-k="${l.k}" aria-label="Less">−</button><input class="qin" type="number" inputmode="decimal" min="0" step="${p.step||1}" value="${qf(l.qty)}" data-a="set" data-k="${l.k}" aria-label="Quantity"><button data-a="+" data-k="${l.k}" aria-label="More">＋</button><button class="rm" data-a="x" data-k="${l.k}">Remove</button>`}</div></div>`}
+function drawCart(){
+ const L=cart();
+ $('#lines').innerHTML=L.length?L.map(lineHTML).join(''):`<p class="empty">${CFG.emptyCart||'The sale is empty.<br>Tap products to add them.'}</p>`;
+ $('#cartTop').innerHTML=H.cartTop?H.cartTop():'';
+ const t=totals();$('#sub').textContent=KES(t.sub);$('#discA').textContent=t.d?'− '+KES(t.d):'—';$('#vat').textContent=KES(t.vat);$('#total').textContent=KES(t.total);
+ $('#pay').disabled=!L.length;$('#pay').textContent=L.length?(CFG.payLabel||'Charge')+' '+KES(t.total):(CFG.payLabel||'Charge');
+ if(H.cartExtra)$('#cartExtra').innerHTML=H.cartExtra();
+ const n=L.reduce((s,l)=>s+l.qty,0);$('#cbn').textContent=qf(n)+(n===1?' item':' items')+' · View '+(CFG.cartWord||'sale');$('#cbt').textContent=KES(t.total);syncBar()}
+function syncBar(){const open=$('#cart').classList.contains('open');$('#cartbar').classList.toggle('hide',!cart().length||open||CURV!=='sell')}
+function draw(){drawGrid();drawCart();badges()}
+DRAW.sell=draw;
+$('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,k=b.dataset.k;const l=cart().find(x=>x.k===k);if(!l)return;const p=prod(l.id),st=p.step||1;if(a==='+')add(l.id,st,l.v);else if(a==='-')add(l.id,-st,l.v);else if(a==='x'){setCart(cart().filter(x=>x.k!==k));draw()}};
+$('#lines').onchange=e=>{const i=e.target;if(i.dataset.a==='set'){const l=cart().find(x=>x.k===i.dataset.k);if(!l)return;const v=Math.max(0,+i.value||0);add(l.id,v-l.qty,l.v);draw()}else if(H.lineChange)H.lineChange(e)};
+$('#clear').onclick=()=>{setCart(cart().filter(l=>l.sent));if(K==='restaurant'&&curT()&&!curT().lines.length)curT().at=0;save();draw()};
+$('#disc').oninput=drawCart;$('#discT').onchange=drawCart;$('#vatOn').onchange=drawCart;
+$('#cartbar').onclick=()=>{$('#cart').classList.add('open');syncBar()};
+$('#closeCart').onclick=()=>{$('#cart').classList.remove('open');syncBar()};
+$('#cartTop').addEventListener('input',e=>{if(H.topInput)H.topInput(e)});
+$('#cartTop').addEventListener('change',e=>{if(H.topChange)H.topChange(e)});
+$('#cartTop').addEventListener('click',e=>{if(H.topClick)H.topClick(e)});
+$('#cartExtra').addEventListener('click',e=>{if(H.extraClick)H.extraClick(e)});
+
+/* ---------- payment ---------- */
+function grand(){return totals().total+TIP}
+function openPay(){const L=cart();if(!L.length)return;if(H.canPay&&!H.canPay())return;
+ const t=totals();TIP=0;tab=CFG.pay[0];
+ $('#ptabs').innerHTML=CFG.pay.map(p=>`<button data-p="${p}">${PAYN[p]}</button>`).join('');
+ $('#tipRow').hidden=!CFG.tip;if(CFG.tip)drawTip();
+ $('#tend').value='';$('#chg').textContent='KES 0';$('#mph').value='';$('#mem').value='';
+ $('#stk').textContent="An STK push prompt will be sent to the customer's phone. (Simulated in this demo.)";
+ setTab();payUpdate();$('#mPay').classList.add('on')}
+function drawTip(){const t=totals().total;const o=[0,5,10,15];$('#tipChips').innerHTML=o.map(p=>`<button data-t="${p}" class="${TIP===R0(t*p/100)&&!$('#tipCustom').value?'on':''}">${p?p+'%':'No tip'}</button>`).join('')}
+$('#tipChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;TIP=R0(totals().total*b.dataset.t/100);$('#tipCustom').value='';drawTip();payUpdate()};
+$('#tipCustom').oninput=()=>{TIP=Math.max(0,R0(+$('#tipCustom').value||0));drawTip();payUpdate()};
+function payUpdate(){const g=grand();$('#due').textContent=KES(g);$('#tipAmt').textContent=TIP?'incl. tip '+KES(TIP):'';
+ const base=Math.ceil(g/100)*100;$('#quick').innerHTML=[g,base,base+100,Math.ceil(g/500)*500+500,1000,2000,5000].filter((v,i,a)=>v>=g&&a.indexOf(v)===i).slice(0,5).map(v=>`<button data-v="${v}">${v===g?'Exact':KES(v)}</button>`).join('');
+ const c=(+$('#tend').value||0)-g;$('#chg').textContent=!$('#tend').value?'KES 0':(c>=0?KES(c):'Short by '+KES(-c));
+ if(tab==='credit'&&H.creditInfo)$('#creditInfo').innerHTML=H.creditInfo(g)}
+function setTab(){$$('#ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===tab));['cash','mpesa','card','credit','insurance'].forEach(p=>{const e=$('#p-'+p);if(e)e.hidden=tab!==p});payUpdate()}
+$('#ptabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.p;setTab()}};
+$('#quick').onclick=e=>{const b=e.target.closest('button');if(b){$('#tend').value=b.dataset.v;payUpdate()}};
+$('#tend').oninput=payUpdate;
+$('#pay').onclick=openPay;
+$('#payCancel').onclick=()=>$('#mPay').classList.remove('on');
+$('#mPay').onclick=e=>{if(e.target.id==='mPay')$('#mPay').classList.remove('on')};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$('#payGo').onclick=async()=>{if($('#payGo').disabled)return;const t=totals(),g=t.total+TIP;let ref='',member='';
+ if(tab==='cash'&&(+$('#tend').value||0)<g){toast('Cash received is less than the amount due');return}
+ if(tab==='credit'){const err=H.creditCheck?H.creditCheck(g):'';if(err){toast(err);return}}
+ if(tab==='mpesa'){const ph=$('#mph').value.replace(/\D/g,'');if(ph.length<9){toast('Enter the customer phone number');return}$('#payGo').disabled=true;$('#stk').innerHTML='<div class="spin"></div>Waiting for the customer to enter their M-Pesa PIN…';await wait(2200);ref='DEMO'+Math.random().toString(36).slice(2,8).toUpperCase();$('#stk').innerHTML='✅ Payment received · <b>'+ref+'</b>';await wait(650);$('#payGo').disabled=false}
+ if(tab==='insurance'){member=$('#mem').value.trim();if(member.length<4){toast('Enter the member number');return}$('#payGo').disabled=true;$('#insMsg').innerHTML='<div class="spin"></div>Checking cover and submitting the claim…';await wait(1600);ref='CLM'+Math.random().toString(36).slice(2,7).toUpperCase();$('#insMsg').innerHTML='✅ Claim submitted · <b>'+ref+'</b>';await wait(600);$('#payGo').disabled=false}
+ const lines=cart().map(l=>{const p=prod(l.id);const o={id:p.id,name:p.name,qty:l.qty,price:p.price,v:l.v||'',sent:l.sent?1:0};if(l.staff)o.staff=l.staff;if(l.note)o.note=l.note;if(p.rx)o.rx=1;if(p.batch)o.batch=p.batch;if(p.cat)o.cat=p.cat;return o});
+ const sale={id:'R'+(++S.n),at:Date.now(),lines,sub:t.sub,disc:t.d,vat:t.vat,tip:TIP,total:t.total,pay:tab,ref,member,tendered:tab==='cash'?+$('#tend').value:g,void:false};
+ lines.forEach(l=>{if(l.sent)return;const p=prod(l.id);if(!p||p.svc)return;p.stock=Math.max(0,Math.round((p.stock-l.qty)*1000)/1000);if(l.v&&p.vars)p.vars[l.v]=Math.max(0,p.vars[l.v]-l.qty)});
+ if(H.finish)H.finish(sale);
+ S.sales.unshift(sale);
+ if(K!=='restaurant')CART=[];
+ META.appt='';
+ save();$('#disc').value='';$('#mPay').classList.remove('on');$('#cart').classList.remove('open');
+ const low=S.products.filter(p=>!p.svc&&p.stock<=p.low&&lines.some(l=>l.id===p.id));
+ if(K==='restaurant')go('tables');else draw();
+ showReceipt(sale);if(low.length)setTimeout(()=>toast('Low stock: '+low.map(p=>p.name+' ('+qf(p.stock)+')').join(', ')),700)};
+
+/* ---------- receipt ---------- */
+const lineName=l=>l.name+(l.v?' ('+l.v+')':'');
+function receiptText(s){const r=[CFG.biz.toUpperCase(),'Receipt '+s.id+' · '+new Date(s.at).toLocaleString('en-KE'),''];s.lines.forEach(l=>r.push(qf(l.qty)+' x '+lineName(l)+'  '+num(l.qty*l.price)));r.push('');if(s.disc)r.push('Discount -'+num(s.disc));if(s.tip)r.push('Tip '+num(s.tip));r.push('TOTAL KES '+num(s.total+(s.tip||0)),'Paid by '+(PAYN[s.pay]||s.pay),'','Thank you! Powered by NOX Digital (demo receipt)');return r.join('\n')}
+function showReceipt(s){const meta=(H.meta?H.meta(s):[]).map(m=>`<div class="l"><span>${esc(m[0])}</span><span>${esc(m[1])}</span></div>`).join('');
+ const sgn=s.refund?-1:1;
+ $('#rcpt').innerHTML=`<div class="receipt"><h4>${esc(CFG.biz.toUpperCase())}</h4><div class="c">${esc(CFG.addr)}<br>${new Date(s.at).toLocaleString('en-KE')}<br>${s.refund?'REFUND ':'Receipt '}${s.id}${s.void?' · VOIDED':''}</div><hr>${meta}${meta?'<hr>':''}${s.lines.map(l=>`<div class="l"><span>${qf(l.qty)} × ${esc(lineName(l))}</span><span>${num(l.qty*l.price)}</span></div>${l.note?`<div class="c" style="text-align:left;font-size:11px">${esc(l.note)}</div>`:''}`).join('')}<hr><div class="l"><span>Subtotal</span><span>${num(s.sub)}</span></div>${s.disc?`<div class="l"><span>Discount</span><span>-${num(s.disc)}</span></div>`:''}${s.vat?`<div class="l"><span>VAT incl.</span><span>${num(s.vat)}</span></div>`:''}${s.tip?`<div class="l"><span>Tip</span><span>${num(s.tip)}</span></div>`:''}<div class="l t"><span>TOTAL</span><span>KES ${num(s.total+(s.tip||0))}</span></div><hr><div class="l"><span>Paid by</span><span>${s.pay==='mpesa'?'M-Pesa '+esc(s.ref):s.pay==='insurance'?'Insurance '+esc(s.ref):(PAYN[s.pay]||s.pay)}</span></div>${s.pay==='cash'&&!s.refund?`<div class="l"><span>Cash</span><span>${num(s.tendered)}</span></div><div class="l"><span>Change</span><span>${num(s.tendered-s.total-(s.tip||0))}</span></div>`:''}${H.rcptFoot?H.rcptFoot(s):''}<hr><div class="c">${esc(CFG.thanks||'Thank you, karibu tena!')}<br>Powered by NOX Digital · Eldoret<br>Demo receipt, not a tax invoice</div></div>`;
+ $('#rWa').href='https://wa.me/'+(s.waPhone||'')+'?text='+encodeURIComponent(receiptText(s));$('#mReceipt').classList.add('on')}
+$('#rDone').onclick=()=>$('#mReceipt').classList.remove('on');$('#rPrint').onclick=()=>window.print();
+$('#mReceipt').onclick=e=>{if(e.target.id==='mReceipt')$('#mReceipt').classList.remove('on')};
+
+/* ---------- stock ---------- */
+const COLS=CFG.cols||[];
+function buildForm(){const F=[['pn','Name','text','Item name'],['pc','Category','text','e.g. '+(CFG.products[0].c),'catlist'],['pp','Price (KES)','number',''],...(CFG.svcOnly?[]:[['ps','In stock','number','']]),['pk','Code (optional)','text','SKU / barcode'],...(CFG.fields||[]).map(f=>[f.id,f.label,f.type||'text',f.ph||''])];
+ $('#addForm').innerHTML=F.map(f=>`<label><span class="lbl">${f[1]}</span><input class="in" id="${f[0]}" type="${f[2]}" ${f[2]==='number'?'min="0" inputmode="decimal"':''} placeholder="${esc(f[3])}" ${f[4]?'list="'+f[4]+'"':''}></label>`).join('')+'<button class="btn" id="addP">Add item</button><datalist id="catlist"></datalist>';
+ $('#addP').onclick=addProduct}
+function addProduct(){const n=$('#pn').value.trim(),c=$('#pc').value.trim()||'General',pr=+$('#pp').value;if(!n||$('#pp').value===''||!(pr>=0)){toast('Add a name and a price');return}
+ const p={id:'p'+Date.now(),em:CFG.newEm||'📦',name:n,cat:c,price:pr,low:8,code:$('#pk').value.trim(),stock:$('#ps')?+$('#ps').value||0:0};
+ (CFG.fields||[]).forEach(f=>{const v=$('#'+f.id).value.trim();if(!v)return;
+  if(f.k==='exp'){p.exp=v;p.batch='B'+String(Date.now()).slice(-5)}else if(f.k==='vars'){p.vars={};v.split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>p.vars[x]=Math.max(1,Math.round(p.stock/v.split(',').length)||5));p.stock=Object.values(p.vars).reduce((a,b)=>a+b,0)}
+  else if(f.k==='rx'){if(/^(y|yes|1|true|rx)/i.test(v))p.rx=1}
+  else if(f.k==='unit')p.unit=v;else if(f.k==='dur'){p.svc=1;p.dur=+v||30;p.stock=0}else if(f.k==='step')p.step=+v||1});
+ S.products.unshift(p);save();drawStock();toast('Item added');['pn','pc','pp','ps','pk',...(CFG.fields||[]).map(f=>f.id)].forEach(i=>{const e=$('#'+i);if(e)e.value=''})}
+function stockCell(p){if(p.svc)return'<span class="tag">service</span>';
+ if(p.vars)return'<div class="vgrid">'+Object.keys(p.vars).map(s=>`<label>${esc(s)}<input class="in" type="number" min="0" value="${p.vars[s]}" data-vv="${esc(s)}" data-id="${p.id}"></label>`).join('')+'</div>';
+ return `<input class="in" type="number" min="0" step="${p.step?'0.5':'1'}" value="${p.stock}" data-f="stock" data-id="${p.id}" style="width:84px"> ${p.stock<=p.low?'<span class="tag low">low</span>':''}`}
+function drawStock(){const ex=COLS.map(c=>`<th>${c.label}</th>`).join('');
+ $('#stockHead').innerHTML=`<tr><th>Item</th><th>Category</th><th>Price</th><th>${CFG.svcOnly?'Type':'Stock'}</th>${ex}<th></th></tr>`;
+ $('#stockRows').innerHTML=S.products.map(p=>{const exc=COLS.map(c=>{let v=p[c.k];if(c.k==='exp'&&p.exp){const d=daysTo(p);const f=d<0?'<span class="tag exp">expired</span>':d<=90?'<span class="tag soon">'+d+' days</span>':'';return `<td><input class="in" type="date" value="${esc(p.exp)}" data-f="exp" data-id="${p.id}" style="width:150px"> ${f}</td>`}
+   if(c.k==='rx')return `<td>${p.rx?'<span class="tag rx">Rx</span>':'—'}</td>`;
+   return `<td>${p[c.k]!=null?esc(p[c.k]):'—'}</td>`}).join('');
+  return `<tr><td>${p.em||'📦'} <b>${esc(p.name)}</b><br><small style="color:var(--mute)">${esc(p.code||'')}${p.batch?' · batch '+esc(p.batch):''}</small></td><td>${esc(p.cat)}</td><td><input class="in" type="number" min="0" value="${p.price}" data-f="price" data-id="${p.id}" style="width:96px"></td><td>${stockCell(p)}</td>${exc}<td style="white-space:nowrap">${p.svc?'':`<button class="btn ghost sm" data-r="${p.id}">+10</button> `}${K==='pharmacy'&&expired(p)&&p.stock?`<button class="btn ghost sm" data-w="${p.id}">Write off</button> `:''}<button class="btn ghost sm" data-d="${p.id}" style="color:var(--bad)">Delete</button></td></tr>`}).join('');drawCats()}
+DRAW.stock=drawStock;
+$('#stockRows').onchange=e=>{const i=e.target;const p=prod(i.dataset.id);if(!p)return;
+ if(i.dataset.vv!=null){p.vars[i.dataset.vv]=Math.max(0,R0(+i.value||0));p.stock=Object.values(p.vars).reduce((a,b)=>a+b,0)}
+ else if(i.dataset.f==='exp'){if(i.value)p.exp=i.value}
+ else if(i.dataset.f){p[i.dataset.f]=Math.max(0,+i.value||0)}else return;save();drawStock();toast('Saved')};
+$('#stockRows').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.r){const p=prod(b.dataset.r);if(p.vars){Object.keys(p.vars).forEach(k=>p.vars[k]+=3);p.stock=Object.values(p.vars).reduce((a,c)=>a+c,0);toast('Added 3 to every size')}else{p.stock+=10;if(K==='pharmacy'&&expired(p)){p.exp=dkey(Date.now()+400*D);p.batch='B'+String(Date.now()).slice(-5)}toast('Added 10 to stock'+(K==='pharmacy'?' (new batch)':''))}save();drawStock()}
+ if(b.dataset.w){const p=prod(b.dataset.w);p.stock=0;save();drawStock();toast('Expired batch written off')}
+ if(b.dataset.d&&confirm('Delete this item?')){S.products=S.products.filter(x=>x.id!==b.dataset.d);setCart(cart().filter(l=>l.id!==b.dataset.d));save();drawStock()}};
+
+/* ---------- sales ---------- */
+function saleMeta(s){return H.metaShort?H.metaShort(s):''}
+function drawSales(){$('#saleRows').innerHTML=S.sales.length?S.sales.slice(0,200).map(s=>`<tr><td><b>${s.id}</b>${s.refund?' <span class="tag void">refund</span>':''}</td><td>${new Date(s.at).toLocaleString('en-KE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${qf(s.lines.reduce((a,l)=>a+l.qty,0))}${saleMeta(s)}</td><td>${PAYN[s.pay]||s.pay}</td><td>${s.void?'<span class="tag void">void</span> ':''}${KES(s.total+(s.tip||0))}</td><td style="white-space:nowrap"><button class="btn ghost sm" data-o="${s.id}">Receipt</button> ${s.void||s.refund?'':`${H.ret?`<button class="btn ghost sm" data-ret="${s.id}">Return</button> `:''}<button class="btn ghost sm" data-v="${s.id}" style="color:var(--bad)">Void</button>`}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No sales yet. Make one on the sell screen.</td></tr>'}
+DRAW.sales=drawSales;
+$('#saleRows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const find=id=>S.sales.find(s=>s.id===id);
+ if(b.dataset.o)showReceipt(find(b.dataset.o));
+ if(b.dataset.ret&&H.ret)H.ret(find(b.dataset.ret));
+ if(b.dataset.v&&confirm('Void this sale and put the items back in stock?')){const s=find(b.dataset.v);s.void=true;s.lines.forEach(l=>{const p=prod(l.id);if(!p||p.svc)return;p.stock+=l.qty;if(l.v&&p.vars)p.vars[l.v]=(p.vars[l.v]||0)+l.qty});if(H.onVoid)H.onVoid(s);save();drawSales();toast('Sale voided, stock restored')}};
+
+/* ---------- report ---------- */
+const okSales=()=>S.sales.filter(s=>!s.void);
+const sumT=a=>a.reduce((x,s)=>x+s.total,0);
+const row=(a,b)=>`<div class="rw"><span>${a}</span><b>${b}</b></div>`;
+function drawReport(){const ok=okSales(),d0=new Date();d0.setHours(0,0,0,0);const today=ok.filter(s=>s.at>=d0);
+ const k=[['Sales today',KES(sumT(today))],['Receipts today',today.filter(s=>!s.refund).length],['Average sale',today.filter(s=>!s.refund).length?KES(sumT(today)/today.filter(s=>!s.refund).length):'—'],['Items sold today',qf(today.reduce((a,s)=>a+s.lines.reduce((x,l)=>x+l.qty,0),0))],['Low stock items',S.products.filter(p=>!p.svc&&p.stock<=p.low).length]];
+ if(H.kpi)k.push(...H.kpi(ok,today));
+ $('#kpis').innerHTML=k.map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(d0);d.setDate(d.getDate()-(6-i));const e=new Date(d);e.setDate(e.getDate()+1);return{l:d.toLocaleDateString('en-KE',{weekday:'short'}),v:sumT(ok.filter(s=>s.at>=d&&s.at<e))}});const mx=Math.max(1,...days.map(d=>d.v));
+ $('#bars').innerHTML=days.map(d=>`<div><span>${d.v>0?Math.round(d.v/100)/10+'k':''}</span><i style="height:${Math.max(2,Math.max(0,d.v)/mx*78)}%"></i>${d.l}</div>`).join('');
+ $('#pm').innerHTML=CFG.pay.map(k=>row(PAYN[k],KES(today.filter(s=>s.pay===k).reduce((a,s)=>a+s.total+(s.tip||0),0)))).join('');
+ const m={};ok.forEach(s=>s.lines.forEach(l=>m[l.name]=(m[l.name]||0)+l.qty));const top=Object.entries(m).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ $('#top').innerHTML=top.length?top.map(([n,q])=>row(esc(n),qf(q)+' sold')).join(''):'<p class="empty" style="padding:10px">Nothing sold yet.</p>';
+ $('#xr').innerHTML=H.extraReport?H.extraReport(ok,today):''}
+DRAW.report=drawReport;
+$('#csv').onclick=()=>{dl('sales.csv',csvOf([['Receipt','Time','Items','Paid by','Discount','VAT','Tip','Total','Void'],...S.sales.map(s=>[s.id,new Date(s.at).toISOString(),s.lines.map(l=>qf(l.qty)+'x '+lineName(l)).join('; '),PAYN[s.pay]||s.pay,s.disc,R0(s.vat),s.tip||0,s.total,s.void?'yes':'no'])]),'text/csv')};
+$('#seed').onclick=()=>{const ps=S.products.filter(p=>p.svc||p.stock>0&&!(K==='pharmacy'&&expired(p)));if(!ps.length)return;
+ for(let i=0;i<40;i++){const at=Date.now()-Math.random()*6.5*D-3600e3;const n=1+Math.floor(Math.random()*3);const lines=[...Array(n)].map(()=>{const p=ps[Math.floor(Math.random()*ps.length)];const st=p.step||1;let o={id:p.id,name:p.name,qty:st*(1+Math.floor(Math.random()*(p.step?4:2))),price:p.price,v:p.vars?Object.keys(p.vars)[0]:'',cat:p.cat,sent:0};if(K==='salon'&&p.svc)o.staff=S.staff[Math.floor(Math.random()*S.staff.length)].id;if(p.rx)o.rx=1;return o});
+  const sub=lines.reduce((a,l)=>a+R0(l.qty*l.price),0);const pay=CFG.pay.filter(x=>x!=='credit'&&x!=='insurance');const s={id:'R'+(++S.n),at,lines,sub,disc:0,vat:isVat()?sub-sub/1.16:0,tip:CFG.tip&&Math.random()<.5?R0(sub*.1):0,total:sub,pay:pay[i%pay.length],ref:'',tendered:sub,void:false};if(H.seedMeta)H.seedMeta(s,i);S.sales.push(s)}
+ S.sales.sort((a,b)=>b.at-a.at);save();drawReport();toast('Added 40 sample sales')};
+$('#reset').onclick=()=>{if(confirm('Reset this demo to its starting data and clear all sales?')){const m=S.mode;S=seed();S.mode=m;CART=[];META.cust=META.name=META.phone=META.patient=META.presc=META.appt='';save();setMode(m);go(CFG.start||'sell');toast('Demo reset')}};
+
+/* ---------- about ---------- */
+$('#about').onclick=()=>{$('#about').classList.remove('pulse');openM(`<h2>${CFG.icon} ${esc(CFG.biz)}</h2><p class="lead" style="margin:0 0 10px">${esc(CFG.about)}</p><h3 style="margin:14px 0 6px;font-size:15px">Try this</h3><ol style="margin:0 0 12px;padding-left:20px;line-height:1.6">${CFG.tour.map(t=>`<li>${t}</li>`).join('')}</ol><p style="color:var(--mute);font-size:13px;margin:0 0 14px">Everything you do is saved only in this browser. M-Pesa, card and insurance are simulated. The real version we build for you uses a secure database, staff logins and live payments.</p><div class="row-b"><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/254789716065?text=${encodeURIComponent('Hi NOX Digital, I tried the '+CFG.biz+' POS demo and I would like one for my business.')}">Get this built</a><button class="btn" data-x>Start using it</button></div>`,'about')};
+
+/* ---------- kind modules ---------- */
+const custOf=id=>S.cust.find(c=>c.id===id);
+H.cartTop=()=>`<div class="cust"><select class="in" id="custSel" aria-label="Customer"><option value="">Walk-in customer</option>${S.cust.map(c=>`<option value="${c.id}" ${META.cust===c.id?'selected':''}>${esc(c.name)}${c.bal?' · owes '+KES(c.bal):''}</option>`).join('')}</select></div>`;
+H.topChange=e=>{if(e.target.id==='custSel')META.cust=e.target.value};
+H.creditInfo=g=>{const c=custOf(META.cust);if(!c)return'<b>Choose a customer</b> in the sale panel first, then come back to take this on credit.';return `<b>${esc(c.name)}</b><br>Owes now: ${KES(c.bal)} · Limit: ${KES(c.limit)}<br>After this sale: <b>${KES(c.bal+g)}</b>`};
+H.creditCheck=g=>{const c=custOf(META.cust);if(!c)return'Choose the customer in the sale panel first';if(c.bal+g>c.limit)return c.name+' would go over the '+KES(c.limit)+' credit limit';return''};
+H.finish=s=>{const c=custOf(META.cust);if(c){s.cust=c.id;s.custName=c.name;s.waPhone=waNum(c.phone);if(s.pay==='credit'){c.bal+=s.total;c.led.unshift({at:s.at,d:'Sale '+s.id,a:s.total})}}META.cust=''};
+H.onVoid=s=>{if(s.pay==='credit'&&s.cust){const c=custOf(s.cust);if(c){c.bal=Math.max(0,c.bal-s.total);c.led.unshift({at:Date.now(),d:'Void '+s.id,a:-s.total})}}};
+H.meta=s=>s.custName?[['Customer',s.custName]]:[];
+H.rcptFoot=s=>{const c=s.cust&&custOf(s.cust);return s.pay==='credit'&&c?`<hr><div class="l"><span>On credit</span><span>${num(s.total)}</span></div><div class="l"><span>Balance owed</span><span>${num(c.bal)}</span></div>`:''};
+H.metaShort=s=>s.custName?` · ${esc(s.custName)}`:'';
+H.kpi=()=>[['Credit owed',KES(S.cust.reduce((a,c)=>a+c.bal,0))]];
+H.seedMeta=(s,i)=>{if(i%5===0){const c=S.cust[i%S.cust.length];s.cust=c.id;s.custName=c.name}};
+H.extraReport=()=>{const d=S.cust.filter(c=>c.bal>0).sort((a,b)=>b.bal-a.bal);return `<div class="card"><h3 style="margin:0 0 8px">Who owes the shop</h3>${d.length?d.map(c=>row(esc(c.name),KES(c.bal))).join(''):'<p class="empty" style="padding:10px">No one owes anything.</p>'}</div>`};
+function drawCust(){
+ $('#custRows').innerHTML=S.cust.map(c=>`<tr><td><b>${esc(c.name)}</b><br><small style="color:var(--mute)">${esc(c.phone)}</small></td><td><b style="color:${c.bal?'var(--coral)':'var(--teal)'}">${KES(c.bal)}</b><br><small style="color:var(--mute)">limit ${num(c.limit)}</small></td><td><div class="acts"><button class="btn sm" data-cp="${c.id}" ${c.bal?'':'disabled'}>Receive payment</button> <button class="btn ghost sm" data-cl="${c.id}">Ledger</button> ${c.bal?`<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${waNum(c.phone)}?text=${encodeURIComponent('Hello '+c.name.split(' ')[0]+', a friendly reminder that your balance at '+CFG.biz+' is '+KES(c.bal)+'. Thank you!')}">Remind</a>`:''}</div></td></tr>`).join('')}
+DRAW.cust=drawCust;
+$('#addC').onclick=()=>{const n=$('#cn').value.trim(),ph=$('#cph').value.trim(),lim=+$('#cl').value||5000;if(!n){toast('Add the customer name');return}S.cust.unshift({id:'c'+Date.now(),name:n,phone:ph,limit:lim,bal:0,led:[]});['cn','cph','cl'].forEach(i=>$('#'+i).value='');save();drawCust();toast('Customer added')};
+$('#custRows').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cl){const c=custOf(b.dataset.cl);openM(`<h2>${esc(c.name)}</h2><p style="color:var(--mute);margin:0 0 10px">Balance ${KES(c.bal)} of ${KES(c.limit)} limit</p>${c.led.length?c.led.map(l=>`<div class="rw"><span>${new Date(l.at).toLocaleDateString('en-KE',{day:'numeric',month:'short'})} · ${esc(l.d)}</span><b style="color:${l.a<0?'var(--teal)':'inherit'}">${l.a<0?'− ':''}${KES(Math.abs(l.a))}</b></div>`).join(''):'<p class="empty">No activity yet.</p>'}<div class="row-b"><button class="btn ghost" data-x>Close</button><button class="btn ghost" id="ledCsv" data-id="${c.id}">Download ledger</button></div>`)}
+ if(b.dataset.cp){const c=custOf(b.dataset.cp);openM(`<h2>Receive payment</h2><p style="color:var(--mute);margin:0 0 10px">${esc(c.name)} owes ${KES(c.bal)}</p><span class="lbl">Amount</span><input class="in" id="cpAmt" type="number" inputmode="numeric" value="${c.bal}" min="1" max="${c.bal}"><div class="tabs" style="margin-top:12px"><button data-m="cash" class="on">Cash</button><button data-m="mpesa">M-Pesa</button></div><div class="row-b"><button class="btn ghost" data-x>Cancel</button><button class="btn" id="cpGo" data-id="${c.id}">Record payment</button></div>`)}};
+$('#mGen').addEventListener('click',e=>{if(K!=='agrovet')return;
+ const m=e.target.closest('.tabs button');if(m){m.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===m));return}
+ const g=e.target.closest('#cpGo');if(g){const c=custOf(g.dataset.id);const a=Math.min(c.bal,Math.max(0,R0(+$('#cpAmt').value||0)));if(!a){toast('Enter an amount');return}const via=$('#mGen .tabs .on').dataset.m;c.bal-=a;c.led.unshift({at:Date.now(),d:'Payment ('+(via==='mpesa'?'M-Pesa':'Cash')+')',a:-a});S.pays=(S.pays||[]);S.pays.push({at:Date.now(),a,via,c:c.id});save();closeM();drawCust();toast(KES(a)+' received from '+c.name)}
+ const l=e.target.closest('#ledCsv');if(l){const c=custOf(l.dataset.id);dl(c.name.replace(/\W+/g,'-')+'-ledger.csv',csvOf([['Date','Details','Amount'],...c.led.map(x=>[new Date(x.at).toISOString().slice(0,10),x.d,x.a])]),'text/csv')}});
+
+
+/* ---------- boot ---------- */
+buildForm();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.modal.on').forEach(m=>m.classList.remove('on'));$('#cart').classList.remove('open');syncBar()}});
+go(CFG.start||'sell');
+if(!S.seen){S.seen=1;save();$('#about').classList.add('pulse');$('#about').title='New here? Tap for a 30-second walkthrough'}
+setInterval(()=>{if(H.tickAge)H.tickAge()},20000);
+})();
+
 </script>
 </body>
 </html>

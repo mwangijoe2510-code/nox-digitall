@@ -31,7 +31,7 @@ function compute() {
   const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0)
   // "Complete the look": a hoodie + tee + headwear together earns the bundle discount.
   const pick = (types) => lines.filter((l) => types.includes(l.type)).sort((a, b) => a.price - b.price)[0]
-  const h = pick(['hoodie']), t = pick(['tee']), c = pick(['cap', 'hat', 'beanie'])
+  const h = pick(['hoodie']), t = pick(['tee']), c = pick(['cap', 'hat', 'beanie', 'bucket'])
   const bundle = h && t && c ? h.price + t.price + c.price : 0
   const discount = Math.round((bundle * (Number(shop.bundleDiscount) || 0)) / 100)
   const count = lines.reduce((s, l) => s + l.qty, 0)

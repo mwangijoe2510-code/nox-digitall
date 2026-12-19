@@ -117,7 +117,7 @@ export function RailCard({ product, index = 0, compact = false }) {
   return (
     <li className={`rail-item ${compact ? 'is-compact' : ''}`} style={{ '--i': index }}>
       <div className={`swing ${gone ? 'is-gone' : ''}`}>
-        <Hanger />
+        {!c.hung && <Hanger />}
         <article className="rcard" data-fly>
           {product.badge && <span className="rbadge mono">{product.badge}</span>}
           {!product.inStock && <span className="rbadge sold mono">Sold out</span>}

@@ -191,7 +191,7 @@ export default function CaseStudy() {
               </div>
               <div className="cx-demo-btns">
                 <Link to="/demo" className="btn btn-dark">Try the live demo <Icon name="arrowUR" size={16} /></Link>
-                <a className="btn btn-ghost" href="/downloads/nox-agrovet-pos-demo.html" download>Download demo</a>
+                <a className="btn btn-ghost" href="/downloads/nox-agrovet-pos-demo.html" download="nox-pos-agrovet.html">Download demo</a>
               </div>
             </Reveal>
           </div>

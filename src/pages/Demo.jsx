@@ -186,7 +186,7 @@ export default function Demo() {
           <button className="btn btn-light btn-lg" onClick={startTour}>
             <Icon name="arrow" size={18} /> Watch the tour
           </button>
-          <a className="btn btn-outline-light btn-lg" href="/downloads/nox-agrovet-pos-demo.html" download>
+          <a className="btn btn-outline-light btn-lg" href="/downloads/nox-agrovet-pos-demo.html" download="nox-pos-agrovet.html">
             Download the demo
           </a>
           <Link className="btn btn-outline-light btn-lg" to="/prototypes">More prototypes</Link>
@@ -380,7 +380,7 @@ export default function Demo() {
               One small file that runs in any browser on Windows, Mac or Android. No installation, no internet needed once it’s saved. Your demo sales are kept on your device so you can show the team.
             </p>
             <div className="dl-btns">
-              <a className="btn btn-light btn-lg" href="/downloads/nox-agrovet-pos-demo.html" download>
+              <a className="btn btn-light btn-lg" href="/downloads/nox-agrovet-pos-demo.html" download="nox-pos-agrovet.html">
                 <Icon name="arrow" size={18} /> Download demo (HTML)
               </a>
               <a className="btn btn-outline-light btn-lg" href={waLink(brand.whatsapp, 'Hi NOX Digital! I tried the POS demo and I’d like one for my shop.')} target="_blank" rel="noreferrer">

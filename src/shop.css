@@ -228,3 +228,10 @@ body:has(.bag-dock) .wa-fab { bottom: 18px; }
 .bag-dock.side .bag-label { left: 0; transform: translate(0, 4px); }
 .bag-dock.side:hover .bag-label { transform: translate(0, -4px); }
 @media (max-width: 900px) { .bag-dock.side { display: none; } }
+
+/* v13: real product photos are cut-outs, so give them a soft studio light and a rim so dark garments stay readable */
+.rcard-media { background: radial-gradient(75% 70% at 50% 42%, #34323f, #0b0b0d 78%); }
+.rcard-media img { filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, .5)) drop-shadow(0 20px 18px rgba(0, 0, 0, .5)); object-fit: contain; }
+.rcard-media .mart { object-fit: cover; }
+html:not(.is-studio) .pd-stage { background: radial-gradient(70% 60% at 50% 40%, #34323f, #0b0b0d); }
+.pd-frames img { filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, .5)) drop-shadow(0 24px 22px rgba(0, 0, 0, .5)); }
