@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { cart, useCart, buildOrderText, placeOrder } from '../lib/cart.js'
 import { kes } from '../lib/money.js'
 import { brand } from '../data.js'
 import { shop } from '../merch.js'
 import { Icon } from './ui.jsx'
-import { MerchArt } from './Merch.jsx'
 import RequestDone from './RequestDone.jsx'
 import { sendRequest, specs } from '../lib/requests.js'
 
@@ -61,7 +60,7 @@ function BagSvg({ thumbs }) {
       <div className="bag-peek">
         {thumbs.map((t, i) => (
           <span key={t.key} style={{ '--k': i }}>
-            {t.img ? <img src={t.img} alt="" draggable="false" /> : <MerchArt type={t.type} hex={t.hex} />}
+            {t.img ? <img src={t.img} alt="" draggable="false" decoding="async" /> : null}
           </span>
         ))}
       </div>
@@ -73,7 +72,7 @@ function BagSvg({ thumbs }) {
             <stop offset="1" stopColor="#d9d3c7" />
           </linearGradient>
         </defs>
-        <path d="M52 40 C52 6 108 6 108 40" fill="none" stroke="#2a1f4d" strokeWidth="5" strokeLinecap="round" opacity=".85" />
+        <path d="M52 40 C52 6 108 6 108 40" fill="none" stroke="#161616" strokeWidth="5" strokeLinecap="round" opacity=".85" />
         <path d="M18 40 H142 L152 140 H8 Z" fill="url(#bagg)" />
         <path d="M18 40 H142" stroke="#00000022" strokeWidth="2" />
         <path d="M142 40 L152 140 H112 L128 40 Z" fill="#00000014" />
@@ -174,7 +173,7 @@ export function CartDrawer() {
                 <ul className="dlines">
                   {c.items.map((l) => (
                     <li key={l.id}>
-                      <div className="dl-img">{l.img ? <img src={l.img} alt="" /> : <MerchArt type={l.type} hex={l.colorObj?.hex} />}</div>
+                      <div className="dl-img">{l.img ? <img src={l.img} alt="" decoding="async" /> : null}</div>
                       <div className="dl-txt">
                         <b>{l.name}</b>
                         <small className="mono">{l.colorObj?.label}{l.size && l.size !== 'One size' ? ` · ${l.size}` : ''}</small>
@@ -207,7 +206,7 @@ export function CartDrawer() {
                   <label><span>Note (optional)</span><input value={form.note} onChange={set('note')} placeholder="Anything we should know?" /></label>
                 </div>
                 <button className="btn btn-dark btn-lg place" type="submit" disabled={busy}><Icon name="send" size={18} /> {busy ? 'Preparing your order…' : 'Place order'}</button>
-                <p className="dnote mono">You get a PDF and Word copy of your order. We get it by email and confirm on WhatsApp.</p>
+                <p className="dnote mono">Your order becomes a PDF you send us on WhatsApp. We also get it by email and confirm delivery with you.</p>
                 <button type="button" className="clear mono" onClick={() => cart.clear()}>Empty bag</button>
               </form>
             )}

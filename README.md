@@ -1,3 +1,22 @@
+# v14: realistic merch, one theme, PDF everywhere, faster
+
+## What changed
+- **One theme.** The Golden Hour day theme, the night mode and the pull-cord toggle are gone. The whole site (and the admin panel) is the original NOX look: cream paper, ink black, black sections.
+- **Merch rebuilt from your 26 + 15 photos.** Every photo is cut out, cleaned (third-party tags and watermarks removed), branded with the NOX logo (screen print on hoodies, tees and truckers; satin embroidery on caps, beanies, polos and quarter-zips, plus a woven neck label) and given a real shadow. 29 colourways across 11 products. The photos are used as they are, nothing is drawn on top.
+- **Hangers only where they belong.** Hoodies, sweatshirts, quarter-zips, polos and tees hang from a chrome hook that wraps the rail exactly (the hook is part of each photo, 4% from the top). Caps, truckers, bucket hats and beanies sit on a shelf and never get a hanger. The fanny pack and the snapback/flat-peak hat are removed everywhere.
+- **Studio:** Looks (an outfit on a rail + shelf), The Rail (garments), The Shelf (headwear), Gallery, and a product page with colour swatches. Everything is white/chrome now, no amber.
+- **Home page:** the merch teaser is a small wall: three garments on the rail, four hats on two shelves.
+- **"Designed for real Kenyan customers"** is now four phone mockups (WhatsApp with a PDF quote, an M-Pesa STK push, a 3G browser, a Maps listing) and the before/after sits inside a phone. Black and white.
+- **Forms are readable everywhere.** One stylesheet (`forms.css`) sets field fill, border, text, placeholder and focus for light and dark surfaces. An automated check walks every route.
+- **PDF only.** Orders, enquiries, quotes and audits are a black-and-white PDF with the NOX logo. The Word option is removed. On a phone, "Send PDF on WhatsApp" opens the share sheet with the PDF attached (pick WhatsApp). On a computer it downloads the PDF and opens the WhatsApp chat so it can be attached.
+- **Speed:** hero paints first (instant page shell, hero + manifesto only), the rest of the home page streams in after; the intro plays once per browser and only on the home page (1 s); fonts that decorate are loaded late; hashed files are cached for a year; a small service worker makes repeat visits instant; off-screen sections are not laid out until they are near.
+
+## Honest notes
+- WhatsApp cannot attach a file to a chat from a website without the person tapping. That is why the phone uses the share sheet and the computer uses download + chat.
+- Two supplied photos (the sky hoodie and the sand hoodie) are visibly AI-generated, and one back-print photo is a cropped model shot. They are the weakest images; real product photos will look better.
+- Merch prices are placeholders. Demo payments are simulated.
+- The admin login is a UI gate until a database (Upstash KV) is connected; once it is, the server checks the password.
+
 # v13: real merch photos, prototype library, year-roll fix
 
 ## What changed

@@ -58,16 +58,13 @@ export const specs = {
   },
 }
 
-// Build PDF + Word, email them, keep a copy. Never throws: the customer always gets their files.
-export async function sendRequest(spec) {
+// Build the PDF, email it, keep a copy. Never throws: the customer always gets their files.
+export async function sendRequest(spec, prebuilt) {
   saveLocalRequest(spec)
   let docs = {}, emailed = false, stored = false, error = ''
   try {
-    docs = await makeDocs(spec)
-    const attachments = [
-      { filename: fileName(spec, 'pdf'), content: await blobToBase64(docs.pdf) },
-      { filename: fileName(spec, 'docx'), content: await blobToBase64(docs.docx) },
-    ]
+    docs = prebuilt ? { pdf: prebuilt } : await makeDocs(spec)
+    const attachments = [{ filename: fileName(spec, 'pdf'), content: await blobToBase64(docs.pdf) }]
     const r = await fetch('/api/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ spec, attachments }) })
     const ct = r.headers.get('content-type') || ''
     const j = ct.includes('json') ? await r.json() : {}
@@ -76,10 +73,4 @@ export async function sendRequest(spec) {
   return { ref: spec.ref, spec, docs, emailed, stored, error }
 }
 
-export const waSummary = (spec) => {
-  const lines = [`Hi NOX Digital! I just sent ${spec.kind === 'order' ? 'an order' : spec.kind === 'quote' ? 'a quote request' : spec.kind === 'audit' ? 'an audit request' : 'a project enquiry'} on your website. Ref ${spec.ref}.`]
-  if (spec.customer?.name) lines.push(`Name: ${spec.customer.name}`)
-  if (spec.totals?.length) lines.push(`${spec.totals[spec.totals.length - 1][0]}: ${spec.totals[spec.totals.length - 1][1]}`)
-  return lines.join('\n')
-}
 export const brandWa = () => brand.whatsapp

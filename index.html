@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-mode="day">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +8,20 @@
       name="description"
       content="NOX Digital builds modern websites, e-commerce stores, POS systems, mobile apps and brands for businesses across Kenya. Your vision. Our digital solutions."
     />
-    <script>try{var m=localStorage.getItem("nox-mode");if(m==="night")document.documentElement.setAttribute("data-mode","night")}catch(e){}</script>
-    <meta name="theme-color" content="#2a1f4d" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      // paint something instantly: the page shell shows while the app downloads
+      var p = location.pathname
+      if (!(p === '/' || p.indexOf('/shop') === 0)) document.documentElement.className = 'lt'
+    </script>
+    <style>
+      html { background: #0a0a0a }
+      html.lt { background: #f3f2ee }
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #0a0a0a; color: #f3f2ee; font: 800 clamp(64px, 18vw, 180px)/1 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -0.06em; z-index: 1 }
+      html.lt #boot { background: #f3f2ee; color: #0a0a0a }
+      #boot i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: currentColor; transform: scaleX(0); transform-origin: left; animation: bootbar 1.8s cubic-bezier(.2, .7, .2, 1) forwards }
+      @keyframes bootbar { to { transform: scaleX(.92) } }
+    </style>
     <meta property="og:title" content="NOX Digital — Your Vision. Our Digital Solutions." />
     <meta
       property="og:description"
@@ -37,7 +49,7 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="boot" aria-hidden="true">NOX<i></i></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

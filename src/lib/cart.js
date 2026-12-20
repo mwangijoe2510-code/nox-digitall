@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { products, shop } from '../merch.js'
 import { state as contentState, subscribe as onContent } from './content.js'
+import { HEAD, thumb } from './merchTypes.js'
 
 const KEY = 'nox-cart'
 const read = () => {
@@ -25,13 +26,13 @@ function compute() {
       const p = findProduct(it.slug)
       if (!p) return null
       const c = findColor(p, it.color)
-      return { ...it, product: p, colorObj: c, name: p.name, type: p.type, price: Number(p.price) || 0, img: c?.images?.[0] || '' }
+      return { ...it, product: p, colorObj: c, name: p.name, type: p.type, price: Number(p.price) || 0, img: thumb(c?.images?.[0] || '') }
     })
     .filter(Boolean)
   const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0)
   // "Complete the look": a hoodie + tee + headwear together earns the bundle discount.
   const pick = (types) => lines.filter((l) => types.includes(l.type)).sort((a, b) => a.price - b.price)[0]
-  const h = pick(['hoodie']), t = pick(['tee']), c = pick(['cap', 'hat', 'beanie', 'bucket'])
+  const h = pick(['hoodie', 'sweat', 'zip']), t = pick(['tee', 'polo']), c = pick(HEAD)
   const bundle = h && t && c ? h.price + t.price + c.price : 0
   const discount = Math.round((bundle * (Number(shop.bundleDiscount) || 0)) / 100)
   const count = lines.reduce((s, l) => s + l.qty, 0)

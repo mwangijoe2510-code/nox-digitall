@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { m as motion, useScroll, useTransform } from 'framer-motion'
 import { about, manifesto, projects, services, yr } from '../data.js'
 import { BrushEdge, Icon, Reveal, SectionLabel } from './ui.jsx'
 import { DevicePanel } from './Devices.jsx'

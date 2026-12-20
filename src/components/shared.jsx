@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { areas, brand, faqs, nav, process, services, why } from '../data.js'
 import Logo from './Logo.jsx'
 import { BrushEdge, Icon, Reveal, SectionLabel } from './ui.jsx'

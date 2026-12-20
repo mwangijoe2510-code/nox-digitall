@@ -125,7 +125,7 @@ export function Requests() {
   const reload = () => loadRequests(live).then(setData)
   useEffect(() => { reload() }, [live])
   const list = data.items.filter((r) => (f === 'all' || r.status === f) && (k === 'all' || r.kind === k))
-  const doc = async (r, ext) => { setBusy(r.id + ext); try { const { downloadDoc } = await import('../lib/docs.js'); await downloadDoc(r.spec, ext) } finally { setBusy('') } }
+  const doc = async (r, ext) => { setBusy(r.id + ext); try { const { downloadDoc } = await import('../lib/docs.js'); await downloadDoc(r.spec) } finally { setBusy('') } }
   const csv = () => downloadCsv('nox-requests.csv', [['Reference', 'Type', 'Received', 'Status', 'Name', 'Phone', 'Email', 'Summary'], ...list.map((r) => [r.id, KIND_LABEL[r.kind] || r.kind, new Date(r.createdAt).toISOString(), r.status, r.spec?.customer?.name, r.spec?.customer?.phone, r.spec?.customer?.email, reqSummary(r)])])
   return (
     <div className="ad-page">
@@ -134,7 +134,7 @@ export function Requests() {
       {!live ? <div className="ad-banner">Live storage is not connected, so only requests sent from <b>this browser</b> show here. Each request is still emailed to you (when email is set up) and can be sent over WhatsApp. See Settings.</div> : null}
       <div className="ad-chips">{['all', ...REQ_STATUS].map((s) => <button key={s} className={f === s ? 'on' : ''} onClick={() => setF(s)}>{s} ({s === 'all' ? data.items.length : data.items.filter((r) => r.status === s).length})</button>)}</div>
       <div className="ad-chips">{['all', 'enquiry', 'quote', 'audit'].map((s) => <button key={s} className={k === s ? 'on' : ''} onClick={() => setK(s)}>{s === 'all' ? 'Every type' : KIND_LABEL[s]}</button>)}</div>
-      {list.length === 0 ? <div className="ad-card"><p className="ad-empty">Nothing here yet. When a visitor sends an enquiry, asks for a quote or an audit, it lands here with a ready PDF and Word document.</p></div> : list.map((r) => {
+      {list.length === 0 ? <div className="ad-card"><p className="ad-empty">Nothing here yet. When a visitor sends an enquiry, asks for a quote or an audit, it lands here with a ready PDF document.</p></div> : list.map((r) => {
         const c = r.spec?.customer || {}
         const wa = c.phone ? `https://wa.me/${String(c.phone).replace(/\D/g, '').replace(/^0/, '254')}?text=${encodeURIComponent(`Hi ${c.name || ''}, this is NOX Digital about your ${KIND_LABEL[r.kind]?.toLowerCase() || 'request'} ${r.id}.`)}` : ''
         return (
@@ -145,7 +145,6 @@ export function Requests() {
             <div className="ad-row-btns">
               <select className="ad-in sm" value={r.status} onChange={async (e) => { await setRequestStatus(r.id, e.target.value, live); reload() }}>{REQ_STATUS.map((s) => <option key={s}>{s}</option>)}</select>
               <button className="ad-btn sm ghost" disabled={busy === r.id + 'pdf'} onClick={() => doc(r, 'pdf')}>{busy === r.id + 'pdf' ? '…' : '⬇ PDF'}</button>
-              <button className="ad-btn sm ghost" disabled={busy === r.id + 'docx'} onClick={() => doc(r, 'docx')}>{busy === r.id + 'docx' ? '…' : '⬇ Word'}</button>
               {wa ? <a className="ad-btn sm" target="_blank" rel="noreferrer" href={wa}>WhatsApp</a> : null}
               {c.email ? <a className="ad-btn sm ghost" href={`mailto:${c.email}?subject=${encodeURIComponent('Your NOX Digital request ' + r.id)}`}>Email</a> : null}
               <button className="ad-btn sm ghost danger" onClick={async () => { if (confirm('Delete this request?')) { await deleteRequest(r.id, live); reload() } }}>Delete</button>

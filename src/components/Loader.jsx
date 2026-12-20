@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import Logo from './Logo.jsx'
 import Snake from './Snake.jsx'
 import { BrushEdge } from './ui.jsx'
@@ -13,13 +13,13 @@ export default function Loader({ onDone }) {
     let raf
     let timer
     const start = performance.now()
-    const D = 3400
+    const D = 1000
     const tick = (t) => {
       const p = Math.min(1, (t - start) / D)
       setN(Math.round((1 - Math.pow(1 - p, 2)) * 100))
       if (p < 1) raf = requestAnimationFrame(tick)
       else if (played.current) setHold(true)
-      else timer = setTimeout(onDone, 300)
+      else timer = setTimeout(onDone, 120)
     }
     raf = requestAnimationFrame(tick)
     return () => {
@@ -33,7 +33,7 @@ export default function Loader({ onDone }) {
       className="loader"
       initial={{ y: 0 }}
       exit={{ y: '-105%' }}
-      transition={{ duration: 0.95, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
       role="status"
       aria-label="Loading"
     >

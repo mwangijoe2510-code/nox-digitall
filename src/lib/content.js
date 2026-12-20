@@ -68,7 +68,7 @@ export const SECTIONS = [
 ]
 
 // ── state ──
-const emptyOv = () => ({ v: 1, collections: {}, text: {}, img: {}, style: { day: {}, night: {} }, updatedAt: 0 })
+const emptyOv = () => ({ v: 1, collections: {}, text: {}, img: {}, style: { all: {} }, updatedAt: 0 })
 export const state = { ov: emptyOv(), version: 0, mode: 'local', ready: false, lastError: '' }
 const subs = new Set()
 const emit = () => {
@@ -94,15 +94,13 @@ function applyStyle(style = {}) {
     styleEl.id = 'nox-custom-style'
     document.head.appendChild(styleEl)
   }
-  const rule = (mode) => {
-    const e = Object.entries(style[mode] || {}).filter(([, v]) => v)
-    return e.length ? `html[data-mode='${mode}']{${e.map(([k, v]) => `${k}:${v}`).join(';')}}` : ''
-  }
-  styleEl.textContent = rule('day') + rule('night') + (state.ov.css || '')
+  const e = Object.entries(style.all || {}).filter(([, v]) => v)
+  const rule = e.length ? `:root{${e.map(([k, v]) => `${k}:${v}`).join(';')}}` : ''
+  styleEl.textContent = rule + (state.ov.css || '')
 }
 
 export function applyOverrides(ov) {
-  state.ov = { ...emptyOv(), ...ov, style: { day: {}, night: {}, ...(ov?.style || {}) } }
+  state.ov = { ...emptyOv(), ...ov, style: { all: {}, ...(ov?.style || {}) } }
   for (const [k, live] of Object.entries(registry)) {
     const next = state.ov.collections[k] !== undefined ? state.ov.collections[k] : defaults[k]
     if (JSON.stringify(live) !== JSON.stringify(next)) replaceInPlace(live, next)
@@ -162,7 +160,7 @@ export function boot() {
   const local = readLocal()
   if (local) applyOverrides(local) // instant: no flash of old content on the admin's own browser
   state.ready = true
-  return (async () => {
+  const run = (async () => {
     const rs = await remoteStatus()
     if (rs.available && rs.configured) {
       state.mode = 'remote'
@@ -182,6 +180,8 @@ export function boot() {
       state.mode = 'static'
     }
   })()
+  run.cached = !!local
+  return run
 }
 
 // ── admin mutations ──
@@ -207,7 +207,8 @@ export function setText(orig, val) {
   setTextMap(state.ov.text)
   touch()
 }
-export function setStyle(mode, k, v) {
+export function setStyle(_mode, k, v) {
+  const mode = 'all'
   state.ov.style[mode] = { ...(state.ov.style[mode] || {}) }
   if (v) state.ov.style[mode][k] = v
   else delete state.ov.style[mode][k]

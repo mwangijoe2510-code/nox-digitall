@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { marquee, projects, stats } from '../data.js'
 import { Counter, Icon } from './ui.jsx'
 import { BrowserFrame, ProjectVisual } from './SiteMock.jsx'

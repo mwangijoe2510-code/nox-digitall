@@ -1,0 +1,139 @@
+/* ═════════════ NOX · one field system — always visible, on light and dark surfaces ═════════════
+   Light surfaces: white fields, 1.5px ink border, ink text.
+   Dark surfaces (.dark, .formcard, .est-result, drawers): translucent-white fields, light border, paper text. */
+:root {
+  --fld-bg: #ffffff;
+  --fld-bd: rgba(10, 10, 10, 0.55);
+  --fld-bd-h: #0a0a0a;
+  --fld-tx: #0a0a0a;
+  --fld-ph: #6a6a63;
+  --fld-lb: #33332f;
+  --fld-ring: rgba(10, 10, 10, 0.16);
+}
+.dark,
+.formcard,
+.est-result,
+.on-dark,
+.bag,
+.studio .drawer {
+  --fld-bg: rgba(255, 255, 255, 0.09);
+  --fld-bd: rgba(243, 242, 238, 0.6);
+  --fld-bd-h: #ffffff;
+  --fld-tx: #f3f2ee;
+  --fld-ph: rgba(243, 242, 238, 0.66);
+  --fld-lb: #dcdbd4;
+  --fld-ring: rgba(255, 255, 255, 0.22);
+}
+.form input,
+.form select,
+.form textarea,
+.qr input,
+.qr select,
+.qr textarea,
+.dform input,
+.dform select,
+.dform textarea {
+  width: 100%;
+  font: 500 16px/1.4 var(--f-body);
+  color: var(--fld-tx);
+  background-color: var(--fld-bg);
+  border: 1.5px solid var(--fld-bd);
+  border-radius: 12px;
+  padding: 13px 14px;
+  outline: none;
+  box-shadow: none;
+  caret-color: var(--fld-tx);
+  -webkit-text-fill-color: var(--fld-tx);
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.form select,
+.qr select,
+.dform select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--fld-tx) 50%), linear-gradient(135deg, var(--fld-tx) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+.form input::placeholder,
+.form textarea::placeholder,
+.qr input::placeholder,
+.qr textarea::placeholder,
+.dform input::placeholder,
+.dform textarea::placeholder {
+  color: var(--fld-ph);
+  -webkit-text-fill-color: var(--fld-ph);
+  opacity: 1;
+}
+.form input:hover,
+.form select:hover,
+.form textarea:hover,
+.qr input:hover,
+.dform input:hover {
+  border-color: var(--fld-bd-h);
+}
+.form input:focus,
+.form select:focus,
+.form textarea:focus,
+.qr input:focus,
+.qr select:focus,
+.qr textarea:focus,
+.dform input:focus,
+.dform select:focus,
+.dform textarea:focus {
+  border-color: var(--fld-bd-h);
+  box-shadow: 0 0 0 4px var(--fld-ring);
+}
+.form select option,
+.qr select option,
+.dform select option {
+  color: #0a0a0a;
+  background: #ffffff;
+}
+.form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+/* autofill must stay readable too */
+.form input:-webkit-autofill,
+.qr input:-webkit-autofill,
+.dform input:-webkit-autofill {
+  -webkit-text-fill-color: var(--fld-tx);
+  -webkit-box-shadow: 0 0 0 100px var(--fld-bg) inset;
+  caret-color: var(--fld-tx);
+}
+.form label span,
+.form legend,
+.qr label span,
+.dform label span {
+  color: var(--fld-lb);
+  opacity: 1;
+}
+.form-sent {
+  color: var(--fld-lb);
+}
+.formcard .form {
+  --line: rgba(243, 242, 238, 0.3);
+}
+.form input:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: #ff6b6b;
+}
+.dark .form input:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: #ff8a8a;
+}
+/* choice chips (services picker) */
+.pick button {
+  border: 1.5px solid var(--fld-bd);
+  color: var(--fld-tx);
+}
+.pick button.on {
+  background: var(--fld-tx);
+  color: var(--paper);
+  border-color: var(--fld-tx);
+}
+.formcard .pick button.on {
+  background: #f3f2ee;
+  color: #0a0a0a;
+}

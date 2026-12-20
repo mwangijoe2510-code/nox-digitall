@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
-import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'framer-motion'
+import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m as motion, useScroll, useSpring } from 'framer-motion'
 import { useLang } from './lib/i18n.jsx'
 import { brand } from './data.js'
 import { useContentVersion, track } from './lib/content.js'
@@ -8,7 +8,6 @@ import { CartDrawer } from './components/Bag.jsx'
 import Loader from './components/Loader.jsx'
 import Nav from './components/Nav.jsx'
 import TopClock from './components/TopClock.jsx'
-import ThemeCord from './components/ThemeCord.jsx'
 import { Footer } from './components/shared.jsx'
 import { BrushEdge, Icon } from './components/ui.jsx'
 import Home from './pages/Home.jsx'
@@ -28,14 +27,13 @@ const Estimator = lazy(() => import('./pages/Estimator.jsx'))
 const Audit = lazy(() => import('./pages/Audit.jsx'))
 const Demo = lazy(() => import('./pages/Demo.jsx'))
 const Prototypes = lazy(() => import('./pages/Prototypes.jsx'))
-const Shop = lazy(() => import('./pages/Shop.jsx'))
-const Product = lazy(() => import('./pages/Product.jsx'))
 const Admin = lazy(() => import('./admin/Admin.jsx'))
 const Studio = lazy(() => import('./pages/Studio.jsx'))
 
+// The intro plays once per browser, and only when someone lands on the home page.
 function seen() {
   try {
-    return sessionStorage.getItem('nox-loaded') === '1'
+    return sessionStorage.getItem('nox-loaded') === '1' || localStorage.getItem('nox-intro') === '1' || location.pathname !== '/'
   } catch {
     return false
   }
@@ -49,11 +47,16 @@ function RouteEffects() {
 
   useEffect(() => {
     if (hash) {
-      const el = document.querySelector(hash)
-      if (el) {
-        setTimeout(() => el.scrollIntoView(), 60)
-        return
+      // the home page streams in after the first paint, so give the target a moment to exist
+      let tries = 0
+      const find = () => {
+        let el = null
+        try { el = document.querySelector(hash) } catch { /* bad hash */ }
+        if (el) return el.scrollIntoView()
+        if (tries++ < 40) timer = setTimeout(find, 75)
       }
+      let timer = setTimeout(find, 60)
+      return () => clearTimeout(timer)
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     if (first.current) {
@@ -90,9 +93,21 @@ function Site() {
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
 
+  // after the first screens are up, quietly fetch the pages people open next so they open instantly
+  useEffect(() => {
+    const c = navigator.connection
+    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return
+    const ric = window.requestIdleCallback || ((f) => setTimeout(f, 1500))
+    const id = ric(() => {
+      ;[() => import('./pages/ServicesPage.jsx'), () => import('./pages/Work.jsx'), () => import('./pages/Contact.jsx'), () => import('./pages/Pricing.jsx'), () => import('./pages/Studio.jsx')].forEach((f, i) => setTimeout(() => f().catch(() => {}), 600 * i))
+    }, { timeout: 5000 })
+    return () => (window.cancelIdleCallback || clearTimeout)(id)
+  }, [])
+
   const done = useCallback(() => {
     try {
       sessionStorage.setItem('nox-loaded', '1')
+      localStorage.setItem('nox-intro', '1')
     } catch {
       /* private mode: fine */
     }
@@ -104,6 +119,7 @@ function Site() {
   }, [loading])
 
   return (
+    <LazyMotion features={domAnimation}>
     <MotionConfig reducedMotion="user">
       <a className="skip" href="#main">Skip to content</a>
       <AnimatePresence>{loading && <Loader key="loader" onDone={done} />}</AnimatePresence>
@@ -111,7 +127,6 @@ function Site() {
       <motion.div className="progress" style={{ scaleX: progress }} />
       <Nav key={'n' + ver} />
       <TopClock key={'t' + ver} />
-      <ThemeCord />
       <CartDrawer />
       <main id="main" tabIndex={-1} key={'m' + ver}>
         <Suspense fallback={<div className="route-fallback" />}>
@@ -134,8 +149,6 @@ function Site() {
           <Route path="/audit" element={<Audit />} />
           <Route path="/demo" element={<Demo />} />
           <Route path="/prototypes" element={<Prototypes />} />
-          <Route path="/shop" element={<Shop />} />
-          <Route path="/shop/:slug" element={<Product />} />
         </Routes>
         </Suspense>
       </main>
@@ -151,6 +164,7 @@ function Site() {
         <span>{t('chat', 'Chat with us')}</span>
       </a>
     </MotionConfig>
+    </LazyMotion>
   )
 }
 

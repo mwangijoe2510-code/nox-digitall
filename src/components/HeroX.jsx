@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { marquee, projects, stats } from '../data.js'
 import { Counter, Icon } from './ui.jsx'
 import { BrowserFrame, ProjectVisual } from './SiteMock.jsx'
 
 const word = {
   hidden: { y: '110%' },
-  show: (i) => ({ y: 0, transition: { duration: 0.9, ease: [0.2, 0.7, 0.2, 1], delay: 0.15 + i * 0.12 } }),
+  show: (i) => ({ y: 0, transition: { duration: 0.7, ease: [0.2, 0.7, 0.2, 1], delay: 0.05 + i * 0.08 } }),
 }
 
 const ROLES = ['Websites', 'Online stores', 'POS systems', 'Mobile apps', 'Brands']
@@ -125,7 +125,7 @@ export default function HeroX({ ready }) {
             className="hx-build"
             initial={{ opacity: 0, y: 20 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.65, duration: 0.8 }}
+            transition={{ delay: 0.22, duration: 0.55 }}
           >
             <span className="hx-we">We build</span>
             <FlipPad />
@@ -135,7 +135,7 @@ export default function HeroX({ ready }) {
             className="hero-lede"
             initial={{ opacity: 0, y: 20 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.78, duration: 0.8 }}
+            transition={{ delay: 0.3, duration: 0.55 }}
           >
             Websites, brands and digital systems for businesses that want to grow. Over 10 years of turning ideas into
             results across Kenya.
@@ -145,7 +145,7 @@ export default function HeroX({ ready }) {
             className="hero-actions"
             initial={{ opacity: 0, y: 20 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.9, duration: 0.8 }}
+            transition={{ delay: 0.38, duration: 0.55 }}
           >
             <Link to="/contact" className="btn btn-light btn-lg">
               Start a project <Icon name="arrow" size={18} />
@@ -160,7 +160,7 @@ export default function HeroX({ ready }) {
           className="hx-stage"
           initial={{ opacity: 0, y: 60 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.35, duration: 1.1, ease: [0.2, 0.7, 0.2, 1] }}
+          transition={{ delay: 0.2, duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
         >
           <div className="hx-scene">
             {feat.map((p, i) => (

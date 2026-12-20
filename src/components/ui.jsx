@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { motion, useInView, animate } from 'framer-motion'
+import { m as motion, useInView, animate } from 'framer-motion'
 
 const PATHS = {
   code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',

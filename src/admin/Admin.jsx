@@ -66,18 +66,12 @@ export default function Admin() {
   const nav = useNavigate()
   const [menu, setMenu] = useState(false)
   const [open, setOpen] = useState({ Shop: true, Website: true })
-  const [mode, setModeState] = useState(() => { try { return localStorage.getItem('nox-mode') === 'night' ? 'night' : 'day' } catch { return 'day' } })
   const [counts, setCounts] = useState({ req: 0, ord: 0 })
   const [pal, setPal] = useState(false)
   const [save, setSave] = useState('')
   const first = useRef(true)
   const html = document.documentElement
 
-  useEffect(() => {
-    html.dataset.mode = mode
-    try { localStorage.setItem('nox-mode', mode) } catch { /* ignore */ }
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', mode === 'night' ? '#0e0d14' : '#2a1f4d')
-  }, [mode])
   useEffect(() => {
     const k = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPal((v) => !v) } }
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
@@ -158,7 +152,6 @@ export default function Admin() {
           <div className={'ad-save ' + (save.startsWith('error') ? 'err' : save === 'live' ? 'ok' : '')} title={save.startsWith('error') ? save.slice(6) : ''}><i />{saveTxt}</div>
           <div className="ad-top-r">
             <button className="ad-btn sm ghost" onClick={() => setPal(true)} title="Search and jump (Ctrl+K)">⌕<span className="ad-kbd lbl-k"> Ctrl K</span></button>
-            <button className="ad-btn sm ghost" onClick={() => setModeState(mode === 'night' ? 'day' : 'night')} title="Switch day / night, same as the website" aria-label="Toggle day and night">{mode === 'night' ? '☀' : '☾'}<span className="lbl">{mode === 'night' ? ' Day' : ' Night'}</span></button>
             <a className="ad-btn sm" href="/" target="_blank" rel="noreferrer">↗<span className="lbl"> View site</span></a>
             <span className="ad-user">{adminUser() || 'Admin'}</span>
           </div>

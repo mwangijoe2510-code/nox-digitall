@@ -64,7 +64,6 @@ export function Orders() {
           <div className="ad-row-btns">
             <select className="ad-in sm" value={o.status} onChange={async (e) => { await setOrderStatus(o.id, e.target.value, live); reload() }}>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
             <button className="ad-btn sm ghost" disabled={busy === o.id + 'pdf'} onClick={() => doc(o, 'pdf')}>{busy === o.id + 'pdf' ? '…' : '⬇ PDF'}</button>
-            <button className="ad-btn sm ghost" disabled={busy === o.id + 'docx'} onClick={() => doc(o, 'docx')}>{busy === o.id + 'docx' ? '…' : '⬇ Word'}</button>
             {o.phone ? <a className="ad-btn sm" target="_blank" rel="noreferrer" href={`https://wa.me/${String(o.phone).replace(/\D/g, '').replace(/^0/, '254')}?text=${encodeURIComponent(`Hi ${o.name || ''}, this is NOX Digital about your order ${o.id}.`)}`}>Reply on WhatsApp</a> : null}
             <button className="ad-btn sm ghost danger" onClick={async () => { if (confirm('Delete this order?')) { await deleteOrder(o.id, live); reload() } }}>Delete</button>
           </div>
@@ -143,23 +142,21 @@ export function Texts() {
 
 /* ───────────── theme ───────────── */
 const VARS = [
-  ['--paper', 'Page background'], ['--paper-2', 'Alternate background'], ['--card', 'Cards'], ['--ink', 'Main text'], ['--ink-2', 'Dark sections'], ['--mute', 'Soft text'],
-  ['--sun', 'Gold / button'], ['--coral', 'Coral accent'], ['--teal', 'Teal accent'], ['--sky', 'Sky accent'], ['--berry', 'Berry accent'],
+  ['--paper', 'Page background'], ['--paper-2', 'Alternate background'], ['--card', 'Cards'], ['--ink', 'Main text & dark sections'], ['--mute', 'Soft text'],
 ]
 export function Theme() {
   useContentVersion()
-  const [mode, setMode] = useState(document.documentElement.dataset.mode || 'day')
+  const mode = 'all'
   const cur = cs.ov.style?.[mode] || {}
   const live = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim()
   const toHex = (c) => (/^#[0-9a-f]{6}$/i.test(c) ? c : /^#[0-9a-f]{3}$/i.test(c) ? '#' + [...c.slice(1)].map((x) => x + x).join('') : '#888888')
   return (
     <div className="ad-page">
-      <div className="ad-page-h"><div><h1>Colours & theme</h1><p>Change the colours of the Day or Night theme across the whole website.</p></div>
-        <div className="ad-chips tight">{['day', 'night'].map((m) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{m === 'day' ? '☀ Day theme' : '☾ Night theme'}</button>)}</div></div>
+      <div className="ad-page-h"><div><h1>Colours & theme</h1><p>NOX uses one black &amp; white theme. Fine-tune its core colours here if you ever need to.</p></div></div>
       <div className="ad-card">
         <div className="ad-themegrid">
           {VARS.map(([v, n]) => {
-            const shown = cur[v] || (document.documentElement.dataset.mode === mode ? live(v) : '')
+            const shown = cur[v] || live(v)
             return (
               <div className="ad-trow" key={v}>
                 <label>{n}<small>{v}</small></label>
@@ -168,10 +165,10 @@ export function Theme() {
             )
           })}
         </div>
-        <p className="tiny">Tip: colours you set apply to the {mode} theme only. To see the {mode === 'day' ? 'night' : 'day'} theme live, pull the cord on the website.{document.documentElement.dataset.mode !== mode ? ' The current values shown are the defaults of the theme you are not viewing.' : ''}</p>
-        <button className="ad-btn ghost" onClick={() => { VARS.forEach(([v]) => setStyle(mode, v, '')) }}>Reset {mode} colours</button>
+        <p className="tiny">Leave a field empty to keep the default black &amp; white.</p>
+        <button className="ad-btn ghost" onClick={() => { VARS.forEach(([v]) => setStyle(mode, v, '')) }}>Reset colours</button>
       </div>
-      <div className="ad-card"><h3>Extra CSS</h3><p className="tiny">For advanced tweaks. Applies to both themes.</p>
+      <div className="ad-card"><h3>Extra CSS</h3><p className="tiny">For advanced tweaks. </p>
         <textarea className="ad-in mono" rows={6} value={cs.ov.css || ''} placeholder=".hero h1 { letter-spacing: -0.03em }" onChange={(e) => setCss(e.target.value)} />
       </div>
     </div>
@@ -253,7 +250,7 @@ export function Settings() {
         <section className="ad-card">
           <h3>Order & request emails</h3>
           <p className={'ad-status ' + (mail?.emailConfigured ? 'on' : 'off')}>{mail === undefined ? '… checking' : mail?.emailConfigured ? `● Email is on. Requests are sent to ${mail.to}` : '○ Email is not set up yet'}</p>
-          <p className="tiny">Every order, enquiry, quote and audit request is turned into a branded PDF and Word document and emailed to the address below, with both files attached.</p>
+          <p className="tiny">Every order, enquiry, quote and audit request is turned into a branded black-and-white PDF and emailed to the address below with the PDF attached.</p>
           <label className="ad-form">Notification email (also shown on the website)<input className="ad-in" value={registry.brand?.email || ''} onChange={(e) => setCollection('brand', { ...registry.brand, email: e.target.value })} placeholder="info@noxdigital.co.ke" /></label>
           <p className="tiny">On the server, <code>MAIL_TO</code> (if set) wins, then this address. Customers can never choose the recipient.</p>
           {!mail?.emailConfigured ? (

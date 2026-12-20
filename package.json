@@ -1,7 +1,7 @@
 {
   "name": "nox-digital",
   "private": true,
-  "version": "1.0.0",
+  "version": "14.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,7 +14,6 @@
     "@fontsource/instrument-sans": "^5.2.0",
     "@fontsource/space-mono": "^5.2.0",
     "@supabase/supabase-js": "^2.119.2",
-    "docx": "^8.5.0",
     "framer-motion": "^11.11.0",
     "jspdf": "^2.5.2",
     "react": "^18.3.1",
