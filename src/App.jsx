@@ -11,6 +11,7 @@ import TopClock from './components/TopClock.jsx'
 import { Footer } from './components/shared.jsx'
 import { BrushEdge, Icon } from './components/ui.jsx'
 import Home from './pages/Home.jsx'
+import { ls, ss } from './lib/store.js'
 const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
 const ServicesPage = lazy(() => import('./pages/ServicesPage.jsx'))
 const Portfolio = lazy(() => import('./pages/Portfolio.jsx'))
@@ -33,7 +34,7 @@ const Studio = lazy(() => import('./pages/Studio.jsx'))
 // The intro plays once per browser, and only when someone lands on the home page.
 function seen() {
   try {
-    return sessionStorage.getItem('nox-loaded') === '1' || localStorage.getItem('nox-intro') === '1' || location.pathname !== '/'
+    return ss.getItem('nox-loaded') === '1' || ls.getItem('nox-intro') === '1' || location.pathname !== '/'
   } catch {
     return false
   }
@@ -106,8 +107,8 @@ function Site() {
 
   const done = useCallback(() => {
     try {
-      sessionStorage.setItem('nox-loaded', '1')
-      localStorage.setItem('nox-intro', '1')
+      ss.setItem('nox-loaded', '1')
+      ls.setItem('nox-intro', '1')
     } catch {
       /* private mode: fine */
     }

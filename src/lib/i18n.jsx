@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { ls } from './store.js'
 
 // Lightweight English / Kiswahili switch for navigation, calls-to-action and footer.
 const SW = {
@@ -35,7 +36,7 @@ const Ctx = createContext({ lang: 'en', setLang: () => {}, t: (k, d) => d })
 export function LangProvider({ children }) {
   const [lang, setLang] = useState(() => {
     try {
-      return localStorage.getItem('nox-lang') === 'sw' ? 'sw' : 'en'
+      return ls.getItem('nox-lang') === 'sw' ? 'sw' : 'en'
     } catch {
       return 'en'
     }
@@ -43,7 +44,7 @@ export function LangProvider({ children }) {
   useEffect(() => {
     document.documentElement.lang = lang === 'sw' ? 'sw' : 'en'
     try {
-      localStorage.setItem('nox-lang', lang)
+      ls.setItem('nox-lang', lang)
     } catch {
       /* ignore */
     }

@@ -1,3 +1,17 @@
+# v15: every merch image visible, clear and working on every device
+
+## What changed
+- **Shop images were blank on phones and tablets.** The cause on older devices is CSS they could not read (`aspect-ratio`, `dvh`, `inset`, container-query units), which collapsed the image boxes to nothing. All of it now has a fallback or is rewritten at build time, so images get a size on every browser. The build targets iOS 13+ and Chrome 79+.
+- **Every piece is visible.** The Rail is now a grid (4 / 3 / 2 columns), so all 16 garments show with no sideways dragging. The Shelf shows all 13 hats. The home page wall shows all 11 products, each with colour dots that swap the photo, which reaches all 29 colourways.
+- **Clearer images.** A studio light sits behind each piece so black items no longer melt into the dark background. Images use `srcset` (360 / 720 px) and retry once on a failed load.
+- **Safe storage.** `src/lib/store.js` wraps localStorage and sessionStorage, so private or in-app browsers that block storage no longer crash the page.
+- **Safer service worker.** A failed fetch falls back to the network instead of returning nothing (cache `nox-v15`).
+- **Fixed.** The invisible "Place order" button in the dark bag drawer, and the nearly invisible fields in the cream bag drawer.
+
+## Honest notes
+- Deploy the whole folder, including `public/merch/*.webp` (58 files), `vercel.json` and `public/sw.js`. If the merch folder is missing, the shop shows empty frames.
+- Tested in Chromium with 12 phone and tablet profiles, a simulated old browser and blocked storage. Real Safari and Firefox were not available, so if one device still misbehaves, send its model, browser and a screenshot.
+
 # v14: realistic merch, one theme, PDF everywhere, faster
 
 ## What changed

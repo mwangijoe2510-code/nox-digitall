@@ -2,11 +2,12 @@ import { useSyncExternalStore } from 'react'
 import { products, shop } from '../merch.js'
 import { state as contentState, subscribe as onContent } from './content.js'
 import { HEAD, thumb } from './merchTypes.js'
+import { ls } from './store.js'
 
 const KEY = 'nox-cart'
 const read = () => {
   try {
-    return JSON.parse(localStorage.getItem(KEY) || '[]')
+    return JSON.parse(ls.getItem(KEY) || '[]')
   } catch {
     return []
   }
@@ -40,7 +41,7 @@ function compute() {
 }
 const emit = () => {
   try {
-    localStorage.setItem(KEY, JSON.stringify(items))
+    ls.setItem(KEY, JSON.stringify(items))
   } catch {
     /* ignore */
   }
@@ -122,8 +123,8 @@ export async function placeOrder(form) {
   }
   // Save to the live API when connected, always keep a local copy too.
   try {
-    const loc = JSON.parse(localStorage.getItem('nox-orders-local') || '[]')
-    localStorage.setItem('nox-orders-local', JSON.stringify([order, ...loc].slice(0, 200)))
+    const loc = JSON.parse(ls.getItem('nox-orders-local') || '[]')
+    ls.setItem('nox-orders-local', JSON.stringify([order, ...loc].slice(0, 200)))
   } catch {
     /* ignore */
   }

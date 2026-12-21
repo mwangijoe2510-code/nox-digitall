@@ -17,6 +17,7 @@ import * as storyMod from '../story.js'
 import * as merchMod from '../merch.js'
 import * as casesMod from '../cases.js'
 import { setTextMap, setImageMap } from './textpatch.js'
+import { ls, ss } from './store.js'
 
 const LS_KEY = 'nox-content'
 
@@ -113,7 +114,7 @@ export function applyOverrides(ov) {
 // ── local cache ──
 function readLocal() {
   try {
-    const raw = localStorage.getItem(LS_KEY)
+    const raw = ls.getItem(LS_KEY)
     return raw ? JSON.parse(raw) : null
   } catch {
     return null
@@ -121,7 +122,7 @@ function readLocal() {
 }
 function writeLocal() {
   try {
-    localStorage.setItem(LS_KEY, JSON.stringify(state.ov))
+    ls.setItem(LS_KEY, JSON.stringify(state.ov))
     state.lastError = ''
   } catch {
     state.lastError = 'This browser is out of storage space for local drafts. Remove some images or connect live storage.'
@@ -131,7 +132,7 @@ function writeLocal() {
 // ── remote ──
 const token = () => {
   try {
-    return sessionStorage.getItem('nox-admin-token') || ''
+    return ss.getItem('nox-admin-token') || ''
   } catch {
     return ''
   }

@@ -10,6 +10,7 @@ import { brand } from '../data.js'
 import { track, useContentVersion } from '../lib/content.js'
 import { CartDrawer, BagDock, NavBag, flyToBag } from '../components/Bag.jsx'
 import { Icon } from '../components/ui.jsx'
+import { ls, ss } from '../lib/store.js'
 
 /* ───────── helpers ───────── */
 const useVW = () => {
@@ -27,11 +28,29 @@ const wrapN = (n, i) => ((i % n) + n) % n
 const defSize = (p) => (p.sizes.includes('M') ? 'M' : p.sizes[0])
 
 // A real product photo. Garments (4:5) carry their own hanger hook; headwear (8:7) never does.
-function Pic({ product, colorId, small = false, eager = false }) {
+function Pic({ product, colorId, small = false, eager = false, sizes = '(max-width: 700px) 50vw, 25vw' }) {
   const c = findColor(product, colorId)
   const src = c?.images?.[0]
   if (!src) return <span className="pic none" aria-hidden="true" />
-  return <img className="pic" src={small ? thumb(src) : src} alt={`${product.name}, ${c.label}`} width={720} height={isHead(product.type) ? 630 : 900} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+  const th = thumb(src)
+  // small thumbs only for tiny UI; everywhere else the browser picks the 360w or the full 720w file for the screen, so photos are never stretched
+  const retry = (e) => { const im = e.currentTarget; if (im.dataset.r) return; im.dataset.r = '1'; im.removeAttribute('srcset'); im.src = src + '?r=' + Date.now() }
+  return (
+    <img
+      className="pic"
+      src={small ? th : src}
+      srcSet={small || th === src ? undefined : `${th} 360w, ${src} 720w`}
+      sizes={small ? undefined : sizes}
+      alt={`${product.name}, ${c.label}`}
+      width={720}
+      height={isHead(product.type) ? 630 : 900}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={eager ? 'high' : 'auto'}
+      draggable="false"
+      onError={retry}
+    />
+  )
 }
 
 // Lift a copy of a product picture off the stage and drop it into the bag.
@@ -177,13 +196,13 @@ function LookScene({ vw }) {
                 <div className="lk-hang">
                   {wear.map((x, j) => (
                     <div className="lk-g" key={j} style={{ '--j': j }}>
-                      <span className="lk-sway"><Pic product={x.p} colorId={x.it.color} /></span>
+                      <span className="lk-sway"><Pic product={x.p} colorId={x.it.color} eager={off < 2} sizes="(max-width: 700px) 32vw, 22vw" /></span>
                     </div>
                   ))}
                 </div>
                 {hats.length ? (
                   <div className="lk-shelf">
-                    {hats.map((x, j) => <div className="lk-h" key={j}><Pic product={x.p} colorId={x.it.color} /></div>)}
+                    {hats.map((x, j) => <div className="lk-h" key={j}><Pic product={x.p} colorId={x.it.color} eager={off < 2} sizes="(max-width: 700px) 32vw, 22vw" /></div>)}
                   </div>
                 ) : null}
               </figure>
@@ -236,26 +255,15 @@ function LookScene({ vw }) {
 }
 
 /* ───────── scene 2: the rail (garments only) ───────── */
-function RailScene() {
+function RailScene({ vw }) {
   const list = useMemo(() => variants().filter((v) => !isHead(v.p.type)), [])
-  const sc = useRef()
+  const per = vw > 980 ? 4 : vw > 700 ? 3 : 2
+  const rows = []
+  for (let i = 0; i < list.length; i += per) rows.push(list.slice(i, i + per))
   const [open, setOpen] = useState(null)
   const [sizes, setSizes] = useState({})
   const [done, setDone] = useState(null)
   const imgRefs = useRef({})
-  useEffect(() => {
-    const el = sc.current
-    let down = false, sx = 0, sl = 0, moved = 0
-    const wheel = (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) el.scrollLeft += e.deltaY }
-    const pd = (e) => { if (e.pointerType === 'mouse' && !e.target.closest('button,a')) { down = true; sx = e.clientX; sl = el.scrollLeft; moved = 0 } }
-    const pm = (e) => { if (down) { const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); el.scrollLeft = sl - dx } }
-    const pu = () => { down = false; el.dataset.moved = moved > 6 ? '1' : ''; setTimeout(() => (el.dataset.moved = ''), 60) }
-    el.addEventListener('wheel', wheel, { passive: true })
-    el.addEventListener('pointerdown', pd)
-    window.addEventListener('pointermove', pm)
-    window.addEventListener('pointerup', pu)
-    return () => { el.removeEventListener('wheel', wheel); el.removeEventListener('pointerdown', pd); window.removeEventListener('pointermove', pm); window.removeEventListener('pointerup', pu) }
-  }, [])
   const addIt = (v) => {
     const size = sizes[v.key] || defSize(v.p)
     drop(imgRefs.current[v.key], () => {})
@@ -264,39 +272,47 @@ function RailScene() {
     setOpen(null)
     setTimeout(() => setDone(null), 1800)
   }
+  let n = 0
   return (
-    <div className="rl">
-      <div className="rl-scroll" ref={sc}>
-        <div className="rl-track">
-          {list.map((v, k) => {
-            const isOpen = open === v.key
-            const size = sizes[v.key] || defSize(v.p)
-            return (
-              <div key={v.key} className={'rl-item' + (isOpen ? ' open' : '') + (done === v.key ? ' done' : '')} style={{ '--k': k, '--sw': 5 + (k % 4) + 's' }}>
-                <div className="rl-hang">
-                  <span className="rl-sway">
-                    <button className="rl-pic" ref={(el) => { imgRefs.current[v.key] = el }} onClick={() => { if (!sc.current.dataset.moved) setOpen(isOpen ? null : v.key) }} aria-label={`${v.p.name}, ${v.c.label}`}>
-                      <Pic product={v.p} colorId={v.c.id} />
-                    </button>
-                  </span>
-                </div>
-                <div className="rl-meta">
-                  <b>{v.p.name}</b>
-                  <small className="mono">{v.c.label} · {kes(v.p.price)}</small>
-                </div>
-                <div className="rl-pop" onClick={(e) => e.stopPropagation()}>
-                  {v.p.sizes.length > 1 ? <div className="sz">{v.p.sizes.map((s) => <button key={s} className={s === size ? 'on' : ''} onClick={() => setSizes({ ...sizes, [v.key]: s })}>{s}</button>)}</div> : null}
-                  <button className="st-btn sm" onClick={() => addIt(v)}>Drop in bag</button>
-                  <Link className="rl-more mono" to={`/shop/${v.p.slug}?c=${v.c.id}`}>Details</Link>
-                </div>
-                {done === v.key ? <span className="rl-ok mono">In your bag</span> : null}
-              </div>
-            )
-          })}
+    <div className="sh is-rail">
+      <div className="sh-scroll">
+        <div className="sh-head">
+          <h1>{studio.railTitle}</h1>
+          <p>{studio.railLede} <span className="sh-count mono">{list.length} pieces</span></p>
+        </div>
+        <div className="sh-rows">
+          {rows.map((row, r) => (
+            <div className="sh-row" key={r} style={{ '--n': per, '--miss': per - row.length }}>
+              {row.map((v) => {
+                const k = n++
+                const isOpen = open === v.key
+                const size = sizes[v.key] || defSize(v.p)
+                return (
+                  <div key={v.key} className={'sh-it rl-item' + (isOpen ? ' open' : '') + (done === v.key ? ' done' : '')} style={{ '--k': k, '--sw': 5 + (k % 4) + 's' }}>
+                    <div className="rl-hang">
+                      <span className="rl-sway">
+                        <button className="rl-pic" ref={(el) => { imgRefs.current[v.key] = el }} onClick={() => setOpen(isOpen ? null : v.key)} aria-label={`${v.p.name}, ${v.c.label}`}>
+                          <Pic product={v.p} colorId={v.c.id} eager={k < 4} sizes={per > 3 ? '25vw' : per > 2 ? '33vw' : '50vw'} />
+                        </button>
+                      </span>
+                    </div>
+                    <div className="sh-meta">
+                      <b>{v.p.name}</b>
+                      <small className="mono">{v.c.label} · {kes(v.p.price)}</small>
+                    </div>
+                    <div className="rl-pop" onClick={(e) => e.stopPropagation()}>
+                      {v.p.sizes.length > 1 ? <div className="sz">{v.p.sizes.map((s) => <button key={s} className={s === size ? 'on' : ''} onClick={() => setSizes({ ...sizes, [v.key]: s })}>{s}</button>)}</div> : null}
+                      <button className="st-btn sm" onClick={() => addIt(v)}>Drop in bag</button>
+                      <Link className="rl-more mono" to={`/shop/${v.p.slug}?c=${v.c.id}`}>Details</Link>
+                    </div>
+                    {done === v.key ? <span className="rl-ok mono">In your bag</span> : null}
+                  </div>
+                )
+              })}
+            </div>
+          ))}
         </div>
       </div>
-      <h1 className="rl-title">{studio.railTitle}</h1>
-      <p className="rl-lede">{studio.railLede}</p>
     </div>
   )
 }
@@ -326,13 +342,13 @@ function ShelfScene({ vw }) {
         </div>
         <div className="sh-rows">
           {rows.map((row, r) => (
-            <div className="sh-row" key={r} style={{ '--n': per }}>
+            <div className="sh-row" key={r} style={{ '--n': per, '--miss': per - row.length }}>
               {row.map((v) => {
                 const isOpen = open === v.key
                 return (
                   <div key={v.key} className={'sh-it' + (isOpen ? ' open' : '') + (done === v.key ? ' done' : '')}>
                     <button className="sh-pic" ref={(el) => { imgRefs.current[v.key] = el }} onClick={() => setOpen(isOpen ? null : v.key)} aria-label={`${v.p.name}, ${v.c.label}`}>
-                      <Pic product={v.p} colorId={v.c.id} />
+                      <Pic product={v.p} colorId={v.c.id} eager={rows[0].includes(v)} sizes={per > 3 ? '20vw' : per > 2 ? '33vw' : '50vw'} />
                     </button>
                     <div className="sh-meta">
                       <b>{v.p.name}</b>
@@ -403,7 +419,7 @@ function GalleryScene({ vw }) {
               aria-label={`${v.p.name}, ${v.c.label}`}
               tabIndex={off > 1 ? -1 : 0}
             >
-              <span className="gl-bob"><Pic product={v.p} colorId={v.c.id} eager={off < 2} /></span>
+              <span className="gl-bob"><Pic product={v.p} colorId={v.c.id} eager={off < 2} sizes="(max-width: 700px) 80vw, 470px" /></span>
               <i className="gl-shadow" />
             </button>
           )
@@ -453,13 +469,13 @@ function Detail({ slug }) {
   return (
     <div className="pd">
       <div className="pd-scroll">
-      <Link className="pd-back mono" to={`/shop?v=${sessionStorage.getItem('nox-studio-view') || 'look'}`}><Icon name="arrow" size={14} /> Back</Link>
+      <Link className="pd-back mono" to={`/shop?v=${ss.getItem('nox-studio-view') || 'look'}`}><Icon name="arrow" size={14} /> Back</Link>
       <div className="pd-main">
         <div className={'pd-stage ' + (head ? 'is-head' : 'is-wear')} ref={stage} style={{ '--ar': head ? '8 / 7' : '4 / 5', '--arn': head ? 1.1428 : 0.8 }}>
           <span className="pd-glow" />
           <i className="pd-bar" />
           <div className="pd-ph">
-            <div className="pd-sway" key={c.id}><Pic product={p} colorId={c.id} eager /></div>
+            <div className="pd-sway" key={c.id}><Pic product={p} colorId={c.id} eager sizes="(max-width: 900px) 90vw, 560px" /></div>
           </div>
         </div>
         <div className="pd-info" key={slug}>
@@ -505,19 +521,19 @@ export default function Studio() {
   const vw = useVW()
   const root = useRef()
   const slug = pathname.split('/')[2]
-  const v = new URLSearchParams(search).get('v') || sessionStorage.getItem('nox-studio-view') || 'look'
+  const v = new URLSearchParams(search).get('v') || ss.getItem('nox-studio-view') || 'look'
   const scene = slug ? 'p:' + slug : TABS.some((t) => t[0] === v) ? v : 'look'
   const [intro, setIntro] = useState(() => {
-    try { return !sessionStorage.getItem('nox-studio-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
+    try { return !ss.getItem('nox-studio-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
   })
-  const finishIntro = useCallback(() => { try { sessionStorage.setItem('nox-studio-seen', '1') } catch { /* ignore */ } setIntro(false) }, [])
+  const finishIntro = useCallback(() => { try { ss.setItem('nox-studio-seen', '1') } catch { /* ignore */ } setIntro(false) }, [])
   useEffect(() => {
     document.documentElement.classList.add('is-studio')
     document.title = studio.brand + ' · NOX Digital'
     return () => document.documentElement.classList.remove('is-studio')
   }, [])
   useEffect(() => { track(pathname) }, [pathname])
-  useEffect(() => { if (!slug) try { sessionStorage.setItem('nox-studio-view', scene) } catch { /* ignore */ } }, [scene, slug])
+  useEffect(() => { if (!slug) try { ss.setItem('nox-studio-view', scene) } catch { /* ignore */ } }, [scene, slug])
   useEffect(() => {
     const el = root.current
     let raf = 0
@@ -555,7 +571,7 @@ export default function Studio() {
           exit={{ opacity: 0, y: -10, scale: 0.99 }}
           transition={{ duration: 0.38, ease: [0.2, 0.7, 0.2, 1] }}
         >
-          {slug ? <Detail slug={slug} /> : scene === 'rail' ? <RailScene /> : scene === 'shelf' ? <ShelfScene vw={vw} /> : scene === 'gallery' ? <GalleryScene vw={vw} /> : <LookScene vw={vw} />}
+          {slug ? <Detail slug={slug} /> : scene === 'rail' ? <RailScene vw={vw} /> : scene === 'shelf' ? <ShelfScene vw={vw} /> : scene === 'gallery' ? <GalleryScene vw={vw} /> : <LookScene vw={vw} />}
         </motion.main>
       </AnimatePresence>
 

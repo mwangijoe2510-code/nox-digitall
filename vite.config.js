@@ -17,4 +17,38 @@ const preloadFonts = () => ({
   },
 })
 
-export default defineConfig({ plugins: [react(), preloadFonts()] })
+// `inset: 0` is not understood by iOS 14.0 and old Android browsers, and it is what pins most photos in place. Write it out as top/right/bottom/left.
+const expandInset = () => ({
+  postcssPlugin: 'nox-expand-inset',
+  Declaration: {
+    inset(decl, { list }) {
+      const v = list.space(decl.value)
+      if (!v.length || v.length > 4) return
+      const [t, r = t, b = t, l = r] = v
+      const out = { top: t, right: r, bottom: b, left: l }
+      for (const [prop, value] of Object.entries(out)) decl.cloneBefore({ prop, value })
+      decl.remove()
+    },
+  },
+})
+expandInset.postcss = true
+
+// Container-query units (cqw) need iOS 16 / Chrome 105. Every "Ncqw" is written as calc(var(--cqw) * N): identical result in new browsers
+// (--cqw is 1cqw), and older browsers get --cqw as pixels from src/lib/cqPolyfill.js. Containers are tagged with --cq-box so the polyfill can find them.
+const cqUnits = () => ({
+  postcssPlugin: 'nox-cq-units',
+  Declaration(decl) {
+    if (decl.prop === '--cqw' || decl.prop === '--cq-box') return
+    if (decl.prop === 'container-type' && decl.parent && !decl.parent.some((n) => n.prop === '--cq-box')) decl.cloneBefore({ prop: '--cq-box', value: '1' })
+    if (decl.value.includes('cqw')) decl.value = decl.value.replace(/(-?\d*\.?\d+)cqw\b/g, (_, n) => `calc(var(--cqw) * ${n})`)
+  },
+  Once(root) { let has = false; root.walkDecls((d) => { if (d.value.includes('cqw')) has = true }); if (has) root.prepend({ selector: ':root', nodes: [{ prop: '--cqw', value: '1cqw' }] }) },
+})
+cqUnits.postcss = true
+
+// Build for older phones as well (iOS 13+, Chrome/Android 79+): modern syntax is rewritten and newer CSS shorthands are expanded.
+export default defineConfig({
+  plugins: [react(), preloadFonts()],
+  css: { postcss: { plugins: [expandInset(), cqUnits()] } },
+  build: { target: ['es2019', 'chrome79', 'safari13', 'firefox72', 'edge79'], cssTarget: ['chrome79', 'safari13', 'firefox72'] },
+})

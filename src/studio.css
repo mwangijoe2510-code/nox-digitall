@@ -56,7 +56,7 @@ html.is-studio .wa-fab, html.is-studio .top-clock, html.is-studio .grain { displ
 .lk-fig.has-hat { grid-template-columns: repeat(var(--g), minmax(0, 1fr)) minmax(0, .78fr); }
 .lk-hang { display: contents; }
 .lk-g { position: relative; aspect-ratio: 4 / 5; }
-.lk-g::before, .rl-hang::before { content: ''; position: absolute; z-index: 0; left: -6.5%; right: -6.5%; top: calc(4% - max(2.5px, .7%)); height: max(5px, 1.4%); border-radius: 3px; background: var(--steel); box-shadow: 0 8px 14px rgba(0, 0, 0, .55); }
+.lk-g::before { content: ''; position: absolute; z-index: 0; left: -6.5%; right: -6.5%; top: calc(4% - max(2.5px, .7%)); height: max(5px, 1.4%); border-radius: 3px; background: var(--steel); box-shadow: 0 8px 14px rgba(0, 0, 0, .55); }
 .lk-g:first-child::before { left: -26%; } .lk-g:last-child::before { right: -14%; }
 .lk-sway { position: absolute; inset: 0; z-index: 1; transform-origin: 50% 4%; }
 .lk-sway .pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -86,13 +86,7 @@ html.is-studio .wa-fab, html.is-studio .top-clock, html.is-studio .grain { displ
 .lk-panel .lk-save { margin: 0 0 12px; font-size: 11px; letter-spacing: .08em; color: var(--ink); }
 
 /* the rail: garments hang from the steel bar, each hook (baked into the photo) wraps it exactly at 4% of the picture height */
-.rl { --gap: clamp(26px, 4vw, 64px); --padl: clamp(26px, 6vw, 90px); --padr: clamp(40px, 12vw, 200px); --w: clamp(170px, min(26vw, calc((100dvh - 230px) * .8)), 340px); }
-.rl-scroll { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; overscroll-behavior: contain; z-index: 1; } .rl-scroll::-webkit-scrollbar { display: none; }
-.rl-track { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: var(--gap); padding: 40px var(--padr) 0 var(--padl); height: 100%; min-width: max-content; }
-.rl-item { position: relative; flex: none; width: var(--w); }
 .rl-hang { position: relative; aspect-ratio: 4 / 5; }
-.rl-hang::before { left: calc(var(--gap) / -2 - 1px); right: calc(var(--gap) / -2 - 1px); }
-.rl-item:first-child .rl-hang::before { left: calc(var(--padl) * -1); } .rl-item:last-child .rl-hang::before { right: calc(var(--padr) * -1); }
 .rl-sway { position: absolute; inset: 0; z-index: 1; transform-origin: 50% 4%; animation: sway var(--sw) ease-in-out infinite alternate; animation-delay: calc(var(--k) * -.8s); }
 .rl-pic { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; transition: transform .6s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 4%; }
 .rl-pic .pic { width: 100%; height: 100%; object-fit: contain; }
@@ -103,16 +97,13 @@ html.is-studio .wa-fab, html.is-studio .top-clock, html.is-studio .grain { displ
 .rl-item.open .rl-pop, .sh-it.open .sh-pop { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); } .rl-pop .sz { justify-content: center; } .rl-pop .st-btn, .sh-pop .st-btn { width: 100%; }
 .rl-more { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); } .rl-more:hover { color: #fff; }
 .rl-ok { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); background: #fff; color: #0a0a0c; padding: 6px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; z-index: 5; animation: rise .4s both; white-space: nowrap; }
-.rl-title { position: absolute; left: clamp(18px, 3vw, 40px); bottom: -.12em; margin: 0; font: 800 clamp(70px, 14vw, 220px)/.9 var(--f-display); letter-spacing: -.055em; color: var(--ink); pointer-events: none; z-index: 0; opacity: .94; }
-.rl-lede { position: absolute; right: clamp(18px, 3vw, 40px); bottom: 150px; margin: 0; max-width: 250px; font-size: 13px; color: var(--mute); text-align: right; pointer-events: none; }
 
 /* the shelf: headwear sits on a plank. No hangers, ever. The photo's foot is at 90% of its height, which is where the plank top is. */
 .sh { position: absolute; left: 0; right: 0; top: var(--st-bar); bottom: var(--st-tick); }
 .sh-scroll { --padx: clamp(20px, 5vw, 72px); --gap: clamp(14px, 2.4vw, 34px); position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 8px var(--padx) 180px; scrollbar-width: thin; overscroll-behavior: contain; }
 .sh-head h1 { margin: 0; font: 800 clamp(26px, 3.2vw, 44px)/1 var(--f-display); letter-spacing: -.03em; } .sh-head p { margin: 8px 0 0; font-size: 13px; color: var(--mute); max-width: 340px; }
-.sh-rows { container-type: inline-size; display: grid; gap: clamp(26px, 4vw, 52px); margin-top: clamp(18px, 3vw, 34px); }
+.sh-rows { display: grid; gap: clamp(26px, 4vw, 52px); margin-top: clamp(18px, 3vw, 34px); }
 .sh-row { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
-.sh-row::after { content: ''; position: absolute; z-index: 0; left: calc(var(--padx) * -1); right: calc(var(--padx) * -1); top: calc((100cqw - (var(--n) - 1) * var(--gap)) / var(--n) * .7875); height: 12px; border-radius: 3px; background: var(--steel); box-shadow: 0 14px 22px -4px rgba(0, 0, 0, .65); }
 .sh-it { position: relative; min-width: 0; z-index: 1; }
 .sh-pic { display: block; width: 100%; padding: 0; border: 0; background: none; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .sh-pic .pic { width: 100%; height: 100%; object-fit: contain; }
@@ -200,16 +191,14 @@ html.is-studio .wa-fab, html.is-studio .top-clock, html.is-studio .grain { displ
   .lk-ctl { left: 14px; right: 14px; bottom: auto; top: auto; bottom: 338px; gap: 10px; } .lk-ctl > button { width: 38px; height: 38px; } .lk-track { max-width: none; } .lk-tag { display: none; }
   .lk-panel { left: 10px; right: 10px; top: auto; bottom: 8px; width: auto; height: 322px; border-radius: 20px; padding: 16px; animation: none; }
   .lk-panel h2 { font-size: 22px; margin: 4px 0 2px; } .lk-panel .lk-note { display: none; } .lk-panel ul { gap: 7px; } .lk-panel li { grid-template-columns: 52px 1fr; padding: 7px; gap: 10px; } .lk-panel .lk-tx small { margin: 1px 0 4px; } .sz button { height: 25px; min-width: 30px; font-size: 11px; } .lk-panel .lk-tot { margin: 10px 0 2px; } .lk-panel .st-btn { padding: 13px; }
-  .rl { --w: clamp(170px, 52vw, 230px); } .rl-lede { display: none; }
   .sh-head p { max-width: none; }
   .gl-copy { top: 10px; transform: none; max-width: 88vw; } .gl-copy h1 { font-size: clamp(30px, 9vw, 50px); margin: 6px 0; } .gl-copy .pr { margin-bottom: 8px; font-size: 17px; }
   .gl-item { --w: min(70vw, 360px, calc((100dvh - 330px) / var(--ar))); left: 50%; top: 64%; } .gl-ctl { left: 50%; transform: translateX(-50%); bottom: 14px; }
   .pd-main { grid-template-columns: minmax(0, 1fr); padding-bottom: 20px; gap: 6px; } .pd-stage { position: relative; top: 0; width: min(100%, calc(42dvh * var(--arn))); } .pd-strip .cnt { display: none; } .pd-info { max-width: none; } .pd-strip .th { max-width: calc(100vw - 170px); }
   .studio .bag-dock { display: none; }
 }
-@media (max-width: 560px) { .sh-meta small, .rl-meta small { font-size: 10px; letter-spacing: 0; } .sh-meta b { font-size: 13px; } }
+@media (max-width: 560px) { .sh-meta small { font-size: 10px; letter-spacing: 0; } .sh-meta b { font-size: 13px; } }
 @media (max-width: 420px) { .st-tabs button { padding: 0 9px; font-size: 12.5px; } .cl > div { gap: 6px; } .cl-pic { height: 78px; } }
-@media (max-height: 520px) and (orientation: landscape) { .rl { --w: calc((100dvh - 200px) * .8); } .rl-title { display: none; } }
 @media (prefers-reduced-motion: reduce) { .studio *, .studio *::before { animation-duration: .01ms !important; transition-duration: .01ms !important; animation-iteration-count: 1 !important; } .st-ticker > div { animation: none; } }
 .pd-strip .th a, .lk-panel .lk-th { background: radial-gradient(80% 80% at 50% 40%, #3a3846, #0c0c0f); }
 .lk-panel .lk-th .pic { object-fit: contain; }
@@ -218,3 +207,54 @@ html.is-studio .wa-fab, html.is-studio .top-clock, html.is-studio .grain { displ
 .studio .btn-dark, .drawer .btn-dark { background: var(--ink); color: var(--paper); }
 .studio .btn-dark:hover, .drawer .btn-dark:hover { background: #fff; color: #0a0a0c; }
 .studio .btn-ghost, .drawer .btn-ghost { color: var(--ink); border-color: var(--line); }
+
+
+/* ───── the rail is now a grid of rails: every garment is on screen, nothing is hidden off to the side ───── */
+.rl-hang { position: relative; aspect-ratio: 4 / 5; }
+.sh.is-rail .sh-meta { margin-top: 8px; }
+.sh.is-rail .sh-rows { gap: clamp(22px, 3.4vw, 44px); }
+.sh-count { margin-left: 8px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 99px; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.sh.is-rail .rl-item.open { z-index: 8; }
+
+/* a soft studio light behind every piece, so black items never melt into the dark background */
+.rl-hang::after, .lk-g::after, .gl-bob::after, .pd-stage::before, .sh-pic::before, .lk-h::before {
+  content: ''; position: absolute; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 54% at 50% 54%, rgba(255, 255, 255, .22), rgba(255, 255, 255, .08) 56%, rgba(255, 255, 255, 0) 76%);
+}
+.rl-hang::after, .lk-g::after { inset: 6% -8% 0; }
+.sh-pic { isolation: isolate; } .sh-pic::before { z-index: -1; inset: 4% -6% 10%; }
+.lk-h::before { inset: 0 -8% 8%; }
+.gl-bob::after { z-index: -1; inset: 6% -6% 0; }
+.pd-stage::before { z-index: 0; inset: 2% -2% 6%; }
+
+@media (max-width: 900px) {
+  .lk-stage { bottom: 352px; } .lk-ctl { bottom: 318px; } .lk-panel { height: 302px; }
+  .lk-slide { width: min(100vw, 520px); } .lk-fig { column-gap: 2%; }
+}
+@media (max-width: 900px) { .gl-item.is-wear .gl-bob::before { height: 84px; } }
+.gl-copy h1, .gl-copy .pr, .gl-copy .mono { text-shadow: 0 2px 22px rgba(0, 0, 0, .85), 0 0 3px rgba(0, 0, 0, .5); }
+
+
+/* ───── shelves and rails: one steel/wood bar behind each item. No container units, so it works in every browser. The bar of the first/last item runs out to the screen edge; --miss fills empty cells in the last row. ───── */
+.sh-pic .pic { position: relative; z-index: 1; }
+.sh-pic::after { content: ''; position: absolute; z-index: 0; left: calc(var(--gap) / -2 - 1px); right: calc(var(--gap) / -2 - 1px); top: 90%; height: 12px; border-radius: 0; background: var(--steel); box-shadow: 0 14px 22px -4px rgba(0, 0, 0, .65); }
+.rl-hang::before { content: ''; position: absolute; z-index: 0; left: calc(var(--gap) / -2 - 1px); right: calc(var(--gap) / -2 - 1px); top: calc(4% - 5px); height: 10px; background: var(--steel); box-shadow: 0 8px 14px rgba(0, 0, 0, .55); }
+.sh-row .sh-it:first-child .sh-pic::after, .sh-row .sh-it:first-child .rl-hang::before { left: calc(var(--padx) * -1); }
+.sh-row .sh-it:last-child .sh-pic::after, .sh-row .sh-it:last-child .rl-hang::before { right: calc(var(--padx) * -1 - var(--miss, 0) * (100% + var(--gap))); }
+
+/* ───── older browsers (iOS 14/15, old Android): same layout without newer CSS ───── */
+@supports not (height: 100dvh) {
+  .lk-slide { width: min(64vw, 860px, calc((100vh - 300px) * 2.35)); }
+  .gl-item { --w: min(42vw, 470px, calc((100vh - 150px) / var(--ar))); }
+  .pd-stage { width: min(100%, 760px, calc((100vh - 300px) * var(--arn))); }
+}
+@media (max-width: 900px) { @supports not (height: 100dvh) {
+  .lk-slide { width: min(100vw, 520px); }
+  .gl-item { --w: min(70vw, 360px, calc((100vh - 330px) / var(--ar))); }
+  .pd-stage { width: min(100%, calc(42vh * var(--arn))); }
+} }
+@supports not (aspect-ratio: 1 / 1) {
+  .lk-g, .rl-hang, .wi.is-wear .wi-pic, .pic.none { height: 0; padding-bottom: 125%; }
+  .wi.is-head .wi-pic { height: 0; padding-bottom: 87.5%; }
+  .pd-stage { height: 0; padding-bottom: calc(var(--ar) * 100%); }
+}

@@ -8,6 +8,7 @@ import '@fontsource/instrument-sans/600.css'
 import '@fontsource/space-mono/400.css'
 import './styles.css'
 import './signature.css'
+import { cqPolyfill } from './lib/cqPolyfill.js'
 import './shop.css'
 import './kenya.css'
 import './forms.css'
@@ -20,6 +21,7 @@ import { installEditMode } from './lib/editmode.js'
 const lateFonts = () => { import('@fontsource/caveat/500.css'); import('@fontsource/caveat/700.css'); import('@fontsource/space-mono/700.css') }
 window.addEventListener('load', () => ((window.requestIdleCallback || ((f) => setTimeout(f, 800)))(lateFonts, { timeout: 2500 })), { once: true })
 
+cqPolyfill()
 const start = () =>
   createRoot(document.getElementById('root')).render(
     <React.StrictMode>

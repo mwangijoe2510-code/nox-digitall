@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { ls } from '../lib/store.js'
 
 // A tiny playable Snake for the loading screen (arrow keys / WASD / swipe).
 const COLS = 28
@@ -7,7 +8,7 @@ const CELL = 14
 
 function getBest() {
   try {
-    return Number(localStorage.getItem('nox-snake-best') || 0)
+    return Number(ls.getItem('nox-snake-best') || 0)
   } catch {
     return 0
   }
@@ -119,7 +120,7 @@ export default function Snake({ onStart }) {
           setBest((b) => {
             const nb = Math.max(b, s.score)
             try {
-              localStorage.setItem('nox-snake-best', String(nb))
+              ls.setItem('nox-snake-best', String(nb))
             } catch {
               /* ignore */
             }

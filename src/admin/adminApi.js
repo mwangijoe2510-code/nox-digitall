@@ -1,3 +1,4 @@
+import { ls as lsRaw, ss as ssRaw } from '../lib/store.js'
 // Admin auth, uploads and orders. Works in two modes:
 //  • live   – the /api functions + Redis/KV are connected: real server login, shared publishing
 //  • local  – no API: credentials are checked in this browser only (UI gate, not real security)
@@ -13,13 +14,13 @@ async function sha(s) {
   return 'x' + h
 }
 const ss = {
-  get: (k) => { try { return sessionStorage.getItem(k) || '' } catch { return '' } },
-  set: (k, v) => { try { sessionStorage.setItem(k, v) } catch { /* ignore */ } },
-  del: (k) => { try { sessionStorage.removeItem(k) } catch { /* ignore */ } },
+  get: (k) => { try { return ssRaw.getItem(k) || '' } catch { return '' } },
+  set: (k, v) => { try { ssRaw.setItem(k, v) } catch { /* ignore */ } },
+  del: (k) => { try { ssRaw.removeItem(k) } catch { /* ignore */ } },
 }
 const ls = {
-  get: (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null') } catch { return null } },
-  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true } catch { return false } },
+  get: (k) => { try { return JSON.parse(lsRaw.getItem(k) || 'null') } catch { return null } },
+  set: (k, v) => { try { lsRaw.setItem(k, JSON.stringify(v)); return true } catch { return false } },
 }
 
 export const getToken = () => ss.get('nox-admin-token')

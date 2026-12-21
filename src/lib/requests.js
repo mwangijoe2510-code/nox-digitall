@@ -1,12 +1,13 @@
 // Turns a form / order into a branded document set, emails it, and remembers it for the admin inbox.
 import { brand } from '../data.js'
 import { blobToBase64, fileName, fmtDate, makeDocs, money, newRef } from './docs.js'
+import { ls } from './store.js'
 
 const LS = 'nox-requests-local'
-const readLocal = () => { try { return JSON.parse(localStorage.getItem(LS) || '[]') } catch { return [] } }
+const readLocal = () => { try { return JSON.parse(ls.getItem(LS) || '[]') } catch { return [] } }
 export const localRequests = () => readLocal()
 export function saveLocalRequest(spec) {
-  try { localStorage.setItem(LS, JSON.stringify([{ id: spec.ref, kind: spec.kind, createdAt: Date.now(), status: 'new', spec }, ...readLocal().filter((x) => x.id !== spec.ref)].slice(0, 100))) } catch { /* ignore */ }
+  try { ls.setItem(LS, JSON.stringify([{ id: spec.ref, kind: spec.kind, createdAt: Date.now(), status: 'new', spec }, ...readLocal().filter((x) => x.id !== spec.ref)].slice(0, 100))) } catch { /* ignore */ }
 }
 
 const base = (kind, ref) => ({ kind, ref: ref || newRef(kind), date: new Date().toISOString() })

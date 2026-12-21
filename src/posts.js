@@ -1,3 +1,4 @@
+import { ls, ss } from './lib/store.js'
 // Journal articles. Block types: h (heading), p (paragraph), ul (bullet list), q (pull quote).
 // Add a post by copying a block. Newest first.
 
@@ -156,7 +157,7 @@ export const posts = [
 // Posts that visitors can see (the admin can mark any post as a draft).
 export const livePosts = () => posts.filter((p) => p && p.slug && p.title && !p.draft)
 export const isAdminPreview = () => {
-  try { return !!sessionStorage.getItem('nox-admin-token') } catch { return false }
+  try { return !!ss.getItem('nox-admin-token') } catch { return false }
 }
 
 export const readTime = (post) => {
