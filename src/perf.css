@@ -1,0 +1,11 @@
+/* Speed: sections far below the screen are not laid out or painted until the visitor gets near them.
+   Their remembered size keeps the page from jumping. Turned off (cv-off) once a link jumps to a #section. */
+html:not(.cv-off) :is(.merch-teaser, .why, .process, .kn3, .tools, .areas, .journal-teaser, .testimonials, .faq) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+@media (max-width: 700px) {
+  html:not(.cv-off) :is(.merch-teaser, .why, .process, .kn3, .tools, .areas, .journal-teaser, .testimonials, .faq) {
+    contain-intrinsic-size: auto 1200px;
+  }
+}

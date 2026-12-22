@@ -4,7 +4,7 @@ import { CTA, PageHero, useDocTitle } from '../components/shared.jsx'
 import { PostCard } from '../components/cards.jsx'
 import { Icon, Reveal } from '../components/ui.jsx'
 import { brand } from '../data.js'
-import { fmtDate, posts, livePosts, isAdminPreview, readTime } from '../posts.js'
+import { fmtDate, posts, livePosts, isAdminPreview, readTime, coverProps } from '../posts.js'
 import NotFound from './NotFound.jsx'
 
 export default function Post() {
@@ -43,7 +43,7 @@ export default function Post() {
       <article className="section article">
         <div className="article-in">
           {post.draft ? <p className="article-draft mono">Draft: only you (signed in to admin) can see this</p> : null}
-          {post.image ? <img className="article-cover" src={post.image} alt={post.title} loading="eager" /> : null}
+          {post.image ? <img className="article-cover" {...coverProps(post.image)} sizes="(max-width: 760px) 100vw, 760px" alt={post.imageAlt || post.title} loading="eager" fetchpriority="high" decoding="async" /> : null}
           <Reveal>
             <p className="article-excerpt">{post.excerpt}</p>
           </Reveal>

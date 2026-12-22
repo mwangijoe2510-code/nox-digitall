@@ -1,5 +1,5 @@
 // NOX Digital: small offline/speed cache. Hashed build files are cached for good; photos refresh in the background; pages are always fetched fresh first.
-const V = 'nox-v15'
+const V = 'nox-v16'
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', (e) => {
         return fetch(r)
       }
     })())
-  } else if (/^\/(merch|brand|work)\//.test(u.pathname) || /\.(woff2|webp|png|jpg|jpeg|svg|ico)$/.test(u.pathname)) {
+  } else if (/^\/(merch|brand|work|covers)\//.test(u.pathname) || /\.(woff2|webp|png|jpg|jpeg|svg|ico)$/.test(u.pathname)) {
     // photos: show the saved copy instantly and refresh it in the background; if nothing is saved, go to the network, and if the SW itself hiccups, never block the picture
     e.respondWith((async () => {
       try {

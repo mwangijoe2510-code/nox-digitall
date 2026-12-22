@@ -26,6 +26,7 @@ const PATHS = {
   close: 'M6 6l12 12M18 6L6 18',
   check: 'M5 12l5 5 9-10',
   plus: 'M12 5v14M5 12h14',
+  download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
   globe: 'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.500 18.400 12 21c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z',
   calendar: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
   send: 'M3 11l18-8-8 18-2-8-8-2z',
@@ -97,10 +98,13 @@ export function Counter({ to, suffix = '', duration = 1.6 }) {
 }
 
 // Checks whether an optional image exists (e.g. a screenshot dropped in /public).
+const WORK = typeof __WORK_FILES__ !== 'undefined' ? __WORK_FILES__ : null
 export function useImageOk(src) {
   const [ok, setOk] = useState(false)
   useEffect(() => {
     if (!src) return
+    // a /work screenshot that is not in the build list does not exist: skip the request
+    if (WORK && src.startsWith('/work/') && !WORK.includes(src.slice(6))) return
     let alive = true
     const img = new Image()
     img.onload = () => alive && setOk(img.naturalWidth > 10)
@@ -156,6 +160,7 @@ export function useScrollTo() {
     const el = document.querySelector(href)
     if (el) {
       e?.preventDefault()
+      document.documentElement.classList.add('cv-off')
       el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
       history.replaceState(null, '', href)
     }

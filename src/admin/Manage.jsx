@@ -87,6 +87,7 @@ function PostEditor({ p, cats, patch, dup, del, back, posts }) {
         <p className="tiny">Address: <code>/journal/{p.slug}</code> · {words(p)} words · about {Math.max(2, Math.round(words(p) / 190))} min read. {!p.draft ? '' : <button type="button" className="ad-link-btn" onClick={() => patch({ slug: slugify(p.title) || p.slug })}>Make address from title</button>}</p>
         <label>Short summary (shown on cards and at the top)<textarea className="ad-in" rows={3} value={p.excerpt || ''} onChange={(e) => patch({ excerpt: e.target.value })} /></label>
         <div className="ad-field"><label>Cover picture (optional)</label><ImageField value={p.image || ''} onChange={(v) => patch({ image: v })} /></div>
+        {p.image ? <label>Picture description (read out by screen readers, shown if the picture fails)<input className="ad-in" value={p.imageAlt || ''} placeholder="Describe what the picture shows" onChange={(e) => patch({ imageAlt: e.target.value })} /></label> : null}
       </div>
       <h3 className="jn-h">Article body</h3>
       <div className="jn-blocks">

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { posts, livePosts, readTime, fmtDate } from '../posts.js'
+import { posts, livePosts, readTime, fmtDate, coverProps } from '../posts.js'
 import { Icon, Reveal } from './ui.jsx'
 import { yr } from '../data.js'
 import { DevicePanel } from './Devices.jsx'
@@ -8,7 +8,7 @@ export function PostCover({ post }) {
   const i = Math.max(0, livePosts().findIndex((p) => p.slug === post.slug))
   return (
     <div className={`cover cover-${i % 3}${post.image ? ' has-img' : ''}`} aria-hidden="true">
-      {post.image ? <img src={post.image} alt="" loading="lazy" /> : null}
+      {post.image ? <img {...coverProps(post.image)} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 560px" alt="" loading="lazy" decoding="async" /> : null}
       <span className="cover-cat mono">{post.category}</span>
       <span className="cover-n">{String(i + 1).padStart(2, '0')}</span>
       <svg viewBox="0 0 200 120" preserveAspectRatio="none">

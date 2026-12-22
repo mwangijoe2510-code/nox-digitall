@@ -32,8 +32,19 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" id="app-touch" />
+    <link rel="manifest" href="/site.webmanifest" id="app-manifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="NOX Digital" id="app-title" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <script>
+      // The Studio is its own app: on /shop the browser is given the Studio manifest and icons, so "Install" adds NOX Studio, not the main site.
+      if (location.pathname.indexOf('/shop') === 0) {
+        var set = function (id, attr, v) { var e = document.getElementById(id); if (e) e.setAttribute(attr, v) }
+        set('app-manifest', 'href', '/studio.webmanifest'); set('app-touch', 'href', '/studio/apple-touch-icon.png'); set('app-title', 'content', 'NOX Studio')
+      }
+    </script>
     <meta property="og:image" content="/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">

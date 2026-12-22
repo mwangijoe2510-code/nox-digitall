@@ -12,6 +12,8 @@ import { Footer } from './components/shared.jsx'
 import { BrushEdge, Icon } from './components/ui.jsx'
 import Home from './pages/Home.jsx'
 import { ls, ss } from './lib/store.js'
+import { installPrefetch, prefetchIdle } from './lib/prefetch.js'
+import { syncManifest } from './lib/pwa.js'
 const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
 const ServicesPage = lazy(() => import('./pages/ServicesPage.jsx'))
 const Portfolio = lazy(() => import('./pages/Portfolio.jsx'))
@@ -48,6 +50,7 @@ function RouteEffects() {
 
   useEffect(() => {
     if (hash) {
+      document.documentElement.classList.add('cv-off')
       // the home page streams in after the first paint, so give the target a moment to exist
       let tries = 0
       const find = () => {
@@ -75,7 +78,7 @@ function RouteEffects() {
           className="wipe"
           initial={{ y: '0%' }}
           animate={{ y: '-108%' }}
-          transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1], delay: 0.05 }}
+          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.02 }}
           aria-hidden="true"
         >
           <BrushEdge side="bottom" seed={wipe % 20} />
@@ -94,16 +97,8 @@ function Site() {
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
 
-  // after the first screens are up, quietly fetch the pages people open next so they open instantly
-  useEffect(() => {
-    const c = navigator.connection
-    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return
-    const ric = window.requestIdleCallback || ((f) => setTimeout(f, 1500))
-    const id = ric(() => {
-      ;[() => import('./pages/ServicesPage.jsx'), () => import('./pages/Work.jsx'), () => import('./pages/Contact.jsx'), () => import('./pages/Pricing.jsx'), () => import('./pages/Studio.jsx')].forEach((f, i) => setTimeout(() => f().catch(() => {}), 600 * i))
-    }, { timeout: 5000 })
-    return () => (window.cancelIdleCallback || clearTimeout)(id)
-  }, [])
+  // pages open instantly: fetched on hover/touch, and the most-used ones quietly once the first screens are up
+  useEffect(() => { const off = installPrefetch(); const idle = prefetchIdle(); return () => { off(); idle() } }, [])
 
   const done = useCallback(() => {
     try {
@@ -169,8 +164,25 @@ function Site() {
   )
 }
 
+const inStudio = (p) => p === '/shop' || p.startsWith('/shop/')
+
 export default function App() {
   const { pathname } = useLocation()
+  // the Studio is a separate installable app: keep its manifest/icons in step with the page
+  useEffect(() => { syncManifest(pathname) }, [pathname])
+  // going between the main site and the Studio is a full page load, so the browser sees the right app (and offers the right install)
+  useEffect(() => {
+    const click = (e) => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null
+      if (!a || (a.target && a.target !== '_self') || a.origin !== location.origin || a.hasAttribute('download')) return
+      if (a.pathname.startsWith('/admin') || inStudio(a.pathname) === inStudio(location.pathname)) return
+      e.preventDefault()
+      location.assign(a.pathname + a.search + a.hash)
+    }
+    document.addEventListener('click', click, true)
+    return () => document.removeEventListener('click', click, true)
+  }, [])
   if (pathname.startsWith('/admin')) {
     return (
       <Suspense fallback={<div className="route-fallback" />}>

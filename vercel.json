@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|downloads/|work/|merch/|brand/|sw\\.js|content\\.json).*)",
+      "source": "/((?!api/|assets/|downloads/|work/|merch/|covers/|brand/|studio/|studio\\.webmanifest|sw\\.js|content\\.json).*)",
       "destination": "/index.html"
     }
   ],
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "source": "/(merch|brand|work)/(.*)",
+      "source": "/(merch|brand|work|covers)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "source": "/(favicon.*|icon-.*|apple-touch-icon.png|og-image.png)",
+      "source": "/(favicon.*|icon-.*|apple-touch-icon.png|og-image.png|studio/.*)",
       "headers": [
         {
           "key": "Cache-Control",

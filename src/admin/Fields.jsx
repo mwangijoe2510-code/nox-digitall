@@ -54,7 +54,7 @@ function Prim({ k, v, onChange }) {
   }
   if (typeof v === 'number') return <input className="ad-in" type="number" value={v} onChange={(e) => onChange(e.target.value === '' ? 0 : +e.target.value)} />
   const s = v ?? ''
-  if (IMG_KEY.test(key) || /^\/?(work|merch|downloads)\//.test(s) || /^data:image|^\/api\/media/.test(s)) return <ImageField value={s} onChange={onChange} />
+  if (IMG_KEY.test(key) || /^\/?(work|merch|covers|downloads)\//.test(s) || /^data:image|^\/api\/media/.test(s)) return <ImageField value={s} onChange={onChange} />
   if (/^#[0-9a-f]{3,8}$/i.test(s) || /(^|[^a-z])(hex|color|colour)$/i.test(key) && /^#/.test(s)) {
     return (
       <div className="ad-color"><input type="color" value={/^#[0-9a-f]{6}$/i.test(s) ? s : '#888888'} onChange={(e) => onChange(e.target.value)} /><input className="ad-in" value={s} onChange={(e) => onChange(e.target.value)} /></div>

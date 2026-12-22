@@ -1,0 +1,25 @@
+{
+  "id": "/shop",
+  "name": "NOX Studio",
+  "short_name": "NOX Studio",
+  "description": "The NOX merch studio. Browse hoodies, tees, caps and beanies on the rail, the shelf and in the looks, then order on WhatsApp.",
+  "lang": "en-KE",
+  "dir": "ltr",
+  "start_url": "/shop?source=app",
+  "scope": "/shop",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    { "src": "/studio/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/studio/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/studio/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "The Rail", "short_name": "Rail", "description": "Every hoodie, tee and polo on the rail", "url": "/shop?v=rail", "icons": [{ "src": "/studio/icon-192.png", "sizes": "192x192" }] },
+    { "name": "The Shelf", "short_name": "Shelf", "description": "Caps, bucket hats and beanies", "url": "/shop?v=shelf", "icons": [{ "src": "/studio/icon-192.png", "sizes": "192x192" }] },
+    { "name": "The Looks", "short_name": "Looks", "description": "Styled outfits, ready to order", "url": "/shop?v=look", "icons": [{ "src": "/studio/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,5 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { existsSync, readdirSync } from 'node:fs'
+
+// Optional project screenshots live in /public/work. Only the files that really exist are listed, so the site never wastes a request on one that does not.
+const workFiles = () => (existsSync('public/work') ? readdirSync('public/work').filter((f) => /\.(jpe?g|png|webp)$/i.test(f)) : [])
 
 // Preload the two fonts the first screen needs, so text never waits on a second round trip.
 const preloadFonts = () => ({
@@ -49,6 +53,7 @@ cqUnits.postcss = true
 // Build for older phones as well (iOS 13+, Chrome/Android 79+): modern syntax is rewritten and newer CSS shorthands are expanded.
 export default defineConfig({
   plugins: [react(), preloadFonts()],
+  define: { __WORK_FILES__: JSON.stringify(workFiles()) },
   css: { postcss: { plugins: [expandInset(), cqUnits()] } },
   build: { target: ['es2019', 'chrome79', 'safari13', 'firefox72', 'edge79'], cssTarget: ['chrome79', 'safari13', 'firefox72'] },
 })

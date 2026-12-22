@@ -1,3 +1,20 @@
+# v16: faster, better PDFs, installable NOX Studio app, journal covers
+
+## What changed
+- **Faster loading.** Pages now preload on hover, touch or keyboard focus (skipped on Data Saver and 2G). A first home visit makes about 32 requests instead of 57 (measured). Missing `/work` images are no longer requested. The page-change curtain is shorter (0.6 s), and below-the-fold home sections are painted only when they come near the screen. Cache version `nox-v16`.
+- **Contact form.** The line about the PDF under "Start your project" is gone. The PDF still goes out exactly as before.
+- **Better PDFs** (`src/lib/docs.js`, `src/lib/requests.js`). Black header band with logo, reference and date, a summary strip, a personal opening paragraph, a rubber stamp (Received / Order received / Request sent), "Prepared for" and "Details" cards, a numbered list of the services asked for with a description and what each usually includes, the client's message, black-and-white product photos on orders, an audit score gauge, a four-step "What happens next" timeline, a notes box, and a contact block with a WhatsApp QR code that opens a chat with the reference filled in. Still PDF only, still black and white.
+- **NOX Studio app.** `/shop` now has its own web-app manifest (`public/studio.webmanifest`, icons in `public/studio/`), so it installs separately from NOX Digital with its own icon and name, opens full screen and starts on `/shop`. Chrome, Edge and Android get an Install button in the Studio bar and a one-time card; iPhone gets a short "Share, then Add to Home Screen" guide. `/shop?install=1` opens the card straight away. The main site keeps its own manifest.
+- **Wear the Studio** (home page). A lit stage: garments hang from a bar, headwear sits on a plank, the stage lights up behind dark pieces and darkens behind light ones, with a spotlight, a rotating text ring, previous/next, swipe, an index of all 11 pieces and a link to every colourway.
+- **Journal pictures.** Every article has a cover (`public/covers/<slug>.webp`, plus an 800 px `-t` copy that phones download). Covers show on the Journal page, on the home page and at the top of each article, with a description for screen readers. In **Admin > Journal**, each article has a cover picture field (upload or paste a path) and a picture description field; clearing the cover removes it. All nine articles were rewritten with intros, headings, checklists, a pull quote and a next step.
+
+## Honest notes
+- The covers are drawn illustrations in the NOX black-and-white style, not photographs. Replace any of them in the admin with real photos whenever you have them.
+- A web page cannot attach a file to WhatsApp silently. Phones open the share sheet with the PDF attached, and computers download the PDF and open the chat. This is the closest browsers allow.
+- Admin sign-in (`MyAdminNox` / `mwangi25`) is only a screen lock until the site is connected to storage (Vercel KV and the `/api` functions). Once connected, the server checks it. Change the password in Settings.
+- Deploy the whole folder, including `public/merch`, `public/covers`, `public/studio`, `public/studio.webmanifest`, `vercel.json` and `public/sw.js`. If `covers` is missing, article pictures will be blank.
+- Merch prices are placeholders. Tested in Chromium (desktop, 12 phone and tablet profiles, a simulated old browser, blocked storage). Real Safari and Firefox were not available, so tell me the device if something still looks off.
+
 # v15: every merch image visible, clear and working on every device
 
 ## What changed

@@ -104,7 +104,6 @@ export default function ContactForm() {
           <Icon name="whatsapp" size={18} /> {busy === 'wa' ? 'Preparing PDF…' : 'Send PDF on WhatsApp'}
         </button>
       </div>
-      <p className="form-sent mono">Your enquiry is turned into a clean black-and-white PDF. WhatsApp gets the PDF, not typed text.</p>
     </form>
   )
 }

@@ -11,6 +11,8 @@ import { track, useContentVersion } from '../lib/content.js'
 import { CartDrawer, BagDock, NavBag, flyToBag } from '../components/Bag.jsx'
 import { Icon } from '../components/ui.jsx'
 import { ls, ss } from '../lib/store.js'
+import { InstallButton, InstallCard, InstallSheet } from '../components/StudioInstall.jsx'
+import { isStandalone } from '../lib/pwa.js'
 
 /* ───────── helpers ───────── */
 const useVW = () => {
@@ -526,6 +528,9 @@ export default function Studio() {
   const [intro, setIntro] = useState(() => {
     try { return !ss.getItem('nox-studio-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
   })
+  const [guide, setGuide] = useState(false)
+  const asApp = isStandalone()
+  const wantInstall = new URLSearchParams(search).get('install') === '1'
   const finishIntro = useCallback(() => { try { ss.setItem('nox-studio-seen', '1') } catch { /* ignore */ } setIntro(false) }, [])
   useEffect(() => {
     document.documentElement.classList.add('is-studio')
@@ -549,7 +554,7 @@ export default function Studio() {
     <LazyMotion features={domMax}>
     <div className="studio" ref={root} data-scene={slug ? 'detail' : scene}>
       <header className="st-bar">
-        <Link to="/" className="st-exit" aria-label="Exit studio"><Icon name="arrow" size={16} /><span>Exit</span></Link>
+        {asApp ? <a href="/" target="_blank" rel="noopener" className="st-exit" aria-label="Open the NOX Digital website"><Icon name="arrowUR" size={16} /><span>NOX Digital</span></a> : <Link to="/" className="st-exit" aria-label="Exit studio"><Icon name="arrow" size={16} /><span>Exit</span></Link>}
         <span className="st-mark mono">{studio.brand}</span>
         <nav className="st-tabs" aria-label="Studio views">
           {TABS.map(([id, label, short]) => (
@@ -559,7 +564,7 @@ export default function Studio() {
             </button>
           ))}
         </nav>
-        <NavBag />
+        <div className="st-right"><InstallButton onGuide={() => setGuide(true)} /><NavBag /></div>
       </header>
 
       <AnimatePresence mode="wait">
@@ -578,6 +583,8 @@ export default function Studio() {
       {!slug ? <BagDock side /> : null}
       <div className="st-ticker" aria-hidden="true"><div>{ticker.map((t, i) => <span key={i} className="mono">{t}<i /></span>)}</div></div>
       <CartDrawer />
+      <InstallCard onGuide={() => setGuide(true)} intro={intro} force={wantInstall} />
+      <InstallSheet open={guide} onClose={() => setGuide(false)} />
       {intro ? <Intro onDone={finishIntro} /> : null}
     </div>
     </LazyMotion>
